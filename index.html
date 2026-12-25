@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InfiCurrent – Ikuinen elinvoiman virta & Pitkäikäisyyden opas</title>
+    <style>
+        :root {
+            --bg: #0b0f17;
+            --surface: #131b2b;
+            --surface-alt: #1a2438;
+            --border: rgba(148, 163, 184, 0.16);
+            --text: #e2e8f0;
+            --muted: #94a3b8;
+            --emerald: #34d399;
+            --emerald-dark: #059669;
+            --cyan: #38bdf8;
+            --amber: #fbbf24;
+            --purple: #c084fc;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+        a { color: inherit; text-decoration: none; }
+        .container { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+
+        /* Navigation */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(11, 15, 23, 0.88);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+        }
+        .nav-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 68px;
+        }
+        .brand { display: flex; align-items: center; gap: 12px; }
+        .brand-title { font-size: 1.35rem; font-weight: 800; letter-spacing: -0.02em; color: #fff; }
+        .gradient-text {
+            background: linear-gradient(135deg, var(--emerald), var(--cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .brand-sub { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--muted); display: block; }
+        .nav-links { display: flex; align-items: center; gap: 22px; font-size: 0.9rem; font-weight: 500; color: #cbd5e1; }
+        .nav-links a:hover { color: var(--emerald); }
+        .nav-cta {
+            padding: 8px 16px;
+            border-radius: 999px;
+            background: rgba(52, 211, 153, 0.12);
+            color: var(--emerald) !important;
+            border: 1px solid rgba(52, 211, 153, 0.35);
+            font-weight: 600;
+        }
+        .nav-cta:hover { background: var(--emerald); color: #0b0f17 !important; }
+
+        /* Hero */
+        header { text-align: center; padding: 80px 20px 60px; max-width: 900px; margin: 0 auto; }
+        .pill {
+            display: inline-block;
+            padding: 6px 14px;
+            border-radius: 999px;
+            background: rgba(52, 211, 153, 0.1);
+            border: 1px solid rgba(52, 211, 153, 0.25);
+            color: var(--emerald);
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-bottom: 22px;
+        }
+        h1 { font-size: clamp(2.1rem, 5vw, 3.6rem); font-weight: 800; line-height: 1.15; color: #fff; letter-spacing: -0.02em; }
+        header p { margin: 22px auto 0; font-size: 1.125rem; color: var(--muted); max-width: 680px; }
+        .hero-actions { margin-top: 34px; display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
+
+        /* Buttons & Cards */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 13px 24px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s ease;
+        }
+        .btn-primary { background: linear-gradient(135deg, var(--emerald), var(--cyan)); color: #061018; }
+        .btn-primary:hover { opacity: 0.92; transform: translateY(-1px); }
+        .btn-secondary { background: var(--surface); color: #fff; border: 1px solid var(--border); }
+        .btn-secondary:hover { background: var(--surface-alt); }
+        .btn-emerald { background: var(--emerald); color: #061018; }
+        .btn-emerald:hover { background: #6ee7b7; }
+        .btn-amber { background: linear-gradient(135deg, #fbbf24, #f97316); color: #061018; }
+        .btn-sm { padding: 8px 14px; font-size: 0.82rem; border-radius: 8px; }
+
+        section { padding: 54px 0; }
+        h2 { font-size: 1.9rem; font-weight: 800; color: #fff; letter-spacing: -0.01em; }
+        .section-lead { color: var(--muted); margin-top: 6px; margin-bottom: 30px; font-size: 0.98rem; }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 24px;
+        }
+        .panel {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 26px;
+            padding: 32px;
+        }
+        .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+        .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; }
+
+        .tag { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 8px; display: block; }
+        .text-emerald { color: var(--emerald); }
+        .text-cyan { color: var(--cyan); }
+        .text-amber { color: var(--amber); }
+
+        /* Forms & Inputs */
+        label.field-label { display: block; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; letter-spacing: 0.04em; }
+        input[type="number"], input[type="text"], input[type="time"], select {
+            width: 100%;
+            padding: 11px 14px;
+            border-radius: 11px;
+            background: #0b0f17;
+            border: 1px solid #334155;
+            color: #fff;
+            font-size: 0.95rem;
+        }
+        input:focus, select:focus { outline: none; border-color: var(--emerald); }
+        input[type="range"] { width: 100%; accent-color: var(--emerald); cursor: pointer; }
+
+        /* Bio Age Box */
+        .bio-layout { display: grid; grid-template-columns: 1.3fr 1fr; gap: 28px; align-items: center; }
+        @media (max-width: 860px) { .bio-layout { grid-template-columns: 1fr; } .nav-links { display: none; } }
+        .slider-box { background: #0b0f17; padding: 14px 16px; border-radius: 14px; border: 1px solid var(--border); }
+        .slider-top { display: flex; justify-content: space-between; font-size: 0.88rem; margin-bottom: 8px; }
+        .result-box { background: #0b0f17; border: 1px solid rgba(56, 189, 248, 0.3); border-radius: 20px; padding: 26px; text-align: center; }
+        .age-compare { display: flex; justify-content: space-around; align-items: center; margin: 16px 0; padding-bottom: 16px; border-bottom: 1px solid var(--border); }
+        .age-num { font-size: 2.2rem; font-weight: 800; color: #fff; }
+        .age-num.highlight { color: var(--emerald); }
+        .badge { display: inline-block; padding: 6px 14px; border-radius: 999px; font-size: 0.82rem; font-weight: 700; margin-bottom: 16px; }
+        .badge-good { background: rgba(52, 211, 153, 0.16); color: var(--emerald); }
+        .badge-warn { background: rgba(251, 191, 36, 0.16); color: var(--amber); }
+
+        /* Lists */
+        .info-list { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+        .info-list li { background: #0b0f17; padding: 14px 16px; border-radius: 13px; font-size: 0.9rem; color: #cbd5e1; border: 1px solid var(--border); }
+
+        /* Table */
+        .table-wrap { overflow-x: auto; margin-top: 22px; }
+        table { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.92rem; }
+        th { padding: 12px 14px; border-bottom: 1px solid #334155; font-size: 0.75rem; text-transform: uppercase; color: var(--muted); }
+        td { padding: 14px; border-bottom: 1px solid var(--border); }
+        tr:hover td { background: rgba(255, 255, 255, 0.02); }
+
+        /* AI Meal Section */
+        .ai-box { margin-top: 28px; padding: 24px; border-radius: 18px; background: #0b0f17; border: 1px solid rgba(56, 189, 248, 0.25); }
+        .ai-controls { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 14px; }
+        .ai-controls input { flex: 1; min-width: 240px; }
+        .meal-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; margin-top: 20px; }
+        .meal-card { background: var(--surface); padding: 16px; border-radius: 14px; border: 1px solid var(--border); font-size: 0.86rem; }
+        .shopping-box { margin-top: 18px; padding: 16px; border-radius: 14px; background: rgba(52, 211, 153, 0.07); border: 1px solid rgba(52, 211, 153, 0.25); font-size: 0.88rem; }
+
+        /* Calendar */
+        .cal-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 24px; }
+        .add-task-bar {
+            display: grid;
+            grid-template-columns: 140px 110px 150px 1fr auto;
+            gap: 10px;
+            background: var(--surface);
+            padding: 16px;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            margin-bottom: 24px;
+        }
+        @media (max-width: 820px) { .add-task-bar { grid-template-columns: 1fr; } }
+        .cal-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 18px; }
+        .day-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+            min-height: 250px;
+        }
+        .day-card.active-day { border-color: rgba(52, 211, 153, 0.45); }
+        .day-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+        .progress-track { height: 6px; background: #0b0f17; border-radius: 999px; overflow: hidden; margin-bottom: 16px; }
+        .progress-fill { height: 100%; background: linear-gradient(90deg, var(--emerald), var(--cyan)); transition: width 0.3s ease; }
+        .task-item {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 9px 10px;
+            border-radius: 10px;
+            background: #0b0f17;
+            margin-bottom: 8px;
+            font-size: 0.84rem;
+        }
+        .task-left { display: flex; align-items: flex-start; gap: 8px; cursor: pointer; }
+        .task-left input[type="checkbox"] { margin-top: 3px; accent-color: var(--emerald); }
+        .task-done { text-decoration: line-through; color: var(--muted); }
+        .cat-pill { font-size: 0.68rem; font-weight: 700; padding: 2px 7px; border-radius: 6px; display: inline-block; margin-bottom: 2px; }
+        .cat-Ravinto { background: rgba(52, 211, 153, 0.15); color: var(--emerald); }
+        .cat-Liikunta { background: rgba(56, 189, 248, 0.15); color: var(--cyan); }
+        .cat-Lisäravinteet { background: rgba(251, 191, 36, 0.15); color: var(--amber); }
+        .cat-Palautuminen { background: rgba(192, 132, 252, 0.15); color: var(--purple); }
+        .del-btn { background: none; border: none; color: #64748b; cursor: pointer; font-size: 0.9rem; padding: 2px 5px; }
+        .del-btn:hover { color: #f87171; }
+
+        .lock-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(11, 15, 23, 0.86);
+            backdrop-filter: blur(5px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 20px;
+            z-index: 10;
+        }
+        .hidden { display: none !important; }
+
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 40px 20px;
+            text-align: center;
+            color: var(--muted);
+            font-size: 0.8rem;
+            max-width: 900px;
+            margin: 40px auto 0;
+        }
+
+        .term {
+            display: inline-block;
+            margin: 1px 0;
+            padding: 0.05em 0.38em;
+            border: 1px solid rgba(56, 189, 248, 0.5);
+            border-radius: 6px;
+            background: rgba(56, 189, 248, 0.2);
+            color: #7dd3fc;
+            font: inherit;
+            line-height: 1.35;
+            cursor: pointer;
+        }
+        .term:hover { background: rgba(56, 189, 248, 0.34); color: #bae6fd; }
+        .term:focus-visible, .term-dialog button:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
+        .term-help { margin: -18px 0 24px; color: var(--muted); font-size: 0.82rem; }
+        .term-dialog {
+            width: min(560px, calc(100% - 32px));
+            padding: 0;
+            border: 1px solid rgba(56, 189, 248, 0.4);
+            border-radius: 18px;
+            background: var(--surface);
+            color: var(--text);
+            box-shadow: 0 24px 80px rgba(0, 0, 0, 0.55);
+        }
+        .term-dialog::backdrop { background: rgba(2, 6, 23, 0.8); backdrop-filter: blur(3px); }
+        .term-dialog-inner { padding: 24px; }
+        .term-dialog-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 14px; }
+        .term-dialog-header span { color: var(--cyan); font-size: 0.75rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; }
+        .term-dialog-close { border: 1px solid var(--border); border-radius: 8px; background: var(--surface-alt); color: #fff; font-size: 1.2rem; cursor: pointer; padding: 3px 10px; }
+        .term-dialog h2 { margin-bottom: 10px; font-size: 1.45rem; }
+        .term-dialog p { color: #cbd5e1; }
+        .term-dialog .term-dialog-note { margin-top: 18px; color: var(--muted); font-size: 0.78rem; }
+        .ai-status, .form-status { margin-top: 12px; font-size: 0.86rem; }
+        .ai-status:empty, .form-status:empty { display: none; }
+        [data-tone="error"] { color: #f87171; }
+        [data-tone="warning"] { color: var(--amber); }
+        [data-tone="success"] { color: var(--emerald); }
+        button:disabled { cursor: wait; opacity: 0.55; }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="container nav-inner">
+            <a href="#" class="brand" aria-label="InfiCurrent-etusivu">
+                <svg width="42" height="42" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <rect width="44" height="44" rx="12" fill="url(#infiBg)" fill-opacity="0.14" stroke="url(#infiGrad)" stroke-width="1.5"/>
+                    <path d="M14.5 26C11.4624 26 9 23.7614 9 21C9 18.2386 11.4624 16 14.5 16C18.5 16 25.5 26 29.5 26C32.5376 26 35 23.7614 35 21C35 18.2386 32.5376 16 29.5 16C25.5 16 18.5 26 14.5 26Z" stroke="url(#infiGrad)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M12 31.5C16.5 29.5 27.5 33.5 32 30.5" stroke="#38bdf8" stroke-width="1.6" stroke-linecap="round" stroke-opacity="0.75"/>
+                    <defs>
+                        <linearGradient id="infiGrad" x1="8" y1="15" x2="36" y2="28" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#34d399"/>
+                            <stop offset="1" stop-color="#38bdf8"/>
+                        </linearGradient>
+                        <linearGradient id="infiBg" x1="0" y1="0" x2="44" y2="44" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#34d399"/>
+                            <stop offset="1" stop-color="#38bdf8"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <div>
+                    <span class="brand-title">Infi<span class="gradient-text">Current</span></span>
+                    <span class="brand-sub">Longevity &amp; Bio-AI</span>
+                </div>
+            </a>
+            <div class="nav-links">
+                <a href="#tiede">Tiede</a>
+                <a href="#bioika">Biologinen ikä</a>
+                <a href="#harjoitukset">Harjoitukset</a>
+                <a href="#ravinto-tech">Aineet &amp; AI</a>
+                <a href="#suunnitelma">Ravinto &amp; Ruokalista</a>
+                <a href="#kalenteri" class="nav-cta">InfiCurrent Pro</a>
+            </div>
+        </div>
+    </nav>
+
+    <header>
+        <div class="pill">Ikuinen elinvoiman virta • Tiede • Tekoälyoptimointi</div>
+        <h1>Pidä elinvoimasi virtaavana: <span class="gradient-text">Tieteellinen opas</span> hitaaseen ikääntymiseen</h1>
+        <p>InfiCurrent yhdistää solutason pitkäikäisyystutkimuksen, täsmäravitsemuksen, optimaalisen liikunnan ja Mistral-tekoälyanalytiikan selkeäksi arjen järjestelmäksi.</p>
+        <div class="hero-actions">
+            <a href="#bioika" class="btn btn-primary">Testaa biologinen ikäsi</a>
+            <a href="#suunnitelma" class="btn btn-secondary">Luo ravintosuunnitelma &amp; ruokalista</a>
+        </div>
+    </header>
+
+    <main class="container">
+        <section id="tiede">
+            <h2>Miten ikääntymisen vaikutuksia käännetään?</h2>
+            <p class="section-lead">Nykytiede tunnistaa ikääntymisen biologiset mekanismit. Näihin neljään pilariin voit vaikuttaa suoraan elintavoillasi:</p>
+            <p class="term-help">Sinisellä taustalla olevat termit ovat klikattavia. Avaa termin selitys klikkaamalla sanaa.</p>
+            <div class="grid-4">
+                <div class="card">
+                    <span class="tag text-emerald">01 / Solujen uudistuminen</span>
+                    <h3 style="color:#fff; margin-bottom:8px;">Autofagia</h3>
+                    <p style="font-size:0.9rem; color:var(--muted);"><button type="button" class="term" data-term="autofagia" aria-haspopup="dialog">Autofagia</button> on solujen sisäinen kierrätysjärjestelmä, joka puhdistaa vaurioituneita proteiineja. Aktivoituu pätkäpaastolla (16:8), liikunnalla ja <button type="button" class="term" data-term="spermidiini" aria-haspopup="dialog">spermidiinillä</button>.</p>
+                </div>
+                <div class="card">
+                    <span class="tag text-cyan">02 / Energiantuotanto</span>
+                    <h3 style="color:#fff; margin-bottom:8px;">Mitokondriot</h3>
+                    <p style="font-size:0.9rem; color:var(--muted);"><button type="button" class="term" data-term="mitokondriot" aria-haspopup="dialog">Mitokondriot</button> ovat solujen voimalaitoksia, joiden toiminta hiipuu iän myötä. Zone 2 -kestävyysharjoittelu, kylmäaltistus ja <button type="button" class="term" data-term="nad" aria-haspopup="dialog">NAD+-esiasteet</button> tukevat uusien mitokondrioiden syntyä.</p>
+                </div>
+                <div class="card">
+                    <span class="tag text-emerald">03 / Kromosomien suoja</span>
+                    <h3 style="color:#fff; margin-bottom:8px;">Telomeerit</h3>
+                    <p style="font-size:0.9rem; color:var(--muted);"><button type="button" class="term" data-term="telomeerit" aria-haspopup="dialog">Telomeerit</button> ovat DNA-juosteiden suojapäitä, jotka lyhenevät kroonisen stressin ja tulehduksen vuoksi. Syvä uni, omega-3-rasvahapot ja palautuminen suojaavat telomeerejä.</p>
+                </div>
+                <div class="card">
+                    <span class="tag text-cyan">04 / Tulehduksen hallinta</span>
+                    <h3 style="color:#fff; margin-bottom:8px;">Soluvanhuus (Senesenssi)</h3>
+                    <p style="font-size:0.9rem; color:var(--muted);"><button type="button" class="term" data-term="senesenssi" aria-haspopup="dialog">Senesenssi</button> tarkoittaa jakautumisen lopettaneita ”zombisoluja”, jotka erittävät tulehdusmerkkiaineita. Kasvipolyfenolit (fisetiini, kversetiini) ja lihastyö hillitsevät ilmiötä.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="bioika">
+            <div class="panel" style="border-color: rgba(56, 189, 248, 0.25);">
+                <span class="tag text-cyan">Interaktiivinen analyysi</span>
+                <h2>Biologisen iän laskuri</h2>
+                <p class="section-lead">Arvioi elintapojesi ja sydän- ja verenkiertoelimistön kunnon vaikutus biologiseen ikääsi.</p>
+
+                <div class="bio-layout">
+                    <div style="display:flex; flex-direction:column; gap:14px;">
+                        <div class="grid-2" style="gap:14px;">
+                            <div class="slider-box">
+                                <div class="slider-top"><span>Kronologinen ikä</span><strong id="chronoVal">40 v</strong></div>
+                                <input type="range" id="chronoInput" min="18" max="85" value="40" aria-label="Kronologinen ikä">
+                            </div>
+                            <div class="slider-box">
+                                <div class="slider-top"><span>Leposyke (bpm)</span><strong id="rhrVal" class="text-emerald">62 bpm</strong></div>
+                                <input type="range" id="rhrInput" min="40" max="95" value="62" aria-label="Leposyke lyönteinä minuutissa">
+                            </div>
+                            <div class="slider-box">
+                                <div class="slider-top"><span>Uni (tuntia / yö)</span><strong id="sleepVal" class="text-cyan">7,5 h</strong></div>
+                                <input type="range" id="sleepInput" min="4" max="10" step="0.5" value="7.5" aria-label="Unen määrä tunteina yössä">
+                            </div>
+                            <div class="slider-box">
+                                <div class="slider-top"><span>Liikunta (tuntia / vk)</span><strong id="exerciseVal" class="text-emerald">4,0 h</strong></div>
+                                <input type="range" id="exerciseInput" min="0" max="12" step="0.5" value="4.0" aria-label="Liikunnan määrä tunteina viikossa">
+                            </div>
+                        </div>
+                        <div class="grid-2" style="gap:14px;">
+                            <div class="slider-box">
+                                <div class="slider-top"><span>Koettu stressitaso (1–10)</span><strong id="stressVal">4 / 10</strong></div>
+                                <input type="range" id="stressInput" min="1" max="10" value="4" aria-label="Koettu stressitaso yhdestä kymmeneen">
+                            </div>
+                            <div class="slider-box">
+                                <label class="field-label" for="toxinInput">Nikotiini &amp; alkoholi</label>
+                                <select id="toxinInput">
+                                    <option value="none">Savuton, ei/vähän alkoholia</option>
+                                    <option value="moderate">Kohtuullinen alkoholi (2–5 annosta/vk)</option>
+                                    <option value="high">Tupakointi tai runsas alkoholinkäyttö</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="result-box">
+                        <div class="age-compare">
+                            <div>
+                                <div style="font-size:0.78rem; color:var(--muted);">Kalenteri-ikä</div>
+                                <div id="outChrono" class="age-num">40,0 v</div>
+                            </div>
+                            <div style="font-size:1.5rem; color:var(--muted);">→</div>
+                            <div>
+                                <div style="font-size:0.78rem; color:var(--cyan);">Biologinen ikä</div>
+                                <div id="outBio" class="age-num highlight">35,6 v</div>
+                            </div>
+                        </div>
+                        <div id="bioDiffBadge" class="badge badge-good">4,4 vuotta kronologista ikääsi nuorempi</div>
+                        <div style="text-align:left;">
+                            <div style="font-size:0.8rem; font-weight:700; color:#fff; margin-bottom:8px;">Tärkeimmät kehityskohteet sinulle:</div>
+                            <ul id="bioTips" style="list-style:none; font-size:0.85rem; color:#cbd5e1; display:flex; flex-direction:column; gap:6px;"></ul>
+                        </div>
+                        <p style="font-size:0.72rem; color:var(--muted); margin-top:16px;">Huom: Laskuri on elintapoihin perustuva suuntaa-antava arvio, ei kliininen <button type="button" class="term" data-term="epigeneettinen" aria-haspopup="dialog">epigeneettinen</button> veritesti.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="harjoitukset">
+            <h2>Pitkäikäisyyden harjoitusprotokolla</h2>
+            <p class="section-lead">Yhdistä aerobinen peruskunto, lihasvoima ja maksimaalinen hapenottokyky.</p>
+            <div class="grid-3">
+                <div class="card" style="border-left: 4px solid var(--emerald);">
+                    <h3 style="color:#fff; margin-bottom:8px;">Zone 2 -peruskestävyys (150–180 min/vk)</h3>
+                    <p style="font-size:0.9rem; color:var(--muted);"><button type="button" class="term" data-term="zone2" aria-haspopup="dialog">Zone 2</button> on kestävyysharjoittelun intensiteettialue (noin 60–70 % maksimisykkeestä), jossa pystyt puhumaan puuskuttamatta. Se tehostaa rasva-aineenvaihduntaa ja mitokondrioiden tiheyttä.</p>
+                </div>
+                <div class="card" style="border-left: 4px solid var(--cyan);">
+                    <h3 style="color:#fff; margin-bottom:8px;">Voimaharjoittelu (3x / vk)</h3>
+                    <p style="font-size:0.9rem; color:var(--muted);">Ehkäisee <button type="button" class="term" data-term="sarkopenia" aria-haspopup="dialog">sarkopeniaa</button> (lihaskatoa) ja luukatoa. Keskity moninivelliikkeisiin, puristusvoimaan ja hallittuun eksentriseen työhön.</p>
+                </div>
+                <div class="card" style="border-left: 4px solid var(--purple);">
+                    <h3 style="color:#fff; margin-bottom:8px;">VO2 Max -intervallit (1x / vk)</h3>
+                    <p style="font-size:0.9rem; color:var(--muted);">Esimerkiksi 4x4 minuutin vedot. <button type="button" class="term" data-term="vo2max" aria-haspopup="dialog">VO2 max</button> eli maksimaalinen hapenottokyky on yksi vahvimmista pitkän eliniän ennustajista.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="ravinto-tech">
+            <div class="grid-2">
+                <div class="panel">
+                    <h3 style="font-size:1.35rem; color:#fff; margin-bottom:16px;">Ikääntymistä hidastava ravinto &amp; yhdisteet</h3>
+                    <ul class="info-list">
+                        <li><strong class="text-emerald">Ristikukkaiset kasvikset &amp; <button type="button" class="term" data-term="sulforafaani" aria-haspopup="dialog">Sulforafaani</button>:</strong> Parsakaalin idut ja kaalit aktivoivat kehon omaa <button type="button" class="term" data-term="nrf2" aria-haspopup="dialog">Nrf2</button>-antioksidanttipuolustusta.</li>
+                        <li><strong class="text-emerald">Ekstra-neitsytoliiviöljy &amp; <button type="button" class="term" data-term="polyfenolit" aria-haspopup="dialog">Polyfenolit</button>:</strong> Runsaasti oleokantaalia, joka toimii luonnollisena tulehdusta vaimentavana yhdisteenä.</li>
+                        <li><strong class="text-emerald">Tutkitut ravintolisät (perusta):</strong> D3+K2-vitamiini, Omega-3 (EPA/DHA), Magnesiumbisglysinaatti, Kreatiinimonohydraatti (5 g/pv) sekä Kollageenipeptidit.</li>
+                        <li><strong class="text-cyan">Edistyneet molekyylit:</strong> <button type="button" class="term" data-term="nad-esiasteet" aria-haspopup="dialog">NAD+-esiasteet (NR/NMN)</button>, <button type="button" class="term" data-term="spermidiini" aria-haspopup="dialog">Spermidiini</button>, <button type="button" class="term" data-term="glynac" aria-haspopup="dialog">Glysiini + NAC (GlyNAC)</button> glutationitasojen tukemiseen.</li>
+                    </ul>
+                </div>
+                <div class="panel">
+                    <h3 style="font-size:1.35rem; color:#fff; margin-bottom:16px;">Nykyteknologia ja tekoälyn tuoma etu</h3>
+                    <ul class="info-list">
+                        <li><strong class="text-cyan">Tekoälypohjainen <button type="button" class="term" data-term="biomarkkeri" aria-haspopup="dialog">biomarkkerianalyysi</button>:</strong> Syötä laboratoriotulokset (<button type="button" class="term" data-term="apob" aria-haspopup="dialog">ApoB</button>, <button type="button" class="term" data-term="hba1c" aria-haspopup="dialog">HbA1c</button>, <button type="button" class="term" data-term="hscrp" aria-haspopup="dialog">hs-CRP</button>, <button type="button" class="term" data-term="ferritiini" aria-haspopup="dialog">ferritiini</button>) tekoälymalliin trendien ja optimaalisten viitearvojen tunnistamiseksi.</li>
+                        <li><strong class="text-cyan">Puettava biometria (<button type="button" class="term" data-term="hrv" aria-haspopup="dialog">HRV</button> &amp; Uni):</strong> Älysormukset ja -kellot seuraavat sykevälivaihtelua ja syvän unen vaiheita palautumisen optimoimiseksi.</li>
+                        <li><strong class="text-cyan">Jatkuva glukoosiseuranta (<button type="button" class="term" data-term="cgm" aria-haspopup="dialog">CGM</button>):</strong> Paljastaa yksilölliset verensokeripiikit ja auttaa ehkäisemään proteiinien sokeroitumista (<button type="button" class="term" data-term="age" aria-haspopup="dialog">AGE-tuotteet</button>).</li>
+                        <li><strong class="text-emerald"><button type="button" class="term" data-term="pbm" aria-haspopup="dialog">Punavaloterapia (PBM)</button> &amp; Lämpöaltistus:</strong> Stimuloi mitokondrioiden energiantuotantoa, ihon kollageenisynteesiä ja lämpöshokkiproteiineja.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="suunnitelma">
+            <div class="panel" style="border-color: rgba(52, 211, 153, 0.25);">
+                <h2>Henkilökohtainen ravintotaulukko &amp; AI-ruokalista</h2>
+                <p class="section-lead">Laske <button type="button" class="term" data-term="makroravinteet" aria-haspopup="dialog">makrot</button> ja ravintolisät, ja anna palvelimella toimivan Mistral-tekoälyn koota tulosten pohjalta 7 päivän ruokalista.</p>
+
+                <div class="grid-4" style="margin-bottom:18px;">
+                    <div>
+                        <label class="field-label" for="weightInput">Paino (kg)</label>
+                        <input type="number" id="weightInput" value="75" min="40" max="180">
+                    </div>
+                    <div>
+                        <label class="field-label" for="activityInput">Aktiivisuustaso</label>
+                        <select id="activityInput">
+                            <option value="28">Kevyt (istumatyö + kävely)</option>
+                            <option value="32" selected>Kohtalainen (3–4 treeniä/vk)</option>
+                            <option value="36">Aktiivinen (5+ treeniä/vk)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="field-label" for="goalInput">Päätavoite</label>
+                        <select id="goalInput">
+                            <option value="longevity">Solujen uudistuminen &amp; autofagia</option>
+                            <option value="muscle">Lihasmassan &amp; voiman ylläpito</option>
+                            <option value="metabolic">Aineenvaihdunnan optimointi</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="field-label" for="dietInput">Ruokavalio</label>
+                        <select id="dietInput">
+                            <option value="Kaikkiruokainen (Välimeri)">Kaikkiruokainen (Välimeri)</option>
+                            <option value="Pescovegetaarinen">Pescovegetaarinen</option>
+                            <option value="Vähähiilihydraattinen">Vähähiilihydraattinen</option>
+                            <option value="Kasvipohjainen">Kasvipohjainen</option>
+                        </select>
+                    </div>
+                </div>
+                <p id="planStatus" class="form-status" role="alert"></p>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th scope="col">Osa-alue</th>
+                                <th scope="col">Suositusmäärä / vrk</th>
+                                <th scope="col">Keskeiset lähteet &amp; ajoitus</th>
+                            </tr>
+                        </thead>
+                        <tbody id="planTableBody"></tbody>
+                    </table>
+                </div>
+
+                <div class="ai-box">
+                    <span class="tag text-cyan">Mistral AI • Palvelinpohjainen ravintosuunnittelu</span>
+                    <h3 style="color:#fff; font-size:1.2rem;">Tekoälypohjainen 7 päivän ruokalista &amp; ostoslista</h3>
+                    <p style="font-size:0.85rem; color:var(--muted); margin-top:4px;">Tekoälyluonti käyttää palvelimen ympäristömuuttujaan tallennettua API-avainta. Selaimeen ei syötetä avainta. Ilman tekoälypalvelua voit avata erikseen selkeästi merkityn yleisen esimerkkilistan.</p>
+                    <div class="ai-controls">
+                        <button type="button" id="aiGenerateBtn" class="btn btn-primary">Luo tekoälyruokalista</button>
+                        <button type="button" id="aiExampleBtn" class="btn btn-secondary">Näytä yleinen esimerkkilista</button>
+                    </div>
+                    <p id="aiStatus" class="ai-status" role="status" aria-live="polite"></p>
+
+                    <div id="aiLoading" class="hidden" role="status" aria-live="polite" style="margin-top:18px; color:var(--cyan); font-size:0.9rem; font-weight:600;">
+                        ⏳ Palvelin luo ruokalistaa annettujen makrojen ja ruokavalion pohjalta…
+                    </div>
+
+                    <div id="aiMealResult" class="hidden">
+                        <div id="mealDaysGrid" class="meal-grid"></div>
+                        <div class="shopping-box">
+                            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; gap:10px;">
+                                <strong class="text-emerald">🛒 Viikon koottu ostoslista</strong>
+                                <button type="button" id="copyShopBtn" class="btn btn-emerald btn-sm">Kopioi ostoslista</button>
+                            </div>
+                            <p id="shoppingListText" style="color:#e2e8f0;"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="kalenteri">
+            <div class="cal-header">
+                <div>
+                    <span class="tag text-amber">InfiCurrent Pro -demo</span>
+                    <h2>Muokattava henkilökohtainen tavoitekalenteri</h2>
+                    <p style="color:var(--muted); font-size:0.95rem; margin-top:4px;">Maanantai on avoinna kokeiluun. Koko viikon avaava demo ei sisällä maksua, tilausta tai palvelinpuolen käyttöoikeuden tarkistusta.</p>
+                </div>
+                <div style="display:flex; flex-wrap:wrap; gap:10px;">
+                    <button type="button" id="exportBtn" class="btn btn-secondary btn-sm">Vie varmuuskopio (JSON)</button>
+                    <button type="button" id="unlockBtn" class="btn btn-amber btn-sm" aria-pressed="false">Avaa koko viikko (demo)</button>
+                </div>
+            </div>
+
+            <div class="add-task-bar">
+                <select id="newTaskDay" aria-label="Tehtävän päivä">
+                    <option value="Maanantai">Maanantai</option>
+                    <option value="Tiistai">Tiistai</option>
+                    <option value="Keskiviikko">Keskiviikko</option>
+                    <option value="Torstai">Torstai</option>
+                    <option value="Perjantai">Perjantai</option>
+                    <option value="Lauantai">Lauantai</option>
+                    <option value="Sunnuntai">Sunnuntai</option>
+                </select>
+                <input type="time" id="newTaskTime" value="09:00" aria-label="Tehtävän kellonaika">
+                <select id="newTaskCat" aria-label="Tehtävän kategoria">
+                    <option value="Ravinto">Ravinto</option>
+                    <option value="Liikunta">Liikunta</option>
+                    <option value="Lisäravinteet">Lisäravinteet</option>
+                    <option value="Palautuminen">Palautuminen</option>
+                </select>
+                <input type="text" id="newTaskText" maxlength="500" placeholder="Kirjoita uusi tavoite tai rutiini (esim. Zone 2 -lenkki 45 min)" aria-label="Uuden tehtävän teksti">
+                <button type="button" id="addTaskBtn" class="btn btn-emerald">+ Lisää</button>
+            </div>
+            <p id="calendarStatus" class="form-status" role="status" aria-live="polite"></p>
+
+            <div id="calendarGrid" class="cal-grid"></div>
+        </section>
+    </main>
+
+    <footer>
+        <div style="font-weight:700; color:#fff; margin-bottom:8px; font-size:0.95rem;">InfiCurrent – Ikuinen elinvoiman virta &amp; Tieteellinen pitkäikäisyyden opas</div>
+        <p style="margin-bottom:10px;">Vastuuvapauslauseke: Sivuston sisältö, laskurit ja tekoälyn tuottamat ruokalistat on tarkoitettu vain tiedolliseen ja koulutukselliseen käyttöön, eivätkä ne korvaa lääketieteellistä neuvontaa, diagnoosia tai hoitoa. Keskustele aina terveydenhuollon ammattilaisen kanssa ennen uusien ravintolisien, paastoprotokollien tai vaativien liikuntaohjelmien aloittamista.</p>
+        <p style="font-size:0.75rem; color:#64748b;">This is for informational purposes only. For medical advice or diagnosis, consult a professional. AI responses may include mistakes.</p>
+    </footer>
+
+    <dialog id="termDialog" class="term-dialog" aria-labelledby="termDialogTitle" aria-describedby="termDialogDefinition">
+        <div class="term-dialog-inner">
+            <div class="term-dialog-header">
+                <span>Termin selitys</span>
+                <button type="button" id="termDialogClose" class="term-dialog-close" aria-label="Sulje termin selitys">×</button>
+            </div>
+            <h2 id="termDialogTitle"></h2>
+            <p id="termDialogDefinition"></p>
+            <p class="term-dialog-note">Yleinen tiedollinen selitys. Yksilöllistä terveys- tai hoitopäätöstä varten käänny terveydenhuollon ammattilaisen puoleen.</p>
+        </div>
+    </dialog>
+    <p id="termStatus" class="form-status" role="status"></p>
+
+    <script type="application/json" id="termGlossary">
+{
+  "autofagia": {
+    "term": "Autofagia",
+    "definition": "Solujen kierrätysprosessi, jossa solut hajottavat ja kierrättävät omia vaurioituneita tai tarpeettomia osiaan. Sen merkitys ihmisen pitkäikäisyyden kannalta on edelleen tutkimuksen kohteena."
+  },
+  "mitokondriot": {
+    "term": "Mitokondriot",
+    "definition": "Solujen rakenteita, jotka tuottavat suurimman osan solun käyttämästä energiasta. Niiden määrä ja toimintakyky vaihtelevat muun muassa kudoksen ja elintapojen mukaan."
+  },
+  "telomeerit": {
+    "term": "Telomeerit",
+    "definition": "Kromosomien päissä olevia suojaavia DNA-jaksoja. Ne lyhenevät solujen jakautuessa, mutta niiden pituus ei yksin määritä ihmisen biologista ikää tai terveyttä."
+  },
+  "senesenssi": {
+    "term": "Soluvanhuus eli senesenssi",
+    "definition": "Tila, jossa solu lakkaa jakautumasta mutta jää aineenvaihdunnallisesti aktiiviseksi. Tällaiset solut voivat erittää ympäristöönsä tulehdusta ja kudosten toimintaa häiritseviä aineita."
+  },
+  "spermidiini": {
+    "term": "Spermidiini",
+    "definition": "Solujen ja monien ruoka-aineiden luonnollinen polyamiini. Sitä tutkitaan muun muassa autofagiaan ja ikääntymiseen liittyen, mutta ravintolisän pitkäaikaisvaikutuksia ihmisillä ei tunneta vielä riittävästi."
+  },
+  "nad": {
+    "term": "NAD+",
+    "definition": "Nikotiiniamidiadeniinidinukleotidi on koentsyymi, joka osallistuu solujen energia-aineenvaihduntaan ja useisiin korjausprosesseihin."
+  },
+  "epigeneettinen": {
+    "term": "Epigeneettinen",
+    "definition": "Geenien toimintaa ja säätelyä kuvaava termi. Epigeneettiset muutokset eivät muuta DNA:n emäsjärjestystä, mutta ne voivat vaikuttaa siihen, miten geenejä luetaan."
+  },
+  "zone2": {
+    "term": "Zone 2",
+    "definition": "Kestävyysharjoittelun kevyehkö intensiteettialue, jossa hengitys kiihtyy mutta puhuminen vielä onnistuu. Tarkka syke- tai tehoalue on yksilöllinen eikä yksi prosentti sovi kaikille."
+  },
+  "sarkopenia": {
+    "term": "Sarkopenia",
+    "definition": "Lihasmassan, lihasvoiman ja fyysisen toimintakyvyn heikkenemistä. Siihen vaikuttavat muun muassa ikä, liikkuminen, ravitsemus ja sairaudet."
+  },
+  "vo2max": {
+    "term": "VO2 max",
+    "definition": "Maksimaalinen hapenottokyky eli suurin määrä happea, jonka elimistö voi käyttää minuutin aikana maksimaalisessa rasituksessa. Sitä käytetään kestävyyskunnon mittarina."
+  },
+  "sulforafaani": {
+    "term": "Sulforafaani",
+    "definition": "Ristikukkaisissa kasviksissa, erityisesti parsakaalin idussa, muodostuva rikkipitoinen yhdiste. Sitä tutkitaan muun muassa solujen puolustusjärjestelmien aktivoijana."
+  },
+  "nrf2": {
+    "term": "Nrf2",
+    "definition": "Solun säätelyproteiini, joka käynnistää useiden antioksidantti- ja vieroitusentsyymien tuotantoa. Sen aktiivisuus on osa solun omaa puolustusjärjestelmää."
+  },
+  "polyfenolit": {
+    "term": "Polyfenolit",
+    "definition": "Kasveissa esiintyvä laaja yhdisteryhmä, johon kuuluu muun muassa marjojen, teen, kaakaon ja oliiviöljyn väri- ja makuyhdisteitä. Yksittäisten yhdisteiden terveysvaikutukset vaihtelevat."
+  },
+  "nad-esiasteet": {
+    "term": "NAD+-esiasteet (NR/NMN)",
+    "definition": "Nikotiiniamidiribosidi (NR) ja nikotiiniamidimononukleotidi (NMN) ovat yhdisteitä, joita elimistö voi käyttää NAD+:n valmistamiseen. Niiden ikääntymistä hidastavaa tehoa ihmisillä ei ole osoitettu varmasti."
+  },
+  "glynac": {
+    "term": "GlyNAC",
+    "definition": "Glysiinin ja N-asetyylikysteiinin (NAC) yhdistelmä, jota on tutkittu glutationin tuotannon tukemisessa. Se ei ole vakiintunut ikääntymisen hoito."
+  },
+  "biomarkkeri": {
+    "term": "Biomarkkeri",
+    "definition": "Mitattava biologinen merkkiaine, esimerkiksi veriarvo, verenpaine tai fyysisen suorituskyvyn tulos. Yksittäistä arvoa tulkitaan aina muun tilanteen ja viitearvojen yhteydessä."
+  },
+  "apob": {
+    "term": "ApoB",
+    "definition": "Apolipoproteiini B on useiden kolesterolia kuljettavien partikkelien proteiini. Veren ApoB-pitoisuutta käytetään sydän- ja verisuonitautien riskin arvioinnissa."
+  },
+  "hba1c": {
+    "term": "HbA1c",
+    "definition": "Glykoitunut hemoglobiini kuvaa keskimääräistä verensokeritasoa noin viimeisten 2–3 kuukauden ajalta. Sitä käytetään muun muassa diabeteksen toteamisessa ja seurannassa."
+  },
+  "hscrp": {
+    "term": "hs-CRP",
+    "definition": "Herkällä menetelmällä mitattu C-reaktiivinen proteiini eli tulehdusmerkkiaine. Tulos voi nousta monista syistä, joten se ei yksin kerro tulehduksen aiheuttajaa."
+  },
+  "ferritiini": {
+    "term": "Ferritiini",
+    "definition": "Raudan varastointiin osallistuva proteiini. Veren ferritiini auttaa arvioimaan rautavarastoja, mutta tulehdus voi myös nostaa sen pitoisuutta."
+  },
+  "hrv": {
+    "term": "HRV eli sykevälivaihtelu",
+    "definition": "Peräkkäisten sydämenlyöntien välisen ajan vaihtelua. Sitä käytetään muun muassa palautumisen ja autonomisen hermoston seurantaan, mutta tulkinta on yksilöllinen."
+  },
+  "cgm": {
+    "term": "CGM eli jatkuva glukoosiseuranta",
+    "definition": "Ihon alle tai iholle asetettava sensori, joka mittaa kudosnesteen glukoosipitoisuutta säännöllisesti. Se ei mittaa verta suoraan, ja tulosten tulkinta kuuluu terveydenhuollon ammattilaiselle."
+  },
+  "age": {
+    "term": "AGE-tuotteet",
+    "definition": "Pitkälle glykoituneita eli sokeroituneita proteiineja tai rasvoja. Niitä muodostuu elimistössä ja myös ruoan voimakkaassa kuumentamisessa."
+  },
+  "pbm": {
+    "term": "Punavaloterapia eli PBM",
+    "definition": "Fotobiomodulaatio tarkoittaa punaisen tai lähi-infrapunavalon käyttöä kudosten käsittelyssä. Vaikutuksen näyttö riippuu voimakkaasti käyttökohteesta, annoksesta ja laitteesta."
+  },
+  "makroravinteet": {
+    "term": "Makroravinteet",
+    "definition": "Ravinnon energiaa antavat pääryhmät: hiilihydraatit, proteiinit ja rasvat. Alkoholikin sisältää energiaa, mutta se ei ole terveyden kannalta suositeltava energianlähde."
+  }
+}
+    </script>
+    <script type="module" src="app.js"></script>
+</body>
+</html>
