@@ -17,6 +17,7 @@ import {
 
 const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
 const appSource = await readFile(new URL("../app.js", import.meta.url), "utf8");
+const proSource = await readFile(new URL("../pro.js", import.meta.url), "utf8");
 const validInput = {
     calories: 2400,
     protein: 120,
@@ -104,7 +105,7 @@ test("rate limiter separates clients and resets after the window", () => {
 test("browser code contains no API key field, direct Mistral URL or inline handlers", () => {
     assert.doesNotMatch(html, /mistralApiKey|api\.mistral\.ai|onclick=|oninput=|onchange=/);
     assert.doesNotMatch(appSource, /mistralApiKey|api\.mistral\.ai/);
-    assert.match(appSource, /fetch\("\/api\/meal-plan"/);
+    assert.match(appSource, /apiFetch\("\/api\/meal-plan"/);
     assert.match(html, /<script type="module" src="app\.js"><\/script>/);
 });
 
@@ -116,11 +117,17 @@ test("AI and example states are separate and external text is rendered safely", 
     assert.doesNotMatch(appSource, /innerHTML = planData/);
 });
 
-test("Pro locking is explicitly a demo and adding a locked task does not unlock it", () => {
-    assert.match(html, /InfiCurrent Pro -demo/);
-    assert.match(html, /ei sisällä maksua, tilausta/);
-    assert.match(appSource, /Valittu päivä on lukittu\. Avaa koko viikko erillisellä demo-painikkeella\./);
-    assert.doesNotMatch(appSource, /if \(day !== "Maanantai" && !isProUnlocked\) unlockCalendar\(\)/);
+test("Pro locking uses server entitlement instead of a browser demo flag", () => {
+    assert.doesNotMatch(html, /Pro -demo|Avaa demo|demo-painikkeella/);
+    assert.doesNotMatch(appSource, /inficurrent_pro_unlocked|unlockCalendar/);
+    assert.match(appSource, /export function setProEntitlement/);
+    assert.match(appSource, /Valittu päivä on lukittu\. Kirjaudu sisään/);
+    assert.match(proSource, /\/api\/billing\/checkout/);
+    assert.match(proSource, /\/api\/sync/);
+    assert.match(proSource, /\/api\/pro\/bootstrap/);
+    assert.match(proSource, /Pro-ohjelma on lukittu/);
+    assert.doesNotMatch(proSource, /buildProgramWeek|getMonthlyTheme/);
+    assert.match(appSource, /Lukittu Pro-sisältö/);
 });
 
 test("every blue term has a glossary entry and every glossary entry is used", () => {
@@ -151,4 +158,13 @@ test("every JavaScript element reference exists in the HTML", () => {
     for (const id of new Set(references)) {
         assert.match(html, new RegExp(`id="${id}"`), `missing HTML id: ${id}`);
     }
+});
+
+test("every Pro module element reference exists in the HTML", () => {
+    const references = [...proSource.matchAll(/element\("([^"]+)"\)/g)].map(result => result[1]);
+    assert.ok(references.length > 30);
+    for (const id of new Set(references)) {
+        assert.match(html, new RegExp(`id="${id}"`), `missing Pro HTML id: ${id}`);
+    }
+    assert.match(html, /<script type="module" src="pro\.js"><\/script>/);
 });

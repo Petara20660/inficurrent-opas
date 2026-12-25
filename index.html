@@ -287,7 +287,37 @@
         [data-tone="error"] { color: #f87171; }
         [data-tone="warning"] { color: var(--amber); }
         [data-tone="success"] { color: var(--emerald); }
-        button:disabled { cursor: wait; opacity: 0.55; }
+        button:disabled { cursor: not-allowed; opacity: 0.55; }
+        .pro-panel { border-color: rgba(251, 191, 36, 0.35); }
+        .pro-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 18px; margin: 22px 0; }
+        .pro-grid h3, .program-week h3 { color: #fff; margin-bottom: 8px; }
+        .pro-grid p { color: var(--muted); font-size: 0.88rem; }
+        .pro-grid label { display: block; margin: 12px 0 6px; color: var(--muted); font-size: 0.8rem; font-weight: 700; }
+        .pro-grid select { margin-bottom: 12px; }
+        .program-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 18px; margin-top: 20px; }
+        .program-week { display: flex; flex-direction: column; gap: 10px; }
+        .program-week p { color: var(--muted); font-size: 0.86rem; }
+        .program-week-done { border-color: rgba(52, 211, 153, 0.55); }
+        .program-task-list { display: flex; flex-direction: column; gap: 9px; padding-left: 18px; color: #cbd5e1; font-size: 0.82rem; }
+        .program-task-list strong { color: var(--cyan); }
+        .program-nutrition { padding: 10px; border-radius: 10px; background: #0b0f17; }
+        .program-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; }
+        .account-dialog { width: min(680px, calc(100% - 32px)); max-height: calc(100vh - 32px); overflow-y: auto; }
+        .auth-form { display: grid; gap: 12px; margin: 18px 0; padding: 16px; border: 1px solid var(--border); border-radius: 14px; background: #0b0f17; }
+        .auth-form h3 { color: #fff; }
+        .auth-form label { display: grid; gap: 6px; color: var(--muted); font-size: 0.8rem; font-weight: 700; }
+        .allergy-fieldset { margin: 18px 0 12px; padding: 14px; border: 1px solid var(--border); border-radius: 14px; }
+        .allergy-fieldset legend { padding: 0 6px; color: var(--muted); font-size: 0.8rem; font-weight: 700; }
+        .allergy-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; }
+        .allergy-option { display: flex; align-items: center; gap: 8px; padding: 8px; border-radius: 8px; background: #0b0f17; color: #cbd5e1; font-size: 0.85rem; }
+        .allergy-option input { width: auto; accent-color: var(--emerald); }
+        .print-report { display: none; }
+        @media print {
+            body { background: #fff; color: #000; }
+            body > *:not(#reportPrint) { display: none !important; }
+            #reportPrint { display: block !important; padding: 24px; color: #000; }
+            #reportContent { white-space: pre-wrap; font: 12pt/1.5 Arial, sans-serif; }
+        }
     </style>
 </head>
 <body>
@@ -320,7 +350,7 @@
                 <a href="#harjoitukset">Harjoitukset</a>
                 <a href="#ravinto-tech">Aineet &amp; AI</a>
                 <a href="#suunnitelma">Ravinto &amp; Ruokalista</a>
-                <a href="#kalenteri" class="nav-cta">InfiCurrent Pro</a>
+                <a href="#pro" class="nav-cta">InfiCurrent Pro</a>
             </div>
         </div>
     </nav>
@@ -507,6 +537,24 @@
                         </select>
                     </div>
                 </div>
+                <div id="nutritionPreferences">
+                    <fieldset id="allergyFieldset" class="allergy-fieldset" disabled>
+                        <legend>Allergeenit · Pro-toiminto</legend>
+                        <div class="allergy-grid">
+                            <label class="allergy-option"><input type="checkbox" name="allergy" value="maito"> Maito</label>
+                            <label class="allergy-option"><input type="checkbox" name="allergy" value="gluteeni"> Gluteeni</label>
+                            <label class="allergy-option"><input type="checkbox" name="allergy" value="kala"> Kala</label>
+                            <label class="allergy-option"><input type="checkbox" name="allergy" value="äyriäiset"> Äyriäiset</label>
+                            <label class="allergy-option"><input type="checkbox" name="allergy" value="pähkinät"> Pähkinät</label>
+                            <label class="allergy-option"><input type="checkbox" name="allergy" value="kananmuna"> Kananmuna</label>
+                            <label class="allergy-option"><input type="checkbox" name="allergy" value="soija"> Soija</label>
+                            <label class="allergy-option"><input type="checkbox" name="allergy" value="seesami"> Seesami</label>
+                        </div>
+                    </fieldset>
+                    <label class="field-label" for="dietDislikes">Muut vältettävät ruoat · Pro-toiminto</label>
+                    <input type="text" id="dietDislikes" maxlength="200" placeholder="Esim. sienet tai korianteri" disabled>
+                </div>
+                <p id="nutritionStatus" class="form-status" role="status"></p>
                 <p id="planStatus" class="form-status" role="alert"></p>
 
                 <div class="table-wrap">
@@ -550,16 +598,68 @@
             </div>
         </section>
 
+        <section id="pro">
+            <div class="panel pro-panel">
+                <div class="cal-header">
+                    <div>
+                        <span class="tag text-amber">InfiCurrent Pro · 19 €/kk</span>
+                        <h2>8 viikon ohjattu hyvinvointiohjelma</h2>
+                        <p style="color:var(--muted); font-size:0.95rem; margin-top:4px;">Etenevä ohjelma, siihen liittyvä ruokalista, pilvitallennus, muistutukset ja kuukausiraportti. Kyseessä on yleinen hyvinvointityökalu, ei lääketieteellinen hoito-ohjelma.</p>
+                    </div>
+                    <button type="button" id="openAccountBtn" class="btn btn-amber">Kirjaudu / luo tili</button>
+                </div>
+                <p id="proStatus" class="form-status" role="status"></p>
+                <p id="syncStatus" class="form-status" role="status" aria-live="polite"></p>
+
+                <div class="pro-grid">
+                    <div class="card">
+                        <h3>Ohjelman valinnat</h3>
+                        <label for="programLevel">Kokemustaso</label>
+                        <select id="programLevel" disabled>
+                            <option value="aloittelija">Aloittelija</option>
+                            <option value="keskitaso">Keskitaso</option>
+                            <option value="kokenut">Kokenut</option>
+                        </select>
+                        <label for="programGoal">Päätavoite</label>
+                        <select id="programGoal" disabled>
+                            <option value="kunto">Yleinen kunto</option>
+                            <option value="voima">Voima</option>
+                            <option value="palautuminen">Palautuminen</option>
+                        </select>
+                        <button type="button" id="startProgramBtn" class="btn btn-primary" disabled>Aloita 8 viikon ohjelma</button>
+                        <p id="programStatus" class="form-status" role="status"></p>
+                    </div>
+                    <div class="card">
+                        <h3>Kuukauden teema</h3>
+                        <h4 id="monthlyThemeTitle" style="color:var(--cyan); margin-bottom:8px;"></h4>
+                        <p id="monthlyThemeDescription"></p>
+                        <p id="monthlyThemeAction" style="margin-top:10px; color:var(--emerald);"></p>
+                    </div>
+                    <div class="card">
+                        <h3>Muistutukset ja raportti</h3>
+                        <div class="program-actions">
+                            <button type="button" id="enableRemindersBtn" class="btn btn-secondary btn-sm" disabled>Ota selaimen muistutukset käyttöön</button>
+                            <button type="button" id="printReportBtn" class="btn btn-secondary btn-sm" disabled>Tulosta / tallenna PDF</button>
+                        </div>
+                        <p id="reminderStatus" class="form-status" role="status"></p>
+                    </div>
+                </div>
+
+                <p id="programProgress" style="color:var(--muted); font-size:0.9rem;"></p>
+                <div id="programGrid" class="program-grid"></div>
+            </div>
+        </section>
+
         <section id="kalenteri">
             <div class="cal-header">
                 <div>
-                    <span class="tag text-amber">InfiCurrent Pro -demo</span>
+                    <span class="tag text-amber">InfiCurrent Pro</span>
                     <h2>Muokattava henkilökohtainen tavoitekalenteri</h2>
-                    <p style="color:var(--muted); font-size:0.95rem; margin-top:4px;">Maanantai on avoinna kokeiluun. Koko viikon avaava demo ei sisällä maksua, tilausta tai palvelinpuolen käyttöoikeuden tarkistusta.</p>
+                    <p style="color:var(--muted); font-size:0.95rem; margin-top:4px;">Maanantai on vapaa kokeilu. Muut päivät, pilvisynkronointi ja ohjelman tehtävät vaativat aktiivisen Pro-tilauksen. Käyttöoikeus varmistetaan palvelimelta. Tehtävät ovat viikkopohja, ja suoritukset nollautuvat maanantaina.</p>
                 </div>
                 <div style="display:flex; flex-wrap:wrap; gap:10px;">
                     <button type="button" id="exportBtn" class="btn btn-secondary btn-sm">Vie varmuuskopio (JSON)</button>
-                    <button type="button" id="unlockBtn" class="btn btn-amber btn-sm" aria-pressed="false">Avaa koko viikko (demo)</button>
+                    <button type="button" id="unlockBtn" class="btn btn-amber btn-sm" aria-pressed="false">Kirjaudu tai tutustu Pro:hon</button>
                 </div>
             </div>
 
@@ -606,6 +706,53 @@
             <p class="term-dialog-note">Yleinen tiedollinen selitys. Yksilöllistä terveys- tai hoitopäätöstä varten käänny terveydenhuollon ammattilaisen puoleen.</p>
         </div>
     </dialog>
+    <dialog id="accountDialog" class="term-dialog account-dialog" aria-label="InfiCurrent-tili">
+        <div class="term-dialog-inner">
+            <div class="term-dialog-header">
+                <span>InfiCurrent-tili ja tilaus</span>
+                <button type="button" class="term-dialog-close" data-close-dialog="accountDialog" aria-label="Sulje tilidialogi">×</button>
+            </div>
+            <div id="authView">
+                <h2>Kirjaudu tai luo tili</h2>
+                <p>Tili tarvitaan Pro-tilaukseen, pilvitallennukseen ja laitteiden väliseen synkronointiin.</p>
+                <form id="loginForm" class="auth-form">
+                    <h3>Kirjaudu sisään</h3>
+                    <label>Sähköpostiosoite<input type="email" name="email" required autocomplete="email" maxlength="320"></label>
+                    <label>Salasana<input type="password" name="password" required minlength="12" maxlength="128" autocomplete="current-password"></label>
+                    <button type="submit" class="btn btn-primary">Kirjaudu</button>
+                </form>
+                <form id="registerForm" class="auth-form">
+                    <h3>Luo uusi tili</h3>
+                    <label>Sähköpostiosoite<input type="email" name="email" required autocomplete="email" maxlength="320"></label>
+                    <label>Salasana · vähintään 12 merkkiä<input type="password" name="password" required minlength="12" maxlength="128" autocomplete="new-password"></label>
+                    <p class="term-dialog-note">Salasanasta tallennetaan vain scrypt-tiiviste. Istunto evästetään HttpOnly- ja SameSite=Strict-suojauksilla.</p>
+                    <button type="submit" class="btn btn-emerald">Luo tili</button>
+                </form>
+            </div>
+            <div id="accountView" class="hidden">
+                <h2>Oma tili</h2>
+                <p><strong>Sähköposti:</strong> <span id="accountEmail"></span></p>
+                <p id="subscriptionStatus"></p>
+                <p id="checkoutPrice" class="term-dialog-note"></p>
+                <div class="program-actions">
+                    <button type="button" id="checkoutBtn" class="btn btn-amber" disabled>Siirry Paddle-kassalle</button>
+                    <button type="button" id="portalBtn" class="btn btn-secondary" disabled>Hallinnoi tilausta</button>
+                    <button type="button" id="refreshSessionBtn" class="btn btn-secondary">Päivitä tilauksen tila</button>
+                    <button type="button" id="exportCloudBtn" class="btn btn-secondary" disabled>Vie Pro-tiedot (JSON)</button>
+                    <button type="button" id="deleteCloudBtn" class="btn btn-secondary" disabled>Poista pilvitiedot</button>
+                    <button type="button" id="logoutBtn" class="btn btn-secondary">Kirjaudu ulos</button>
+                </div>
+            </div>
+            <p id="authStatus" class="form-status" role="alert"></p>
+            <p id="billingStatus" class="form-status" role="status" aria-live="polite"></p>
+        </div>
+    </dialog>
+
+    <section id="reportPrint" class="print-report" aria-label="InfiCurrent Pro -raportti">
+        <h1>InfiCurrent Pro</h1>
+        <div id="reportContent"></div>
+    </section>
+
     <p id="termStatus" class="form-status" role="status"></p>
 
     <script type="application/json" id="termGlossary">
@@ -713,5 +860,6 @@
 }
     </script>
     <script type="module" src="app.js"></script>
+    <script type="module" src="pro.js"></script>
 </body>
 </html>

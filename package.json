@@ -5,10 +5,10 @@
   "type": "module",
   "scripts": {
     "start": "node server.mjs",
-    "check": "node --check app.js && node --check server.mjs",
+    "check": "node --check app.js && node --check pro.js && node --check api.js && node --check pro-shared.mjs && node --check pro-content.mjs && node --check db.mjs && node --check auth.mjs && node --check paddle.mjs && node --check billing.mjs && node --check server.mjs",
     "test": "node --test tests/*.test.mjs"
   },
   "engines": {
-    "node": ">=18"
+    "node": ">=22.5.0"
   }
 }

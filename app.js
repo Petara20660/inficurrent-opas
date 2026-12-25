@@ -1,3 +1,6 @@
+import { apiFetch } from "./api.js";
+import { getWeekKey } from "./pro-shared.mjs";
+
 export const DAYS_ORDER = ["Maanantai", "Tiistai", "Keskiviikko", "Torstai", "Perjantai", "Lauantai", "Sunnuntai"];
 export const TASK_CATEGORIES = ["Ravinto", "Liikunta", "Lisäravinteet", "Palautuminen"];
 
@@ -284,6 +287,8 @@ async function generateAIMealPlan() {
     if (!macrosValid || aiRequestActive) return;
 
     const diet = document.getElementById("dietInput").value;
+    const allergies = [...document.querySelectorAll('input[name="allergy"]:checked')].map(input => input.value);
+    const dislikes = document.getElementById("dietDislikes")?.value.trim() || "";
     const loading = document.getElementById("aiLoading");
     const resultBox = document.getElementById("aiMealResult");
     const generateButton = document.getElementById("aiGenerateBtn");
@@ -299,7 +304,7 @@ async function generateAIMealPlan() {
     setStatus("aiStatus", "Lähetetään pyyntö palvelimelle…");
 
     try {
-        const response = await fetch("/api/meal-plan", {
+        const response = await apiFetch("/api/meal-plan", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
@@ -307,7 +312,9 @@ async function generateAIMealPlan() {
                 protein: currentMacros.protein,
                 fats: currentMacros.fats,
                 carbs: currentMacros.carbs,
-                diet
+                diet,
+                allergies,
+                dislikes
             }),
             signal: controller.signal
         });
@@ -334,6 +341,12 @@ async function generateAIMealPlan() {
 }
 
 function showExampleMealPlan() {
+    const allergies = [...document.querySelectorAll('input[name="allergy"]:checked')].map(input => input.value);
+    if (allergies.length > 0) {
+        document.getElementById("aiMealResult").classList.add("hidden");
+        setStatus("aiStatus", "Yleinen esimerkkilista voi sisältää valitsemiasi allergeeneja, joten sitä ei näytetä allergeenivalintojen kanssa.", "error");
+        return;
+    }
     renderMealPlan(getFallbackMealPlan());
     document.getElementById("aiMealResult").classList.remove("hidden");
     setStatus("aiStatus", "Yleinen esimerkkilista: ei tekoälyä eikä valittuihin makroihin tai ruokavalioon perustuvaa suunnittelua.", "warning");
@@ -354,25 +367,61 @@ async function copyShoppingList() {
 }
 
 function loadFromDatabase() {
+    isProUnlocked = false;
     try {
         const saved = localStorage.getItem("inficurrent_tasks_v1");
-        const proState = localStorage.getItem("inficurrent_pro_unlocked");
-        isProUnlocked = proState === "true";
         calendarTasks = saved ? validateCalendarTasks(JSON.parse(saved)) : DEFAULT_TASKS.map(task => ({ ...task }));
     } catch {
-        isProUnlocked = false;
         calendarTasks = DEFAULT_TASKS.map(task => ({ ...task }));
         setStatus("calendarStatus", "Tallennettuja kalenteritietoja ei voitu lukea. Näytetään oletustehtävät.", "warning");
     }
 
-    if (isProUnlocked) updateProButtonUI();
+    try {
+        const weekKey = getWeekKey();
+        if (localStorage.getItem("inficurrent_week_key") !== weekKey) {
+            calendarTasks = calendarTasks.map(task => ({ ...task, done: false }));
+            localStorage.setItem("inficurrent_tasks_v1", JSON.stringify(calendarTasks));
+        }
+        localStorage.setItem("inficurrent_week_key", weekKey);
+    } catch {
+        setStatus("calendarStatus", "Viikkonollausta ei voitu tallentaa tähän selaimeen.", "warning");
+    }
+
+    updateProButtonUI();
 }
 
 function saveToDatabase() {
     try {
         localStorage.setItem("inficurrent_tasks_v1", JSON.stringify(calendarTasks));
+        localStorage.setItem("inficurrent_week_key", getWeekKey());
     } catch {
         setStatus("calendarStatus", "Kalenterin tallentaminen tähän selaimeen epäonnistui.", "error");
+    }
+    document.dispatchEvent(new CustomEvent("inficurrent:calendar-changed", { detail: { tasks: getCalendarTasks() } }));
+}
+
+export function getCalendarTasks() {
+    return calendarTasks.map(task => ({ ...task }));
+}
+
+export function applyCalendarTasks(tasks) {
+    calendarTasks = validateCalendarTasks(tasks);
+    if (typeof localStorage !== "undefined") {
+        try {
+            localStorage.setItem("inficurrent_tasks_v1", JSON.stringify(calendarTasks));
+            localStorage.setItem("inficurrent_week_key", getWeekKey());
+        } catch {
+            setStatus("calendarStatus", "Kalenterin paikallinen tallentaminen epäonnistui.", "warning");
+        }
+    }
+    if (typeof document !== "undefined") renderCalendar();
+}
+
+export function setProEntitlement(pro) {
+    isProUnlocked = Boolean(pro);
+    if (typeof document !== "undefined") {
+        updateProButtonUI();
+        renderCalendar();
     }
 }
 
@@ -392,9 +441,9 @@ function renderCalendar() {
             <div class="day-card ${index === 0 ? "active-day" : ""}">
                 ${locked ? `
                     <div class="lock-overlay">
-                        <span class="text-amber" style="font-weight:700; font-size:0.9rem; margin-bottom:6px;">🔒 InfiCurrent Pro -demo</span>
-                        <p style="font-size:0.8rem; color:var(--muted); margin-bottom:12px;">Avaa ${escapeHTML(day)} ja koko viikko demo-tilassa. Ei maksua eikä tilausta.</p>
-                        <button type="button" data-action="unlock" class="btn btn-amber btn-sm">Avaa demo</button>
+                        <span class="text-amber" style="font-weight:700; font-size:0.9rem; margin-bottom:6px;">🔒 InfiCurrent Pro</span>
+                        <p style="font-size:0.8rem; color:var(--muted); margin-bottom:12px;">Avaa ${escapeHTML(day)} ja koko viikko Pro-tilauksella. Käyttöoikeus varmistetaan palvelimelta.</p>
+                        <button type="button" data-action="pro" class="btn btn-amber btn-sm">Kirjaudu tai tutustu Pro:hon</button>
                     </div>
                 ` : ""}
                 <div class="day-top">
@@ -405,7 +454,7 @@ function renderCalendar() {
                     <div class="progress-fill" style="width:${percent}%"></div>
                 </div>
                 <div>
-                    ${tasks.length === 0 ? '<p style="font-size:0.82rem; color:var(--muted);">Ei vielä tavoitteita.</p>' : tasks.map(task => `
+                    ${locked ? '<p style="font-size:0.82rem; color:var(--muted);">Lukittu Pro-sisältö.</p>' : tasks.length === 0 ? '<p style="font-size:0.82rem; color:var(--muted);">Ei vielä tavoitteita.</p>' : tasks.map(task => `
                         <div class="task-item">
                             <label class="task-left">
                                 <input type="checkbox" data-action="toggle" data-id="${task.id}" ${task.done ? "checked" : ""} aria-label="${escapeHTML(`Muuta tehtävän ${task.text} tilaa`)}">
@@ -439,7 +488,7 @@ function addCalendarTask() {
         return;
     }
     if (isDayLocked(day)) {
-        setStatus("calendarStatus", "Valittu päivä on lukittu. Avaa koko viikko erillisellä demo-painikkeella.", "warning");
+        setStatus("calendarStatus", "Valittu päivä on lukittu. Kirjaudu sisään ja avaa koko viikko Pro-tilauksella.", "warning");
         return;
     }
 
@@ -454,7 +503,7 @@ function toggleTask(id) {
     const task = calendarTasks.find(item => item.id === id);
     if (!task) return;
     if (isDayLocked(task.day)) {
-        setStatus("calendarStatus", "Avaa koko viikko demo-painikkeella ennen tehtävien muokkaamista.", "warning");
+        setStatus("calendarStatus", "Avaa koko viikko Pro-tilauksella ennen tehtävien muokkaamista.", "warning");
         return;
     }
 
@@ -467,7 +516,7 @@ function deleteTask(id) {
     const task = calendarTasks.find(item => item.id === id);
     if (!task) return;
     if (isDayLocked(task.day)) {
-        setStatus("calendarStatus", "Avaa koko viikko demo-painikkeella ennen tehtävien muokkaamista.", "warning");
+        setStatus("calendarStatus", "Avaa koko viikko Pro-tilauksella ennen tehtävien muokkaamista.", "warning");
         return;
     }
 
@@ -477,25 +526,17 @@ function deleteTask(id) {
     setStatus("calendarStatus", "Tavoite poistettu.", "success");
 }
 
-function unlockCalendar() {
-    isProUnlocked = true;
-    let persisted = true;
-    try {
-        localStorage.setItem("inficurrent_pro_unlocked", "true");
-    } catch {
-        persisted = false;
-    }
-    updateProButtonUI();
-    renderCalendar();
-    setStatus("calendarStatus", persisted ? "Koko viikko avattu demo-tilassa. Ei maksua eikä tilausta." : "Koko viikko avattiin vain tähän välilehteen, koska selaimen tallennus ei onnistunut.", persisted ? "success" : "warning");
+function openPro() {
+    document.dispatchEvent(new CustomEvent("inficurrent:open-pro"));
 }
 
 function updateProButtonUI() {
     const button = document.getElementById("unlockBtn");
-    button.textContent = "✓ Koko viikko avattu (demo)";
-    button.classList.remove("btn-amber");
-    button.classList.add("btn-emerald");
-    button.setAttribute("aria-pressed", "true");
+    if (!button) return;
+    button.textContent = isProUnlocked ? "✓ Pro aktiivinen" : "Kirjaudu tai tutustu Pro:hon";
+    button.classList.toggle("btn-emerald", isProUnlocked);
+    button.classList.toggle("btn-amber", !isProUnlocked);
+    button.setAttribute("aria-pressed", String(isProUnlocked));
 }
 
 function exportCalendarJSON() {
@@ -552,7 +593,7 @@ export function init() {
     document.getElementById("aiGenerateBtn").addEventListener("click", generateAIMealPlan);
     document.getElementById("aiExampleBtn").addEventListener("click", showExampleMealPlan);
     document.getElementById("copyShopBtn").addEventListener("click", copyShoppingList);
-    document.getElementById("unlockBtn").addEventListener("click", unlockCalendar);
+    document.getElementById("unlockBtn").addEventListener("click", openPro);
     document.getElementById("exportBtn").addEventListener("click", exportCalendarJSON);
     document.getElementById("addTaskBtn").addEventListener("click", addCalendarTask);
     document.getElementById("newTaskText").addEventListener("keydown", event => {
@@ -568,7 +609,7 @@ export function init() {
         const button = event.target.closest?.("button[data-action]");
         if (!button) return;
         if (button.dataset.action === "delete") deleteTask(Number(button.dataset.id));
-        if (button.dataset.action === "unlock") unlockCalendar();
+        if (button.dataset.action === "pro") openPro();
     });
 
     calcBioAge();
@@ -576,6 +617,7 @@ export function init() {
     loadFromDatabase();
     renderCalendar();
     initGlossary();
+    document.dispatchEvent(new CustomEvent("inficurrent:ready"));
 }
 
 if (typeof document !== "undefined") {
