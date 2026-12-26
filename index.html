@@ -322,6 +322,30 @@
             max-width: 900px;
             margin: 40px auto 0;
         }
+
+        @media print {
+            @page { margin: 1.5cm; }
+            body { background: #fff !important; color: #000 !important; }
+            nav, button, .btn, input, select, .hero-actions, .ai-controls, .add-task-bar { display: none !important; }
+            input[type="checkbox"] { display: inline !important; }
+            header { padding: 20px 0 10px; }
+            section { padding: 16px 0; }
+            h1, h2, h3, h4, p, li, td, th, span, strong, div, a, footer, label { color: #000 !important; }
+            .gradient-text { background: none !important; -webkit-text-fill-color: #000 !important; }
+            .panel, .card, .day-card, .meal-card, .care-instruction, .ai-box, .result-box, .slider-box, .info-list li, .task-item, .shopping-box {
+                background: #fff !important;
+                border: 1px solid #999 !important;
+            }
+            .pill, .badge, .cat-pill, .tag { background: #fff !important; border: 1px solid #999 !important; }
+            .progress-track { background: #eee !important; border: 1px solid #999; }
+            .progress-fill { background: #666 !important; }
+            .care-table { min-width: 0; }
+            .table-wrap { overflow: visible; }
+            .cal-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+            .day-card { min-height: 0; break-inside: avoid; }
+            .meal-card, .care-instruction, .card { break-inside: avoid; }
+            footer { border-top: 1px solid #999; margin-top: 20px; }
+        }
     </style>
 </head>
 <body>
@@ -779,6 +803,8 @@
                 </div>
                 <div style="display:flex; flex-wrap:wrap; gap:10px;">
                     <button onclick="exportCalendarJSON()" class="btn btn-secondary btn-sm">Vie varmuuskopio (JSON)</button>
+                    <button onclick="document.getElementById('importFile').click()" class="btn btn-secondary btn-sm">Tuo varmuuskopio</button>
+                    <input type="file" id="importFile" accept=".json,application/json" class="hidden" onchange="importCalendarJSON(event)">
                 </div>
             </div>
 
@@ -1044,6 +1070,10 @@
             localStorage.setItem('inficurrent_tasks_v1', JSON.stringify(calendarTasks));
         }
 
+        function escapeHtml(s) {
+            return String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+        }
+
         function renderCalendar() {
             const grid = document.getElementById('calendarGrid');
             grid.innerHTML = DAYS_ORDER.map((day, idx) => {
@@ -1067,7 +1097,7 @@
                                         <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleTask(${t.id})">
                                         <div>
                                             <span class="cat-pill cat-${t.cat}">${t.time} • ${t.cat}</span>
-                                            <div class="${t.done ? 'task-done' : ''}">${t.text}</div>
+                                            <div class="${t.done ? 'task-done' : ''}">${escapeHtml(t.text)}</div>
                                         </div>
                                     </label>
                                     <button class="del-btn" onclick="deleteTask(${t.id})" title="Poista" aria-label="Poista tehtävä">✕</button>
@@ -1116,6 +1146,37 @@
             document.body.appendChild(dlAnchor);
             dlAnchor.click();
             dlAnchor.remove();
+        }
+
+        function importCalendarJSON(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = e => {
+                try {
+                    const data = JSON.parse(e.target.result);
+                    if (!Array.isArray(data)) throw new Error('invalid');
+                    const validCats = ["Ravinto", "Liikunta", "Lisäravinteet", "Palautuminen"];
+                    const cleaned = data
+                        .filter(t => t && typeof t.text === 'string' && DAYS_ORDER.includes(t.day) && typeof t.time === 'string' && /^([01]\d|2[0-3]):[0-5]\d$/.test(t.time) && validCats.includes(t.cat))
+                        .map((t, i) => ({
+                            id: typeof t.id === 'number' ? t.id : Date.now() + i,
+                            day: t.day,
+                            time: t.time,
+                            cat: t.cat,
+                            text: t.text,
+                            done: !!t.done
+                        }));
+                    if (!confirm(`Tuodaanko ${cleaned.length} tehtävää? Nykyinen kalenteri korvataan.`)) return;
+                    calendarTasks = cleaned;
+                    saveToDatabase();
+                    renderCalendar();
+                } catch (err) {
+                    alert('Tiedosto ei ole validi InfiCurrent-varmuuskopio (JSON).');
+                }
+            };
+            reader.readAsText(file);
+            event.target.value = '';
         }
 
         // Initialize
