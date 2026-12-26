@@ -4,6 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>InfiCurrent – Ikuinen elinvoiman virta & Pitkäikäisyyden opas</title>
+    <meta name="description" content="InfiCurrent yhdistää pitkäikäisyystutkimuksen, täsmäravitsemuksen, optimaalisen liikunnan ja tekoälyn selkeäksi arjen järjestelmäksi. Ilmainen opas: biologisen iän laskuri, harjoitukset, kehonhuolto ja muokattava tavoitekalenteri.">
+    <meta name="theme-color" content="#0b0f17">
+    <meta property="og:title" content="InfiCurrent – Ikuinen elinvoiman virta & Pitkäikäisyyden opas">
+    <meta property="og:description" content="Tieteellinen opas hitaaseen ikääntymiseen: biologisen iän laskuri, harjoitusprotokolla, kehonhuolto ja muokattava tavoitekalenteri.">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="fi_FI">
+    <meta property="og:url" content="https://inficurrent-opas.netlify.app/">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Crect width='44' height='44' rx='12' fill='%230b0f17'/%3E%3Cpath d='M14.5 26C11.4624 26 9 23.7614 9 21C9 18.2386 11.4624 16 14.5 16C18.5 16 25.5 26 29.5 26C32.5376 26 35 23.7614 35 21C35 18.2386 32.5376 16 29.5 16C25.5 16 18.5 26 14.5 26Z' stroke='%2334d399' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Cpath d='M12 31.5C16.5 29.5 27.5 33.5 32 30.5' stroke='%2338bdf8' stroke-width='1.6' stroke-linecap='round' stroke-opacity='0.75' fill='none'/%3E%3C/svg%3E">
     <style>
         :root {
             --bg: #0b0f17;
@@ -128,7 +136,7 @@
         .btn-emerald:hover { background: #6ee7b7; }
         .btn-sm { padding: 8px 14px; font-size: 0.82rem; border-radius: 8px; }
 
-        section { padding: 54px 0; }
+        section { padding: 54px 0; scroll-margin-top: 84px; }
         h2 { font-size: 1.9rem; font-weight: 800; color: #fff; letter-spacing: -0.01em; }
         .section-lead { color: var(--muted); margin-top: 6px; margin-bottom: 30px; font-size: 0.98rem; }
 
@@ -1062,7 +1070,7 @@
                                             <div class="${t.done ? 'task-done' : ''}">${t.text}</div>
                                         </div>
                                     </label>
-                                    <button class="del-btn" onclick="deleteTask(${t.id})" title="Poista">✕</button>
+                                    <button class="del-btn" onclick="deleteTask(${t.id})" title="Poista" aria-label="Poista tehtävä">✕</button>
                                 </div>
                             `).join('')}
                         </div>
