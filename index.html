@@ -71,6 +71,17 @@
             font-weight: 600;
         }
         .nav-cta:hover { background: var(--emerald); color: #0b0f17 !important; }
+        .lang-select {
+            width: auto;
+            padding: 8px 10px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            border-radius: 10px;
+            background: var(--surface);
+            color: #e2e8f0;
+            border: 1px solid var(--border);
+            cursor: pointer;
+        }
         .nav-toggle {
             display: none;
             flex-direction: column;
@@ -375,14 +386,19 @@
                 </div>
             </a>
             <div class="nav-links" id="navLinks">
-                <a href="#tiede">Tiede</a>
-                <a href="#bioika">Biologinen ikä</a>
-                <a href="#harjoitukset">Harjoitukset</a>
-                <a href="#kehonhuolto">Kehonhuolto</a>
-                <a href="#ravinto-tech">Aineet &amp; AI</a>
-                <a href="#suunnitelma">Ravinto &amp; Ruokalista</a>
-                <a href="#kalenteri" class="nav-cta">Kalenteri</a>
+                <a href="#tiede" data-i18n="nav_tiede">Tiede</a>
+                <a href="#bioika" data-i18n="nav_bioika">Biologinen ikä</a>
+                <a href="#harjoitukset" data-i18n="nav_harjoitukset">Harjoitukset</a>
+                <a href="#kehonhuolto" data-i18n="nav_kehonhuolto">Kehonhuolto</a>
+                <a href="#ravinto-tech" data-i18n="nav_ravinotech">Aineet &amp; AI</a>
+                <a href="#suunnitelma" data-i18n="nav_suunnitelma">Ravinto &amp; Ruokalista</a>
+                <a href="#kalenteri" class="nav-cta" data-i18n="nav_kalenteri">Kalenteri</a>
             </div>
+            <select id="langSelect" class="lang-select" data-i18n-aria="lang_label" aria-label="Kieli">
+                <option value="fi">FI</option>
+                <option value="en">EN</option>
+                <option value="sv">SV</option>
+            </select>
             <button class="nav-toggle" id="navToggle" aria-label="Avaa valikko" aria-expanded="false" aria-controls="navLinks">
                 <span></span>
                 <span></span>
@@ -393,12 +409,12 @@
 
     <!-- Hero -->
     <header>
-        <div class="pill">Ikuinen elinvoiman virta • Tiede • Tekoälyoptimointi</div>
-        <h1>Pidä elinvoimasi virtaavana: <span class="gradient-text">Tieteellinen opas</span> hitaaseen ikääntymiseen</h1>
-        <p>InfiCurrent yhdistää solutason pitkäikäisyystutkimuksen, täsmäravitsemuksen, optimaalisen liikunnan ja Mistral-tekoälyanalytiikan selkeäksi arjen järjestelmäksi.</p>
+        <div class="pill" data-i18n="hero_pill">Ikuinen elinvoiman virta • Tiede • Tekoälyoptimointi</div>
+        <h1><span data-i18n="hero_h1a">Pidä elinvoimasi virtaavana:</span> <span class="gradient-text" data-i18n="hero_h1b">Tieteellinen opas</span> <span data-i18n="hero_h1c">hitaaseen ikääntymiseen</span></h1>
+        <p data-i18n="hero_p">InfiCurrent yhdistää solutason pitkäikäisyystutkimuksen, täsmäravitsemuksen, optimaalisen liikunnan ja Mistral-tekoälyanalytiikan selkeäksi arjen järjestelmäksi.</p>
         <div class="hero-actions">
-            <a href="#bioika" class="btn btn-primary">Testaa biologinen ikäsi</a>
-            <a href="#suunnitelma" class="btn btn-secondary">Luo ravintosuunnitelma &amp; ruokalista</a>
+            <a href="#bioika" class="btn btn-primary" data-i18n="hero_btn1">Testaa biologinen ikäsi</a>
+            <a href="#suunnitelma" class="btn btn-secondary" data-i18n="hero_btn2">Luo ravintosuunnitelma &amp; ruokalista</a>
         </div>
     </header>
 
@@ -406,28 +422,28 @@
 
         <!-- Section 1: Science -->
         <section id="tiede">
-            <h2>Miten ikääntymisen vaikutuksia käännetään?</h2>
-            <p class="section-lead">Nykytiede tunnistaa ikääntymisen biologiset mekanismit. Näihin neljään pilariin voit vaikuttaa suoraan elintavoillasi:</p>
+            <h2 data-i18n="tiede_h2">Miten ikääntymisen vaikutuksia käännetään?</h2>
+            <p class="section-lead" data-i18n="tiede_lead">Nykytiede tunnistaa ikääntymisen biologiset mekanismit. Näihin neljään pilariin voit vaikuttaa suoraan elintavoillasi:</p>
             <div class="grid-4">
                 <div class="card">
-                    <span class="tag text-emerald">01 / Solujen uudistuminen</span>
-                    <h3 style="color:#fff; margin-bottom:8px;">Autofagia</h3>
-                    <p style="font-size:0.9rem; color:var(--muted);">Solujen sisäinen kierrätysjärjestelmä, joka puhdistaa vaurioituneita proteiineja. Aktivoituu pätkäpaastolla (16:8), liikunnalla ja spermidiinillä.</p>
+                    <span class="tag text-emerald" data-i18n="tiede_c1_tag">01 / Solujen uudistuminen</span>
+                    <h3 style="color:#fff; margin-bottom:8px;" data-i18n="tiede_c1_h3">Autofagia</h3>
+                    <p style="font-size:0.9rem; color:var(--muted);" data-i18n="tiede_c1_p">Solujen sisäinen kierrätysjärjestelmä, joka puhdistaa vaurioituneita proteiineja. Aktivoituu pätkäpaastolla (16:8), liikunnalla ja spermidiinillä.</p>
                 </div>
                 <div class="card">
-                    <span class="tag text-cyan">02 / Energiantuotanto</span>
-                    <h3 style="color:#fff; margin-bottom:8px;">Mitokondriot</h3>
-                    <p style="font-size:0.9rem; color:var(--muted);">Solujen voimalaitokset hiipuvat iän myötä. Zone 2 -kestävyysharjoittelu, kylmäaltistus ja NAD+-esiasteet tukevat uusien mitokondrioiden syntyä.</p>
+                    <span class="tag text-cyan" data-i18n="tiede_c2_tag">02 / Energiantuotanto</span>
+                    <h3 style="color:#fff; margin-bottom:8px;" data-i18n="tiede_c2_h3">Mitokondriot</h3>
+                    <p style="font-size:0.9rem; color:var(--muted);" data-i18n="tiede_c2_p">Solujen voimalaitokset hiipuvat iän myötä. Zone 2 -kestävyysharjoittelu, kylmäaltistus ja NAD+-esiasteet tukevat uusien mitokondrioiden syntyä.</p>
                 </div>
                 <div class="card">
-                    <span class="tag text-emerald">03 / Kromosomien suoja</span>
-                    <h3 style="color:#fff; margin-bottom:8px;">Telomeerit</h3>
-                    <p style="font-size:0.9rem; color:var(--muted);">DNA-juosteiden suojapäät lyhenevät kroonisen stressin ja tulehduksen vuoksi. Syvä uni, omega-3-rasvahapot ja palautuminen suojaavat telomeerejä.</p>
+                    <span class="tag text-emerald" data-i18n="tiede_c3_tag">03 / Kromosomien suoja</span>
+                    <h3 style="color:#fff; margin-bottom:8px;" data-i18n="tiede_c3_h3">Telomeerit</h3>
+                    <p style="font-size:0.9rem; color:var(--muted);" data-i18n="tiede_c3_p">DNA-juosteiden suojapäät lyhenevät kroonisen stressin ja tulehduksen vuoksi. Syvä uni, omega-3-rasvahapot ja palautuminen suojaavat telomeerejä.</p>
                 </div>
                 <div class="card">
-                    <span class="tag text-cyan">04 / Tulehduksen hallinta</span>
-                    <h3 style="color:#fff; margin-bottom:8px;">Soluvanhuus (Senesenssi)</h3>
-                    <p style="font-size:0.9rem; color:var(--muted);">Jakautumisen lopettaneet "zombisolut" erittävät tulehdusmerkkiaineita. Kasvipolyfenolit (fisetiini, kversetiini) ja lihastyö hillitsevät ilmiötä.</p>
+                    <span class="tag text-cyan" data-i18n="tiede_c4_tag">04 / Tulehduksen hallinta</span>
+                    <h3 style="color:#fff; margin-bottom:8px;" data-i18n="tiede_c4_h3">Soluvanhuus (Senesenssi)</h3>
+                    <p style="font-size:0.9rem; color:var(--muted);" data-i18n="tiede_c4_p">Jakautumisen lopettaneet "zombisolut" erittävät tulehdusmerkkiaineita. Kasvipolyfenolit (fisetiini, kversetiini) ja lihastyö hillitsevät ilmiötä.</p>
                 </div>
             </div>
         </section>
@@ -435,41 +451,41 @@
         <!-- Section 2: Biological Age Calculator -->
         <section id="bioika">
             <div class="panel" style="border-color: rgba(56, 189, 248, 0.25);">
-                <span class="tag text-cyan">Interaktiivinen analyysi</span>
-                <h2>Biologisen iän laskuri</h2>
-                <p class="section-lead">Arvioi elintapojesi ja sydän- ja verenkiertoelimistön kunnon vaikutus biologiseen ikääsi.</p>
+                <span class="tag text-cyan" data-i18n="bio_tag">Interaktiivinen analyysi</span>
+                <h2 data-i18n="bio_h2">Biologisen iän laskuri</h2>
+                <p class="section-lead" data-i18n="bio_lead">Arvioi elintapojesi ja sydän- ja verenkiertoelimistön kunnon vaikutus biologiseen ikääsi.</p>
 
                 <div class="bio-layout">
                     <div style="display:flex; flex-direction:column; gap:14px;">
                         <div class="grid-2" style="gap:14px;">
                             <div class="slider-box">
-                                <div class="slider-top"><span>Kronologinen ikä</span><strong id="chronoVal">40 v</strong></div>
+                                <div class="slider-top"><span data-i18n="bio_chrono">Kronologinen ikä</span><strong id="chronoVal">40 v</strong></div>
                                 <input type="range" id="chronoInput" min="18" max="85" value="40" oninput="calcBioAge()">
                             </div>
                             <div class="slider-box">
-                                <div class="slider-top"><span>Leposyke (bpm)</span><strong id="rhrVal" class="text-emerald">62 bpm</strong></div>
+                                <div class="slider-top"><span data-i18n="bio_rhr">Leposyke (bpm)</span><strong id="rhrVal" class="text-emerald">62 bpm</strong></div>
                                 <input type="range" id="rhrInput" min="40" max="95" value="62" oninput="calcBioAge()">
                             </div>
                             <div class="slider-box">
-                                <div class="slider-top"><span>Uni (tuntia / yö)</span><strong id="sleepVal" class="text-cyan">7.5 h</strong></div>
+                                <div class="slider-top"><span data-i18n="bio_sleep">Uni (tuntia / yö)</span><strong id="sleepVal" class="text-cyan">7.5 h</strong></div>
                                 <input type="range" id="sleepInput" min="4" max="10" step="0.5" value="7.5" oninput="calcBioAge()">
                             </div>
                             <div class="slider-box">
-                                <div class="slider-top"><span>Liikunta (tuntia / vk)</span><strong id="exerciseVal" class="text-emerald">4.0 h</strong></div>
+                                <div class="slider-top"><span data-i18n="bio_exercise">Liikunta (tuntia / vk)</span><strong id="exerciseVal" class="text-emerald">4.0 h</strong></div>
                                 <input type="range" id="exerciseInput" min="0" max="12" step="0.5" value="4.0" oninput="calcBioAge()">
                             </div>
                         </div>
                         <div class="grid-2" style="gap:14px;">
                             <div class="slider-box">
-                                <div class="slider-top"><span>Koettu stressitaso (1–10)</span><strong id="stressVal">4 / 10</strong></div>
+                                <div class="slider-top"><span data-i18n="bio_stress">Koettu stressitaso (1–10)</span><strong id="stressVal">4 / 10</strong></div>
                                 <input type="range" id="stressInput" min="1" max="10" value="4" oninput="calcBioAge()">
                             </div>
                             <div class="slider-box">
-                                <label class="field-label" for="toxinInput">Nikotiini &amp; alkoholi</label>
+                                <label class="field-label" for="toxinInput" data-i18n="bio_toxin_label">Nikotiini &amp; alkoholi</label>
                                 <select id="toxinInput" onchange="calcBioAge()">
-                                    <option value="none">Savuton, ei/vähän alkoholia</option>
-                                    <option value="moderate">Kohtuullinen alkoholi (2–5 annosta/vk)</option>
-                                    <option value="high">Tupakointi tai runsas alkoholinkäyttö</option>
+                                    <option value="none" data-i18n="bio_toxin_none">Savuton, ei/vähän alkoholia</option>
+                                    <option value="moderate" data-i18n="bio_toxin_moderate">Kohtuullinen alkoholi (2–5 annosta/vk)</option>
+                                    <option value="high" data-i18n="bio_toxin_high">Tupakointi tai runsas alkoholinkäyttö</option>
                                 </select>
                             </div>
                         </div>
@@ -478,21 +494,21 @@
                     <div class="result-box">
                         <div class="age-compare">
                             <div>
-                                <div style="font-size:0.78rem; color:var(--muted);">Kalenteri-ikä</div>
+                                <div style="font-size:0.78rem; color:var(--muted);" data-i18n="bio_out_chrono">Kalenteri-ikä</div>
                                 <div id="outChrono" class="age-num">40.0 v</div>
                             </div>
                             <div style="font-size:1.5rem; color:var(--muted);">→</div>
                             <div>
-                                <div style="font-size:0.78rem; color:var(--cyan);">Biologinen ikä</div>
+                                <div style="font-size:0.78rem; color:var(--cyan);" data-i18n="bio_out_bio">Biologinen ikä</div>
                                 <div id="outBio" class="age-num highlight">36.8 v</div>
                             </div>
                         </div>
                         <div id="bioDiffBadge" class="badge badge-good">3.2 vuotta kalenteri-ikääsi nuorempi</div>
                         <div style="text-align:left;">
-                            <div style="font-size:0.8rem; font-weight:700; color:#fff; margin-bottom:8px;">Tärkeimmät kehityskohteet sinulle:</div>
+                            <div style="font-size:0.8rem; font-weight:700; color:#fff; margin-bottom:8px;" data-i18n="bio_tips_header">Tärkeimmät kehityskohteet sinulle:</div>
                             <ul id="bioTips" style="list-style:none; font-size:0.85rem; color:#cbd5e1; display:flex; flex-direction:column; gap:6px;"></ul>
                         </div>
-                        <p style="font-size:0.72rem; color:var(--muted); margin-top:16px;">Huom: Laskuri on elintapoihin perustuva suuntaa-antava arvio, ei kliininen epigeneettinen veritesti.</p>
+                        <p style="font-size:0.72rem; color:var(--muted); margin-top:16px;" data-i18n="bio_note">Huom: Laskuri on elintapoihin perustuva suuntaa-antava arvio, ei kliininen epigeneettinen veritesti.</p>
                     </div>
                 </div>
             </div>
@@ -500,152 +516,152 @@
 
         <!-- Section 3: Exercises -->
         <section id="harjoitukset">
-            <h2>Pitkäikäisyyden harjoitusprotokolla</h2>
-            <p class="section-lead">Yhdistä aerobinen peruskunto, lihasvoima ja maksimaalinen hapenottokyky.</p>
+            <h2 data-i18n="ex_h2">Pitkäikäisyyden harjoitusprotokolla</h2>
+            <p class="section-lead" data-i18n="ex_lead">Yhdistä aerobinen peruskunto, lihasvoima ja maksimaalinen hapenottokyky.</p>
             <div class="grid-3">
                 <div class="card" style="border-left: 4px solid var(--emerald);">
-                    <h3 style="color:#fff; margin-bottom:8px;">Zone 2 -peruskestävyys (150–180 min/vk)</h3>
-                    <p style="font-size:0.9rem; color:var(--muted);">Sykealue 60–70 % maksimista (pystyt puhumaan puuskuttamatta). Tehostaa rasva-aineenvaihduntaa ja mitokondrioiden tiheyttä.</p>
+                    <h3 style="color:#fff; margin-bottom:8px;" data-i18n="ex_c1_h3">Zone 2 -peruskestävyys (150–180 min/vk)</h3>
+                    <p style="font-size:0.9rem; color:var(--muted);" data-i18n="ex_c1_p">Sykealue 60–70 % maksimista (pystyt puhumaan puuskuttamatta). Tehostaa rasva-aineenvaihduntaa ja mitokondrioiden tiheyttä.</p>
                 </div>
                 <div class="card" style="border-left: 4px solid var(--cyan);">
-                    <h3 style="color:#fff; margin-bottom:8px;">Voimaharjoittelu (3x / vk)</h3>
-                    <p style="font-size:0.9rem; color:var(--muted);">Ehkäisee sarkopeniaa (lihaskatoa) ja luukatoa. Keskity moninivelliikkeisiin, puristusvoimaan ja hallittuun eksentriseen työhön.</p>
+                    <h3 style="color:#fff; margin-bottom:8px;" data-i18n="ex_c2_h3">Voimaharjoittelu (3x / vk)</h3>
+                    <p style="font-size:0.9rem; color:var(--muted);" data-i18n="ex_c2_p">Ehkäisee sarkopeniaa (lihaskatoa) ja luukatoa. Keskity moninivelliikkeisiin, puristusvoimaan ja hallittuun eksentriseen työhön.</p>
                 </div>
                 <div class="card" style="border-left: 4px solid var(--purple);">
-                    <h3 style="color:#fff; margin-bottom:8px;">VO2 Max -intervallit (1x / vk)</h3>
-                    <p style="font-size:0.9rem; color:var(--muted);">Esim. 4x4 minuutin vedot. Korkea maksimaalinen hapenottokyky (VO2 Max) on yksi vahvimmista pitkän eliniän ennustajista.</p>
+                    <h3 style="color:#fff; margin-bottom:8px;" data-i18n="ex_c3_h3">VO2 Max -intervallit (1x / vk)</h3>
+                    <p style="font-size:0.9rem; color:var(--muted);" data-i18n="ex_c3_p">Esim. 4x4 minuutin vedot. Korkea maksimaalinen hapenottokyky (VO2 Max) on yksi vahvimmista pitkän eliniän ennustajista.</p>
                 </div>
             </div>
         </section>
 
         <section id="kehonhuolto">
-            <span class="tag text-emerald">Palautuminen &amp; liikkuvuus</span>
-            <h2>Kehonhuolto – Palautumista, liikkuvuutta ja tasapainoa arkeen</h2>
-            <p class="care-intro">Säännöllinen kehonhuolto on avain kivuttomaan liikkumiseen, tehokkaampaan palautumiseen ja parempaan arjen jaksamiseen. Olitpa sitten istumatyöläinen, aktiiviliikkuja tai etsit keinoja lievittää kehon jännitystiloja, kehonhuolto auttaa pitämään kehon vetreänä ja mielen virkeänä.</p>
+            <span class="tag text-emerald" data-i18n="care_tag">Palautuminen &amp; liikkuvuus</span>
+            <h2 data-i18n="care_h2">Kehonhuolto – Palautumista, liikkuvuutta ja tasapainoa arkeen</h2>
+            <p class="care-intro" data-i18n="care_intro">Säännöllinen kehonhuolto on avain kivuttomaan liikkumiseen, tehokkaampaan palautumiseen ja parempaan arjen jaksamiseen. Olitpa sitten istumatyöläinen, aktiiviliikkuja tai etsit keinoja lievittää kehon jännitystiloja, kehonhuolto auttaa pitämään kehon vetreänä ja mielen virkeänä.</p>
 
             <div class="panel">
-                <h3 style="color:#fff; font-size:1.35rem; margin-bottom:12px;">Mitä kehonhuolto on?</h3>
-                <p style="color:var(--muted);">Kehonhuolto tarkoittaa kaikkia niitä toimenpiteitä, joilla edistetään kehon palautumista, ylläpidetään nivelten liikkuvuutta ja ehkäistään rasitusvammoja. Se ei ole vain venyttelyä treenin jälkeen, vaan kokonaisvaltaista huolenpitoa lihaksista, nivelistä ja hermostosta.</p>
+                <h3 style="color:#fff; font-size:1.35rem; margin-bottom:12px;" data-i18n="care_what_h3">Mitä kehonhuolto on?</h3>
+                <p style="color:var(--muted);" data-i18n="care_what_p">Kehonhuolto tarkoittaa kaikkia niitä toimenpiteitä, joilla edistetään kehon palautumista, ylläpidetään nivelten liikkuvuutta ja ehkäistään rasitusvammoja. Se ei ole vain venyttelyä treenin jälkeen, vaan kokonaisvaltaista huolenpitoa lihaksista, nivelistä ja hermostosta.</p>
             </div>
 
             <div class="care-block">
-                <h3>Kehonhuollon keskeiset osa-alueet</h3>
+                <h3 data-i18n="care_areas_h3">Kehonhuollon keskeiset osa-alueet</h3>
                 <div class="grid-3">
                     <div class="card care-card" style="border-top:3px solid var(--emerald);">
-                        <h3>Liikkuvuusharjoittelu (Mobility)</h3>
-                        <p>Toiminnallisia liikkeitä, jotka lisäävät nivelten liikeratoja ja parantavat kehonhallintaa.</p>
+                        <h3 data-i18n="care_a1_h3">Liikkuvuusharjoittelu (Mobility)</h3>
+                        <p data-i18n="care_a1_p">Toiminnallisia liikkeitä, jotka lisäävät nivelten liikeratoja ja parantavat kehonhallintaa.</p>
                     </div>
                     <div class="card care-card" style="border-top:3px solid var(--cyan);">
-                        <h3>Venyttely</h3>
-                        <p>Sekä lyhyet, lihaksia herättelevät venytykset ennen suoritusta että pidemmät, rentouttavat venytykset palautumisen tueksi.</p>
+                        <h3 data-i18n="care_a2_h3">Venyttely</h3>
+                        <p data-i18n="care_a2_p">Sekä lyhyet, lihaksia herättelevät venytykset ennen suoritusta että pidemmät, rentouttavat venytykset palautumisen tueksi.</p>
                     </div>
                     <div class="card care-card" style="border-top:3px solid var(--purple);">
-                        <h3>Faskiakäsittely ja putkirullaus</h3>
-                        <p>Lihaskalvojen aineenvaihdunnan vilkastuttaminen ja kireyksien avaaminen esimerkiksi hierontarullan tai faskiapallon avulla.</p>
+                        <h3 data-i18n="care_a3_h3">Faskiakäsittely ja putkirullaus</h3>
+                        <p data-i18n="care_a3_p">Lihaskalvojen aineenvaihdunnan vilkastuttaminen ja kireyksien avaaminen esimerkiksi hierontarullan tai faskiapallon avulla.</p>
                     </div>
                     <div class="card care-card" style="border-top:3px solid var(--cyan);">
-                        <h3>Kevyt palauttava liikunta</h3>
-                        <p>Kävely, kevyt pyöräily tai uinti, jotka poistavat kuona-aineita lihaksista ilman uutta rasitusta.</p>
+                        <h3 data-i18n="care_a4_h3">Kevyt palauttava liikunta</h3>
+                        <p data-i18n="care_a4_p">Kävely, kevyt pyöräily tai uinti, jotka poistavat kuona-aineita lihaksista ilman uutta rasitusta.</p>
                     </div>
                     <div class="card care-card" style="border-top:3px solid var(--emerald);">
-                        <h3>Rentoutuminen ja hengitys</h3>
-                        <p>Hermoston rauhoittaminen syvähengitysharjoituksilla, mikä laskee stressitasoja ja tehostaa kehon omaa palautumista.</p>
+                        <h3 data-i18n="care_a5_h3">Rentoutuminen ja hengitys</h3>
+                        <p data-i18n="care_a5_p">Hermoston rauhoittaminen syvähengitysharjoituksilla, mikä laskee stressitasoja ja tehostaa kehon omaa palautumista.</p>
                     </div>
                 </div>
             </div>
 
             <div class="care-block">
-                <h3>Täsmällinen kehon- ja mielenhuolto – Rakenne tuo vapautta</h3>
-                <p>Satunnainen venyttely silloin tällöin tuo vain hetkellisen avun, mutta täsmällinen, vuorokausirytmiä mukaileva rutiini muuttaa koko olemuksen. Kun keho ja mieli saavat ennakoitavia signaaleja pitkin päivää, energiatasot pysyvät vakaina, keskittymiskyky terävöityy ja syvä palautuminen tehostuu. Kokonaisvaltainen päivärytmi jakautuu kolmeen selkeään ankkuriin:</p>
+                <h3 data-i18n="care_rhythm_h3">Täsmällinen kehon- ja mielenhuolto – Rakenne tuo vapautta</h3>
+                <p data-i18n="care_rhythm_p">Satunnainen venyttely silloin tällöin tuo vain hetkellisen avun, mutta täsmällinen, vuorokausirytmiä mukaileva rutiini muuttaa koko olemuksen. Kun keho ja mieli saavat ennakoitavia signaaleja pitkin päivää, energiatasot pysyvät vakaina, keskittymiskyky terävöityy ja syvä palautuminen tehostuu. Kokonaisvaltainen päivärytmi jakautuu kolmeen selkeään ankkuriin:</p>
                 <div class="grid-3">
                     <div class="card care-card">
-                        <span class="tag text-emerald">1. Täsmällinen aamurutiini</span>
-                        <h3>Kehon ja energian käynnistys</h3>
-                        <p>Aamun ensimmäiset hetket määrittävät koko päivän suunnan. Sen sijaan, että tarttuisit heti puhelimeen, anna kehollesi ja hermostollesi selkeä herätys.</p>
+                        <span class="tag text-emerald" data-i18n="care_m_tag">1. Täsmällinen aamurutiini</span>
+                        <h3 data-i18n="care_m_h3">Kehon ja energian käynnistys</h3>
+                        <p data-i18n="care_m_p">Aamun ensimmäiset hetket määrittävät koko päivän suunnan. Sen sijaan, että tarttuisit heti puhelimeen, anna kehollesi ja hermostollesi selkeä herätys.</p>
                         <ul>
-                            <li><strong>Viisi tiibetiläistä riittiä tai dynaaminen aamujooga:</strong> Nämä lyhyet, mutta tehokkaat liikesarjat avaavat selkärangan, aktivoivat aineenvaihdunnan ja herättävät kehon energiakeskukset vain 10–15 minuutissa.</li>
-                            <li><strong>Tietoinen hengitys ja nesteytys:</strong> Muutama syvä palleahengitys yhdistettynä lasilliseen vettä käynnistää kehon sisäiset prosessit ja kirkastaa mielen ennen päivän vaatimuksia.</li>
+                            <li><strong data-i18n="care_m_li1s">Viisi tiibetiläistä riittiä tai dynaaminen aamujooga:</strong> <span data-i18n="care_m_li1t">Nämä lyhyet, mutta tehokkaat liikesarjat avaavat selkärangan, aktivoivat aineenvaihdunnan ja herättävät kehon energiakeskukset vain 10–15 minuutissa.</span></li>
+                            <li><strong data-i18n="care_m_li2s">Tietoinen hengitys ja nesteytys:</strong> <span data-i18n="care_m_li2t">Muutama syvä palleahengitys yhdistettynä lasilliseen vettä käynnistää kehon sisäiset prosessit ja kirkastaa mielen ennen päivän vaatimuksia.</span></li>
                         </ul>
                     </div>
                     <div class="card care-card">
-                        <span class="tag text-cyan">2. Täsmällinen kuntoilu päivän aikana</span>
-                        <h3>Kuormitusta ja vastapainoa</h3>
-                        <p>Päivän aikana keho tarvitsee tarkoituksenmukaista liikettä ja aktivaatiota, joka katkaisee paikallaanolon ja ylläpitää fyysistä suorituskykyä.</p>
+                        <span class="tag text-cyan" data-i18n="care_d_tag">2. Täsmällinen kuntoilu päivän aikana</span>
+                        <h3 data-i18n="care_d_h3">Kuormitusta ja vastapainoa</h3>
+                        <p data-i18n="care_d_p">Päivän aikana keho tarvitsee tarkoituksenmukaista liikettä ja aktivaatiota, joka katkaisee paikallaanolon ja ylläpitää fyysistä suorituskykyä.</p>
                         <ul>
-                            <li><strong>Suunniteltu harjoittelu:</strong> Olipa kyseessä voimaharjoittelu, sykettä nostava lenkki tai täsmällinen liikkuvuustreeni, säännölliseen aikaan tehty harjoitus opettaa kehon olemaan valmiina suoritukseen.</li>
-                            <li><strong>Mikrotauot työn lomassa:</strong> Lyhyet, 2–3 minuutin täsmäliikkeet (kuten rintarangan kierrot, kyykyt tai hartioiden pyörittely) parin tunnin välein estävät lihasten jumiutumisen ja pitävät vireystilan korkealla iltapäivään asti.</li>
+                            <li><strong data-i18n="care_d_li1s">Suunniteltu harjoittelu:</strong> <span data-i18n="care_d_li1t">Olipa kyseessä voimaharjoittelu, sykettä nostava lenkki tai täsmällinen liikkuvuustreeni, säännölliseen aikaan tehty harjoitus opettaa kehon olemaan valmiina suoritukseen.</span></li>
+                            <li><strong data-i18n="care_d_li2s">Mikrotauot työn lomassa:</strong> <span data-i18n="care_d_li2t">Lyhyet, 2–3 minuutin täsmäliikkeet (kuten rintarangan kierrot, kyykyt tai hartioiden pyörittely) parin tunnin välein estävät lihasten jumiutumisen ja pitävät vireystilan korkealla iltapäivään asti.</span></li>
                         </ul>
                     </div>
                     <div class="card care-card">
-                        <span class="tag text-amber">3. Tarkka iltarutiini</span>
-                        <h3>Hermoston alasajo ja palautuminen</h3>
-                        <p>Laadukas uni ei ala vasta sängyssä, vaan se rakennetaan illan viimeisen tunnin aikana. Tavoitteena on siirtää keho kuormitustilasta (sympaattinen hermosto) lepotilaan (parasympaattinen hermosto).</p>
+                        <span class="tag text-amber" data-i18n="care_e_tag">3. Tarkka iltarutiini</span>
+                        <h3 data-i18n="care_e_h3">Hermoston alasajo ja palautuminen</h3>
+                        <p data-i18n="care_e_p">Laadukas uni ei ala vasta sängyssä, vaan se rakennetaan illan viimeisen tunnin aikana. Tavoitteena on siirtää keho kuormitustilasta (sympaattinen hermosto) lepotilaan (parasympaattinen hermosto).</p>
                         <ul>
-                            <li><strong>Rauhoittava iltajooga tai yin-venyttely:</strong> Hitaat, pitkät ja lattiatasossa tehtävät venytykset vapauttavat päivän aikana kertyneet fyysiset jännitykset erityisesti lantiosta ja selästä.</li>
-                            <li><strong>Meditointi ja mielen tyhjennys:</strong> 5–15 minuutin meditaatio, kiitollisuusharjoitus tai yksinkertainen hengityksen tarkkailu katkaisee ajatuskierteen ja laskee stressihormonitasoja.</li>
-                            <li><strong>Ärsykkeiden karsiminen:</strong> Ruutuajan päättäminen hyvissä ajoin ja valaistuksen himmentäminen antavat aivoille selkeän merkin, että on aika siirtyä syvään, korjaavaan uneen.</li>
+                            <li><strong data-i18n="care_e_li1s">Rauhoittava iltajooga tai yin-venyttely:</strong> <span data-i18n="care_e_li1t">Hitaat, pitkät ja lattiatasossa tehtävät venytykset vapauttavat päivän aikana kertyneet fyysiset jännitykset erityisesti lantiosta ja selästä.</span></li>
+                            <li><strong data-i18n="care_e_li2s">Meditointi ja mielen tyhjennys:</strong> <span data-i18n="care_e_li2t">5–15 minuutin meditaatio, kiitollisuusharjoitus tai yksinkertainen hengityksen tarkkailu katkaisee ajatuskierteen ja laskee stressihormonitasoja.</span></li>
+                            <li><strong data-i18n="care_e_li3s">Ärsykkeiden karsiminen:</strong> <span data-i18n="care_e_li3t">Ruutuajan päättäminen hyvissä ajoin ja valaistuksen himmentäminen antavat aivoille selkeän merkin, että on aika siirtyä syvään, korjaavaan uneen.</span></li>
                         </ul>
                     </div>
                 </div>
             </div>
 
             <div class="care-block">
-                <h3>Miksi kehonhuoltoon kannattaa panostaa?</h3>
+                <h3 data-i18n="care_why_h3">Miksi kehonhuoltoon kannattaa panostaa?</h3>
                 <ol class="care-list">
-                    <li><strong>Ehkäisee kipuja ja vammoja:</strong> Liikkuva ja tasapainoinen keho kestää paremmin sekä arjen kuormitusta että kovempaa harjoittelua.</li>
-                    <li><strong>Parantaa suorituskykyä:</strong> Kun liikeradat ovat vapaat, liikkeet onnistuvat paremmalla tekniikalla ja voimantuotto tehostuu.</li>
-                    <li><strong>Lieventää stressiä:</strong> Kehon kireyksien hellittäminen rauhoittaa samalla myös mieltä ja parantaa unenlaatua.</li>
-                    <li><strong>Vastapainoa istumiselle:</strong> Avaa erityisesti rintarankaa, lonkankoukistajia ja niska-hartiaseutua.</li>
+                    <li><strong data-i18n="care_why1s">Ehkäisee kipuja ja vammoja:</strong> <span data-i18n="care_why1t">Liikkuva ja tasapainoinen keho kestää paremmin sekä arjen kuormitusta että kovempaa harjoittelua.</span></li>
+                    <li><strong data-i18n="care_why2s">Parantaa suorituskykyä:</strong> <span data-i18n="care_why2t">Kun liikeradat ovat vapaat, liikkeet onnistuvat paremmalla tekniikalla ja voimantuotto tehostuu.</span></li>
+                    <li><strong data-i18n="care_why3s">Lieventää stressiä:</strong> <span data-i18n="care_why3t">Kehon kireyksien hellittäminen rauhoittaa samalla myös mieltä ja parantaa unenlaatua.</span></li>
+                    <li><strong data-i18n="care_why4s">Vastapainoa istumiselle:</strong> <span data-i18n="care_why4t">Avaa erityisesti rintarankaa, lonkankoukistajia ja niska-hartiaseutua.</span></li>
                 </ol>
             </div>
 
             <div class="care-block">
-                <h3>Näin pääset alkuun – 3 helppoa vinkkiä</h3>
+                <h3 data-i18n="care_start_h3">Näin pääset alkuun – 3 helppoa vinkkiä</h3>
                 <ul class="care-list">
-                    <li><strong>Aloita pienestä:</strong> Jo 5–10 minuuttia aamulla ja illalla riittää tuomaan tuloksia.</li>
-                    <li><strong>Kuuntele kehoasi:</strong> Kehonhuollon ei kuulu sattua – etsi miellyttävä, kiristävä tunne kivun sijaan.</li>
-                    <li><strong>Pidä kiinni aikataulusta:</strong> Täsmällisyys tekee harjoittelusta automaattisen tavan, jolloin sinun ei tarvitse käyttää tahdonvoimaa aloittamiseen.</li>
+                    <li><strong data-i18n="care_start1s">Aloita pienestä:</strong> <span data-i18n="care_start1t">Jo 5–10 minuuttia aamulla ja illalla riittää tuomaan tuloksia.</span></li>
+                    <li><strong data-i18n="care_start2s">Kuuntele kehoasi:</strong> <span data-i18n="care_start2t">Kehonhuollon ei kuulu sattua – etsi miellyttävä, kiristävä tunne kivun sijaan.</span></li>
+                    <li><strong data-i18n="care_start3s">Pidä kiinni aikataulusta:</strong> <span data-i18n="care_start3t">Täsmällisyys tekee harjoittelusta automaattisen tavan, jolloin sinun ei tarvitse käyttää tahdonvoimaa aloittamiseen.</span></li>
                 </ul>
             </div>
 
             <div class="care-block">
                 <div class="panel">
-                    <h3>Esimerkkiaikataulu: Täsmällinen päivärytmi (10 + 30 + 15 min)</h3>
-                    <p>Tämä malli on suunniteltu kiireiseenkin arkeen. Se ei vaadi tunteja aikaa, vaan täsmällisiä, oikein ajoitettuja tekoja, jotka pitävät kehon ja mielen tasapainossa aamusta iltaan.</p>
+                    <h3 data-i18n="care_sched_h3">Esimerkkiaikataulu: Täsmällinen päivärytmi (10 + 30 + 15 min)</h3>
+                    <p data-i18n="care_sched_p">Tämä malli on suunniteltu kiireiseenkin arkeen. Se ei vaadi tunteja aikaa, vaan täsmällisiä, oikein ajoitettuja tekoja, jotka pitävät kehon ja mielen tasapainossa aamusta iltaan.</p>
                     <div class="table-wrap">
                         <table class="care-table">
                             <thead>
                                 <tr>
-                                    <th>Ajankohta</th>
-                                    <th>Kesto</th>
-                                    <th>Harjoitus</th>
-                                    <th>Tavoite ja hyöty</th>
+                                    <th data-i18n="care_th_time">Ajankohta</th>
+                                    <th data-i18n="care_th_dur">Kesto</th>
+                                    <th data-i18n="care_th_ex">Harjoitus</th>
+                                    <th data-i18n="care_th_goal">Tavoite ja hyöty</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 <tr>
-                                    <td>Aamu (klo 07:00)</td>
-                                    <td>10 min</td>
-                                    <td>Viisi tiibetiläistä riittiä + lasi vettä</td>
-                                    <td>Herättää selkärangan, käynnistää aineenvaihdunnan ja terävöittää mielen ilman kofeiinipiikkiä.</td>
+                                    <td data-i18n="care_row1_time">Aamu (klo 07:00)</td>
+                                    <td data-i18n="care_row1_dur">10 min</td>
+                                    <td data-i18n="care_row1_ex">Viisi tiibetiläistä riittiä + lasi vettä</td>
+                                    <td data-i18n="care_row1_goal">Herättää selkärangan, käynnistää aineenvaihdunnan ja terävöittää mielen ilman kofeiinipiikkiä.</td>
                                 </tr>
                                 <tr>
-                                    <td>Keskipäivä (klo 12:00)</td>
-                                    <td>5 min</td>
-                                    <td>Mikrotauko: Rintarangan avaukset &amp; syväkyykky</td>
-                                    <td>Katkaisee istumisen, palauttaa ryhdin ja tuo uutta happea aivoille.</td>
+                                    <td data-i18n="care_row2_time">Keskipäivä (klo 12:00)</td>
+                                    <td data-i18n="care_row2_dur">5 min</td>
+                                    <td data-i18n="care_row2_ex">Mikrotauko: Rintarangan avaukset &amp; syväkyykky</td>
+                                    <td data-i18n="care_row2_goal">Katkaisee istumisen, palauttaa ryhdin ja tuo uutta happea aivoille.</td>
                                 </tr>
                                 <tr>
-                                    <td>Iltapäivä (klo 16:30)</td>
-                                    <td>30 min</td>
-                                    <td>Täsmällinen kuntoilu: Reipas kävely, juoksu tai lihaskunto</td>
-                                    <td>Purkaa työpäivän fyysisen kuorman, vahvistaa sydäntä ja lihaksia sekä vapauttaa endorfiineja.</td>
+                                    <td data-i18n="care_row3_time">Iltapäivä (klo 16:30)</td>
+                                    <td data-i18n="care_row3_dur">30 min</td>
+                                    <td data-i18n="care_row3_ex">Täsmällinen kuntoilu: Reipas kävely, juoksu tai lihaskunto</td>
+                                    <td data-i18n="care_row3_goal">Purkaa työpäivän fyysisen kuorman, vahvistaa sydäntä ja lihaksia sekä vapauttaa endorfiineja.</td>
                                 </tr>
                                 <tr>
-                                    <td>Ilta (klo 21:30)</td>
-                                    <td>15 min</td>
-                                    <td>Iltavenyttely (5 min) + Iltameditaatio (10 min)</td>
-                                    <td>Laskee sykettä, rauhoittaa hermoston ja valmistaa kehon syvään, palauttavaan uneen.</td>
+                                    <td data-i18n="care_row4_time">Ilta (klo 21:30)</td>
+                                    <td data-i18n="care_row4_dur">15 min</td>
+                                    <td data-i18n="care_row4_ex">Iltavenyttely (5 min) + Iltameditaatio (10 min)</td>
+                                    <td data-i18n="care_row4_goal">Laskee sykettä, rauhoittaa hermoston ja valmistaa kehon syvään, palauttavaan uneen.</td>
                                 </tr>
                             </tbody>
                         </table>
@@ -654,36 +670,36 @@
             </div>
 
             <div class="care-block">
-                <h3>Harjoitusohjeet: Ota rutiinit heti käyttöön</h3>
+                <h3 data-i18n="care_instr_h3">Harjoitusohjeet: Ota rutiinit heti käyttöön</h3>
                 <div class="care-instructions">
                     <article class="care-instruction">
-                        <h4>Aamu: Viisi tiibetiläistä riittiä (n. 10 min)</h4>
-                        <p>Viisi tiibetiläistä riittiä on perinteinen, dynaaminen liikesarja, joka notkistaa selkärankaa, vahvistaa keskivartaloa ja aktivoi kehon energiavirrat.</p>
-                        <p><strong class="text-emerald">Aloitusvinkki:</strong> Tee jokaista liikettä aluksi 3–5 toistoa. Lisää toistoja viikoittain kahdella, kunnes pääset täyteen 21 toistoon per liike. Hengitä syvään ja rauhallisesti jokaisen liikkeen tahdissa.</p>
+                        <h4 data-i18n="care_r1_h4">Aamu: Viisi tiibetiläistä riittiä (n. 10 min)</h4>
+                        <p data-i18n="care_r1_p">Viisi tiibetiläistä riittiä on perinteinen, dynaaminen liikesarja, joka notkistaa selkärankaa, vahvistaa keskivartaloa ja aktivoi kehon energiavirrat.</p>
+                        <p><strong class="text-emerald" data-i18n="care_r1_tip_s">Aloitusvinkki:</strong> <span data-i18n="care_r1_tip_t">Tee jokaista liikettä aluksi 3–5 toistoa. Lisää toistoja viikoittain kahdella, kunnes pääset täyteen 21 toistoon per liike. Hengitä syvään ja rauhallisesti jokaisen liikkeen tahdissa.</span></p>
                         <ol>
-                            <li><strong>Pyöriminen:</strong> Seiso suorana, nosta kädet sivuille vaakatasoon (kämmenet alaspäin). Pyöri myötäpäivään paikallasi. Pysähdy, tuo kädet yhteen rinnan eteen ja hengitä syvään, kunnes huimaus tasaantuu.</li>
-                            <li><strong>Jalkojen nosto:</strong> Asetu selinmakuulle, kädet vartalon vierellä kämmenet lattiaa vasten. Nosta sisäänhengityksellä pää irti lattiasta (leuka kohti rintaa) ja nosta samalla suorat jalat pystysuoraan 90 asteen kulmaan. Laske pää ja jalat hallitusti alas uloshengityksellä.</li>
-                            <li><strong>Taaksetaivutus polvillaan:</strong> Asetu polviseisontaan lantion levyiseen asentoon, varpaat maassa. Tuo kämmenet takareisille. Taivuta sisäänhengityksellä ylävartaloa ja päätä taaksepäin, avaa rintakehä. Palaa uloshengityksellä pystyasentoon ja paina leuka rintaan.</li>
-                            <li><strong>Pöytäasento:</strong> Istu lattialla jalat suorina edessä (lantion leveydellä), kämmenet lattiassa lantion vieressä sormet eteenpäin. Nosta sisäänhengityksellä lantio ylös ja taivuta pää taakse niin, että vartalosi muodostaa suoran "pöydän" (polvet 90 asteen kulmassa). Laskeudu uloshengityksellä takaisin istumaan.</li>
-                            <li><strong>Alaspäin ja ylöspäin katsova koira:</strong> Asetu punnerrusasentoon (kädet ja päkiät maassa), laske lantio alas ja kaarra selkä notkolle, katse ylöspäin (ylöspäin katsova koira). Nosta sisäänhengityksellä lantio korkealle kohti kattoa niin, että kehosi muodostaa V-kirjaimen (alaspäin katsova koira), paina kantapäitä kohti lattiaa ja leukaa kohti rintaa. Palaa uloshengityksellä lähtöasentoon.</li>
+                            <li><strong data-i18n="care_r1_li1s">Pyöriminen:</strong> <span data-i18n="care_r1_li1t">Seiso suorana, nosta kädet sivuille vaakatasoon (kämmenet alaspäin). Pyöri myötäpäivään paikallasi. Pysähdy, tuo kädet yhteen rinnan eteen ja hengitä syvään, kunnes huimaus tasaantuu.</span></li>
+                            <li><strong data-i18n="care_r1_li2s">Jalkojen nosto:</strong> <span data-i18n="care_r1_li2t">Asetu selinmakuulle, kädet vartalon vierellä kämmenet lattiaa vasten. Nosta sisäänhengityksellä pää irti lattiasta (leuka kohti rintaa) ja nosta samalla suorat jalat pystysuoraan 90 asteen kulmaan. Laske pää ja jalat hallitusti alas uloshengityksellä.</span></li>
+                            <li><strong data-i18n="care_r1_li3s">Taaksetaivutus polvillaan:</strong> <span data-i18n="care_r1_li3t">Asetu polviseisontaan lantion levyiseen asentoon, varpaat maassa. Tuo kämmenet takareisille. Taivuta sisäänhengityksellä ylävartaloa ja päätä taaksepäin, avaa rintakehä. Palaa uloshengityksellä pystyasentoon ja paina leuka rintaan.</span></li>
+                            <li><strong data-i18n="care_r1_li4s">Pöytäasento:</strong> <span data-i18n="care_r1_li4t">Istu lattialla jalat suorina edessä (lantion leveydellä), kämmenet lattiassa lantion vieressä sormet eteenpäin. Nosta sisäänhengityksellä lantio ylös ja taivuta pää taakse niin, että vartalosi muodostaa suoran "pöydän" (polvet 90 asteen kulmassa). Laskeudu uloshengityksellä takaisin istumaan.</span></li>
+                            <li><strong data-i18n="care_r1_li5s">Alaspäin ja ylöspäin katsova koira:</strong> <span data-i18n="care_r1_li5t">Asetu punnerrusasentoon (kädet ja päkiät maassa), laske lantio alas ja kaarra selkä notkolle, katse ylöspäin (ylöspäin katsova koira). Nosta sisäänhengityksellä lantio korkealle kohti kattoa niin, että kehosi muodostaa V-kirjaimen (alaspäin katsova koira), paina kantapäitä kohti lattiaa ja leukaa kohti rintaa. Palaa uloshengityksellä lähtöasentoon.</span></li>
                         </ol>
                     </article>
 
                     <article class="care-instruction">
-                        <h4>Ilta: 4-7-8 -hengitys ja mielen tyhjennys (n. 10 min)</h4>
-                        <p>Tämä harjoitus kytkee pois päältä kehon hälytystilan ja laskee stressihormoni kortisolin tasoa ennen nukkumaanmenoa.</p>
+                        <h4 data-i18n="care_r2_h4">Ilta: 4-7-8 -hengitys ja mielen tyhjennys (n. 10 min)</h4>
+                        <p data-i18n="care_r2_p">Tämä harjoitus kytkee pois päältä kehon hälytystilan ja laskee stressihormoni kortisolin tasoa ennen nukkumaanmenoa.</p>
                         <ol>
-                            <li><strong>Valmistelu (1 min):</strong> Istu mukavasti selkä suorana tai asetu selinmakuulle sänkyyn. Sulje silmät ja anna hartioiden pudota alas. Laita puhelin äänettömälle.</li>
-                            <li><strong>Hermoston rauhoitus – 4-7-8-hengitys (3 min):</strong>
+                            <li><strong data-i18n="care_r2_li1s">Valmistelu (1 min):</strong> <span data-i18n="care_r2_li1t">Istu mukavasti selkä suorana tai asetu selinmakuulle sänkyyn. Sulje silmät ja anna hartioiden pudota alas. Laita puhelin äänettömälle.</span></li>
+                            <li><strong data-i18n="care_r2_li2s">Hermoston rauhoitus – 4-7-8-hengitys (3 min):</strong>
                                 <ul>
-                                    <li>Hengitä rauhallisesti nenän kautta sisään laskien neljään (4 sek).</li>
-                                    <li>Pidätä hengitystä kevyesti laskien seitsemään (7 sek).</li>
-                                    <li>Puhalla ilma hitaasti ja äänekkäästi suun kautta ulos laskien kahdeksaan (8 sek).</li>
-                                    <li>Toista tämä sykli 4–6 kertaa. Pitkä uloshengitys aktivoi suoraan vagushermoa ja hidastaa sykettä.</li>
+                                    <li data-i18n="care_r2_b1">Hengitä rauhallisesti nenän kautta sisään laskien neljään (4 sek).</li>
+                                    <li data-i18n="care_r2_b2">Pidätä hengitystä kevyesti laskien seitsemään (7 sek).</li>
+                                    <li data-i18n="care_r2_b3">Puhalla ilma hitaasti ja äänekkäästi suun kautta ulos laskien kahdeksaan (8 sek).</li>
+                                    <li data-i18n="care_r2_b4">Toista tämä sykli 4–6 kertaa. Pitkä uloshengitys aktivoi suoraan vagushermoa ja hidastaa sykettä.</li>
                                 </ul>
                             </li>
-                            <li><strong>Kehon skannaus (4 min):</strong> Palaa normaaliin, vaivattomaan hengitykseen. Käy mielessäsi läpi kehosi päälaesta varpaisiin. Aina kun huomaat jännitystä (esim. leukaperissä, otsassa tai vatsassa), kuvittele sen sulavan pois uloshengityksen mukana.</li>
-                            <li><strong>Ajatusten irti päästäminen (2 min):</strong> Jos mieleen nousee huomisen tehtäviä tai huolia, älä jää analysoimaan niitä. Totea vain mielessäsi "huomaan tämän ajatuksen" ja palauta huomio takaisin nenänpäässä tuntuvaan ilmavirtaan. Avaa silmät hitaasti tai käy suoraan nukkumaan.</li>
+                            <li><strong data-i18n="care_r2_li3s">Kehon skannaus (4 min):</strong> <span data-i18n="care_r2_li3t">Palaa normaaliin, vaivattomaan hengitykseen. Käy mielessäsi läpi kehosi päälaesta varpaisiin. Aina kun huomaat jännitystä (esim. leukaperissä, otsassa tai vatsassa), kuvittele sen sulavan pois uloshengityksen mukana.</span></li>
+                            <li><strong data-i18n="care_r2_li4s">Ajatusten irti päästäminen (2 min):</strong> <span data-i18n="care_r2_li4t">Jos mieleen nousee huomisen tehtäviä tai huolia, älä jää analysoimaan niitä. Totea vain mielessäsi "huomaan tämän ajatuksen" ja palauta huomio takaisin nenänpäässä tuntuvaan ilmavirtaan. Avaa silmät hitaasti tai käy suoraan nukkumaan.</span></li>
                         </ol>
                     </article>
                 </div>
@@ -694,21 +710,21 @@
         <section id="ravinto-tech">
             <div class="grid-2">
                 <div class="panel">
-                    <h3 style="font-size:1.35rem; color:#fff; margin-bottom:16px;">Ikääntymistä hidastava ravinto &amp; yhdisteet</h3>
+                    <h3 style="font-size:1.35rem; color:#fff; margin-bottom:16px;" data-i18n="nut_h3_left">Ikääntymistä hidastava ravinto &amp; yhdisteet</h3>
                     <ul class="info-list">
-                        <li><strong class="text-emerald">Ristikukkaiset kasvikset &amp; Sulforafaani:</strong> Parsakaalin idut ja kaalit aktivoivat kehon omaa Nrf2-antioksidanttipuolustusta.</li>
-                        <li><strong class="text-emerald">Ekstra-neitsytoliiviöljy &amp; Polyfenolit:</strong> Runsaasti oleokantaalia, joka toimii luonnollisena tulehdusta vaimentavana yhdisteenä.</li>
-                        <li><strong class="text-emerald">Tutkitut ravintolisät (perusta):</strong> D3+K2-vitamiini, Omega-3 (EPA/DHA), Magnesiumbisglysinaatti, Kreatiinimonohydraatti (5 g/pv) sekä Kollageenipeptidit.</li>
-                        <li><strong class="text-cyan">Edistyneet molekyylit:</strong> NAD+-esiasteet (NR/NMN), Spermidiini, Glysiini + NAC (GlyNAC) glutationitasojen tukemiseen.</li>
+                        <li><strong class="text-emerald" data-i18n="nut_l1s">Ristikukkaiset kasvikset &amp; Sulforafaani:</strong> <span data-i18n="nut_l1t">Parsakaalin idut ja kaalit aktivoivat kehon omaa Nrf2-antioksidanttipuolustusta.</span></li>
+                        <li><strong class="text-emerald" data-i18n="nut_l2s">Ekstra-neitsytoliiviöljy &amp; Polyfenolit:</strong> <span data-i18n="nut_l2t">Runsaasti oleokantaalia, joka toimii luonnollisena tulehdusta vaimentavana yhdisteenä.</span></li>
+                        <li><strong class="text-emerald" data-i18n="nut_l3s">Tutkitut ravintolisät (perusta):</strong> <span data-i18n="nut_l3t">D3+K2-vitamiini, Omega-3 (EPA/DHA), Magnesiumbisglysinaatti, Kreatiinimonohydraatti (5 g/pv) sekä Kollageenipeptidit.</span></li>
+                        <li><strong class="text-cyan" data-i18n="nut_l4s">Edistyneet molekyylit:</strong> <span data-i18n="nut_l4t">NAD+-esiasteet (NR/NMN), Spermidiini, Glysiini + NAC (GlyNAC) glutationitasojen tukemiseen.</span></li>
                     </ul>
                 </div>
                 <div class="panel">
-                    <h3 style="font-size:1.35rem; color:#fff; margin-bottom:16px;">Nykyteknologia ja tekoälyn tuoma etu</h3>
+                    <h3 style="font-size:1.35rem; color:#fff; margin-bottom:16px;" data-i18n="nut_h3_right">Nykyteknologia ja tekoälyn tuoma etu</h3>
                     <ul class="info-list">
-                        <li><strong class="text-cyan">Tekoälypohjainen biomarkkerianalyysi:</strong> Syötä laboratoriotulokset (ApoB, HbA1c, hs-CRP, ferritiini) tekoälymalliin trendien ja optimaalisten viitearvojen tunnistamiseksi.</li>
-                        <li><strong class="text-cyan">Puettava biometria (HRV &amp; Uni):</strong> Älysormukset ja -kellot seuraavat sykevälivaihtelua ja syvän unen vaiheita palautumisen optimoimiseksi.</li>
-                        <li><strong class="text-cyan">Jatkuva glukoosiseuranta (CGM):</strong> Paljastaa yksilölliset verensokeripiikit ja auttaa ehkäisemään proteiinien sokeroitumista (AGE-tuotteet).</li>
-                        <li><strong class="text-emerald">Punavaloterapia (PBM) &amp; Lämpöaltistus:</strong> Stimuloi mitokondrioiden energiantuotantoa, ihon kollageenisynteesiä ja lämpöshokkiproteiineja.</li>
+                        <li><strong class="text-cyan" data-i18n="nut_r1s">Tekoälypohjainen biomarkkerianalyysi:</strong> <span data-i18n="nut_r1t">Syötä laboratoriotulokset (ApoB, HbA1c, hs-CRP, ferritiini) tekoälymalliin trendien ja optimaalisten viitearvojen tunnistamiseksi.</span></li>
+                        <li><strong class="text-cyan" data-i18n="nut_r2s">Puettava biometria (HRV &amp; Uni):</strong> <span data-i18n="nut_r2t">Älysormukset ja -kellot seuraavat sykevälivaihtelua ja syvän unen vaiheita palautumisen optimoimiseksi.</span></li>
+                        <li><strong class="text-cyan" data-i18n="nut_r3s">Jatkuva glukoosiseuranta (CGM):</strong> <span data-i18n="nut_r3t">Paljastaa yksilölliset verensokeripiikit ja auttaa ehkäisemään proteiinien sokeroitumista (AGE-tuotteet).</span></li>
+                        <li><strong class="text-emerald" data-i18n="nut_r4s">Punavaloterapia (PBM) &amp; Lämpöaltistus:</strong> <span data-i18n="nut_r4t">Stimuloi mitokondrioiden energiantuotantoa, ihon kollageenisynteesiä ja lämpöshokkiproteiineja.</span></li>
                     </ul>
                 </div>
             </div>
@@ -717,37 +733,37 @@
         <!-- Section 5: Nutrition Planner & AI Meal Generator -->
         <section id="suunnitelma">
             <div class="panel" style="border-color: rgba(52, 211, 153, 0.25);">
-                <h2>Henkilökohtainen ravintotaulukko &amp; AI-ruokalista</h2>
-                <p class="section-lead">Laske makrot ja ravintolisät, ja anna Mistral-tekoälyn koota tulosten pohjalta 7 päivän anti-aging-ruokalista.</p>
+                <h2 data-i18n="plan_h2">Henkilökohtainen ravintotaulukko &amp; AI-ruokalista</h2>
+                <p class="section-lead" data-i18n="plan_lead">Laske makrot ja ravintolisät, ja anna Mistral-tekoälyn koota tulosten pohjalta 7 päivän anti-aging-ruokalista.</p>
 
                 <div class="grid-4" style="margin-bottom:18px;">
                     <div>
-                        <label class="field-label" for="weightInput">Paino (kg)</label>
+                        <label class="field-label" for="weightInput" data-i18n="plan_weight">Paino (kg)</label>
                         <input type="number" id="weightInput" value="75" min="40" max="180" oninput="generatePlan()">
                     </div>
                     <div>
-                        <label class="field-label" for="activityInput">Aktiivisuustaso</label>
+                        <label class="field-label" for="activityInput" data-i18n="plan_activity">Aktiivisuustaso</label>
                         <select id="activityInput" onchange="generatePlan()">
-                            <option value="28">Kevyt (istumatyö + kävely)</option>
-                            <option value="32" selected>Kohtalainen (3–4 treeniä/vk)</option>
-                            <option value="36">Aktiivinen (5+ treeniä/vk)</option>
+                            <option value="28" data-i18n="plan_act_28">Kevyt (istumatyö + kävely)</option>
+                            <option value="32" selected data-i18n="plan_act_32">Kohtalainen (3–4 treeniä/vk)</option>
+                            <option value="36" data-i18n="plan_act_36">Aktiivinen (5+ treeniä/vk)</option>
                         </select>
                     </div>
                     <div>
-                        <label class="field-label" for="goalInput">Päätavoite</label>
+                        <label class="field-label" for="goalInput" data-i18n="plan_goal">Päätavoite</label>
                         <select id="goalInput" onchange="generatePlan()">
-                            <option value="longevity">Solujen uudistuminen &amp; autofagia</option>
-                            <option value="muscle">Lihasmassan &amp; voiman ylläpito</option>
-                            <option value="metabolic">Aineenvaihdunnan optimointi</option>
+                            <option value="longevity" data-i18n="plan_goal_longevity">Solujen uudistuminen &amp; autofagia</option>
+                            <option value="muscle" data-i18n="plan_goal_muscle">Lihasmassan &amp; voiman ylläpito</option>
+                            <option value="metabolic" data-i18n="plan_goal_metabolic">Aineenvaihdunnan optimointi</option>
                         </select>
                     </div>
                     <div>
-                        <label class="field-label" for="dietInput">Ruokavalio</label>
+                        <label class="field-label" for="dietInput" data-i18n="plan_diet">Ruokavalio</label>
                         <select id="dietInput">
-                            <option value="Kaikkiruokainen (Välimeri)">Kaikkiruokainen (Välimeri)</option>
-                            <option value="Pescovegetaarinen">Pescovegetaarinen</option>
-                            <option value="Vähähiilihydraattinen">Vähähiilihydraattinen</option>
-                            <option value="Kasvipohjainen">Kasvipohjainen</option>
+                            <option value="omnivore" data-i18n="diet_omnivore">Kaikkiruokainen (Välimeri)</option>
+                            <option value="pesco" data-i18n="diet_pesco">Pescovegetaarinen</option>
+                            <option value="lowcarb" data-i18n="diet_lowcarb">Vähähiilihydraattinen</option>
+                            <option value="plantbased" data-i18n="diet_plantbased">Kasvipohjainen</option>
                         </select>
                     </div>
                 </div>
@@ -756,9 +772,9 @@
                     <table>
                         <thead>
                             <tr>
-                                <th>Osa-alue</th>
-                                <th>Suositusmäärä / vrk</th>
-                                <th>Keskeiset lähteet &amp; ajoitus</th>
+                                <th data-i18n="plan_th_area">Osa-alue</th>
+                                <th data-i18n="plan_th_amount">Suositusmäärä / vrk</th>
+                                <th data-i18n="plan_th_sources">Keskeiset lähteet &amp; ajoitus</th>
                             </tr>
                         </thead>
                         <tbody id="planTableBody"></tbody>
@@ -767,15 +783,15 @@
 
                 <!-- AI Meal Plan Box -->
                 <div class="ai-box">
-                    <span class="tag text-cyan">Mistral AI • Älykäs ravintosuunnittelu</span>
-                    <h3 style="color:#fff; font-size:1.2rem;">Tekoälypohjainen 7 päivän ruokalista &amp; ostoslista</h3>
-                    <p style="font-size:0.85rem; color:var(--muted); margin-top:4px;">Syötä Mistral API-avain (valinnainen) tai klikkaa suoraan nappia testataksesi esimerkkigenerointia makroillesi.</p>
+                    <span class="tag text-cyan" data-i18n="ai_tag">Mistral AI • Älykäs ravintosuunnittelu</span>
+                    <h3 style="color:#fff; font-size:1.2rem;" data-i18n="ai_h3">Tekoälypohjainen 7 päivän ruokalista &amp; ostoslista</h3>
+                    <p style="font-size:0.85rem; color:var(--muted); margin-top:4px;" data-i18n="ai_p">Syötä Mistral API-avain (valinnainen) tai klikkaa suoraan nappia testataksesi esimerkkigenerointia makroillesi.</p>
                     <div class="ai-controls">
-                        <input type="password" id="mistralApiKey" placeholder="Valinnainen: Mistral API-avain (esim. sk-...)">
-                        <button id="aiGenerateBtn" onclick="generateAIMealPlan()" class="btn btn-primary">Generoi 7 päivän ruokalista</button>
+                        <input type="password" id="mistralApiKey" data-i18n-placeholder="ai_key_placeholder" placeholder="Valinnainen: Mistral API-avain (esim. sk-...)">
+                        <button id="aiGenerateBtn" onclick="generateAIMealPlan()" class="btn btn-primary" data-i18n="ai_button">Generoi 7 päivän ruokalista</button>
                     </div>
 
-                    <div id="aiLoading" class="hidden" style="margin-top:18px; color:var(--cyan); font-size:0.9rem; font-weight:600;">
+                    <div id="aiLoading" class="hidden" style="margin-top:18px; color:var(--cyan); font-size:0.9rem; font-weight:600;" data-i18n="ai_loading">
                         ⏳ Mistral AI koostaa yksilöllistä pitkäikäisyysruokalistaa makroillesi...
                     </div>
 
@@ -783,8 +799,8 @@
                         <div id="mealDaysGrid" class="meal-grid"></div>
                         <div class="shopping-box">
                             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; gap:10px;">
-                                <strong class="text-emerald">🛒 Viikon koottu ostoslista</strong>
-                                <button id="copyShopBtn" onclick="copyShoppingList()" class="btn btn-emerald btn-sm">Kopioi ostoslista</button>
+                                <strong class="text-emerald" data-i18n="ai_shopping_title">🛒 Viikon koottu ostoslista</strong>
+                                <button id="copyShopBtn" onclick="copyShoppingList()" class="btn btn-emerald btn-sm" data-i18n="ai_copy">Kopioi ostoslista</button>
                             </div>
                             <p id="shoppingListText" style="color:#e2e8f0;"></p>
                         </div>
@@ -797,13 +813,13 @@
         <section id="kalenteri">
             <div class="cal-header">
                 <div>
-                    <span class="tag text-emerald">Ilmainen tavoitekalenteri</span>
-                    <h2>Muokattava henkilökohtainen tavoitekalenteri</h2>
-                    <p style="color:var(--muted); font-size:0.95rem; margin-top:4px;">Kaikki viikon päivät ovat vapaasti käytettävissä. Lisää omia tavoitteita ja seuraa edistymistä.</p>
+                    <span class="tag text-emerald" data-i18n="cal_tag">Ilmainen tavoitekalenteri</span>
+                    <h2 data-i18n="cal_h2">Muokattava henkilökohtainen tavoitekalenteri</h2>
+                    <p style="color:var(--muted); font-size:0.95rem; margin-top:4px;" data-i18n="cal_p">Kaikki viikon päivät ovat vapaasti käytettävissä. Lisää omia tavoitteita ja seuraa edistymistä.</p>
                 </div>
                 <div style="display:flex; flex-wrap:wrap; gap:10px;">
-                    <button onclick="exportCalendarJSON()" class="btn btn-secondary btn-sm">Vie varmuuskopio (JSON)</button>
-                    <button onclick="document.getElementById('importFile').click()" class="btn btn-secondary btn-sm">Tuo varmuuskopio</button>
+                    <button onclick="exportCalendarJSON()" class="btn btn-secondary btn-sm" data-i18n="cal_export">Vie varmuuskopio (JSON)</button>
+                    <button onclick="document.getElementById('importFile').click()" class="btn btn-secondary btn-sm" data-i18n="cal_import">Tuo varmuuskopio</button>
                     <input type="file" id="importFile" accept=".json,application/json" class="hidden" onchange="importCalendarJSON(event)">
                 </div>
             </div>
@@ -811,23 +827,23 @@
             <!-- Add Task Form -->
             <div class="add-task-bar">
                 <select id="newTaskDay">
-                    <option value="Maanantai">Maanantai</option>
-                    <option value="Tiistai">Tiistai</option>
-                    <option value="Keskiviikko">Keskiviikko</option>
-                    <option value="Torstai">Torstai</option>
-                    <option value="Perjantai">Perjantai</option>
-                    <option value="Lauantai">Lauantai</option>
-                    <option value="Sunnuntai">Sunnuntai</option>
+                    <option value="Maanantai" data-i18n="day_Maanantai">Maanantai</option>
+                    <option value="Tiistai" data-i18n="day_Tiistai">Tiistai</option>
+                    <option value="Keskiviikko" data-i18n="day_Keskiviikko">Keskiviikko</option>
+                    <option value="Torstai" data-i18n="day_Torstai">Torstai</option>
+                    <option value="Perjantai" data-i18n="day_Perjantai">Perjantai</option>
+                    <option value="Lauantai" data-i18n="day_Lauantai">Lauantai</option>
+                    <option value="Sunnuntai" data-i18n="day_Sunnuntai">Sunnuntai</option>
                 </select>
                 <input type="time" id="newTaskTime" value="09:00">
                 <select id="newTaskCat">
-                    <option value="Ravinto">Ravinto</option>
-                    <option value="Liikunta">Liikunta</option>
-                    <option value="Lisäravinteet">Lisäravinteet</option>
-                    <option value="Palautuminen">Palautuminen</option>
+                    <option value="Ravinto" data-i18n="cat_Ravinto">Ravinto</option>
+                    <option value="Liikunta" data-i18n="cat_Liikunta">Liikunta</option>
+                    <option value="Lisäravinteet" data-i18n="cat_Lisäravinteet">Lisäravinteet</option>
+                    <option value="Palautuminen" data-i18n="cat_Palautuminen">Palautuminen</option>
                 </select>
-                <input type="text" id="newTaskText" placeholder="Kirjoita uusi tavoite tai rutiini (esim. Zone 2 -lenkki 45 min)">
-                <button onclick="addCalendarTask()" class="btn btn-emerald">+ Lisää</button>
+                <input type="text" id="newTaskText" data-i18n-placeholder="cal_text_placeholder" placeholder="Kirjoita uusi tavoite tai rutiini (esim. Zone 2 -lenkki 45 min)">
+                <button onclick="addCalendarTask()" class="btn btn-emerald" data-i18n="cal_add">+ Lisää</button>
             </div>
 
             <div id="calendarGrid" class="cal-grid"></div>
@@ -836,24 +852,32 @@
     </main>
 
     <footer>
-        <div style="font-weight:700; color:#fff; margin-bottom:8px; font-size:0.95rem;">InfiCurrent – Ikuinen elinvoiman virta &amp; Tieteellinen pitkäikäisyyden opas</div>
-        <p style="margin-bottom:10px;">Vastuuvapauslauseke: Sivuston sisältö, laskurit ja tekoälyn tuottamat ruokalistat on tarkoitettu vain tiedolliseen ja koulutukselliseen käyttöön, eivätkä ne korvaa lääketieteellistä neuvontaa, diagnoosia tai hoitoa. Keskustele aina terveydenhuollon ammattilaisen kanssa ennen uusien ravintolisien, paastoprotokollien tai vaativien liikuntaohjelmien aloittamista.</p>
-        <p style="font-size:0.75rem; color:#64748b;">This is for informational purposes only. For medical advice or diagnosis, consult a professional. AI responses may include mistakes.</p>
+        <div style="font-weight:700; color:#fff; margin-bottom:8px; font-size:0.95rem;" data-i18n="footer_1">InfiCurrent – Ikuinen elinvoiman virta &amp; Tieteellinen pitkäikäisyyden opas</div>
+        <p style="margin-bottom:10px;" data-i18n="footer_2">Vastuuvapauslauseke: Sivuston sisältö, laskurit ja tekoälyn tuottamat ruokalistat on tarkoitettu vain tiedolliseen ja koulutukselliseen käyttöön, eivätkä ne korvaa lääketieteellistä neuvontaa, diagnoosia tai hoitoa. Keskustele aina terveydenhuollon ammattilaisen kanssa ennen uusien ravintolisien, paastoprotokollien tai vaativien liikuntaohjelmien aloittamista.</p>
+        <p style="font-size:0.75rem; color:#64748b;" data-i18n="footer_3">This is for informational purposes only. For medical advice or diagnosis, consult a professional. AI responses may include mistakes.</p>
     </footer>
 
+    <script src="i18n.js"></script>
+    <script src="i18n-fi.js"></script>
+    <script src="i18n-en.js"></script>
+    <script src="i18n-sv.js"></script>
     <script>
         const navToggle = document.getElementById('navToggle');
         const navLinks = document.getElementById('navLinks');
+        function updateNavToggleLabel() {
+            const open = navLinks.classList.contains('open');
+            navToggle.setAttribute('aria-label', open ? t('nav_close') : t('nav_open'));
+        }
         navToggle.addEventListener('click', () => {
             const open = navLinks.classList.toggle('open');
             navToggle.setAttribute('aria-expanded', String(open));
-            navToggle.setAttribute('aria-label', open ? 'Sulje valikko' : 'Avaa valikko');
+            updateNavToggleLabel();
         });
         navLinks.querySelectorAll('a').forEach(link => {
             link.addEventListener('click', () => {
                 navLinks.classList.remove('open');
                 navToggle.setAttribute('aria-expanded', 'false');
-                navToggle.setAttribute('aria-label', 'Avaa valikko');
+                updateNavToggleLabel();
             });
         });
 
@@ -866,7 +890,7 @@
             const stress = parseFloat(document.getElementById('stressInput').value);
             const toxin = document.getElementById('toxinInput').value;
 
-            document.getElementById('chronoVal').textContent = `${chrono} v`;
+            document.getElementById('chronoVal').textContent = `${chrono} ${t('unit_years')}`;
             document.getElementById('rhrVal').textContent = `${rhr} bpm`;
             document.getElementById('sleepVal').textContent = `${sleep.toFixed(1)} h`;
             document.getElementById('exerciseVal').textContent = `${exercise.toFixed(1)} h`;
@@ -879,52 +903,52 @@
             else if (rhr <= 68) delta -= 0.5;
             else {
                 delta += (rhr - 68) * 0.18;
-                tips.push("Laske leposykettä lisäämällä 2–3 viikoittaista Zone 2 -peruskestävyysharjoitusta.");
+                tips.push(t('bio_tip_rhr'));
             }
 
             if (sleep >= 7.5 && sleep <= 8.5) delta -= 1.5;
             else if (sleep < 7) {
                 delta += (7 - sleep) * 1.4;
-                tips.push("Pidennä yöunia vähintään 7,5 tuntiin; kokeile iltarutiinina magnesiumbisglysinaattia.");
+                tips.push(t('bio_tip_sleep'));
             }
 
             if (exercise >= 4) delta -= 2.4;
             else if (exercise >= 2) delta -= 0.8;
             else {
                 delta += 2.0;
-                tips.push("Nosta viikoittainen liikuntamäärä vähintään 3–4 tuntiin (voima + kestävyys).");
+                tips.push(t('bio_tip_exercise'));
             }
 
             if (stress <= 3) delta -= 1.0;
             else if (stress >= 7) {
                 delta += (stress - 5) * 0.65;
-                tips.push("Korkea stressi lyhentää telomeerejä – lisää päivään 10 min hengitysharjoitus tai luontokävely.");
+                tips.push(t('bio_tip_stress'));
             }
 
             if (toxin === 'moderate') {
                 delta += 1.2;
-                tips.push("Alkoholin vähentäminen parantaa syvän unen laatua ja sykevälivaihtelua (HRV).");
+                tips.push(t('bio_tip_alcohol'));
             } else if (toxin === 'high') {
                 delta += 5.5;
-                tips.push("Nikotiinin ja runsaan alkoholin lopettaminen on tehokkain yksittäinen teko solujen suojaamiseksi.");
+                tips.push(t('bio_tip_toxin'));
             }
 
             if (tips.length === 0) {
-                tips.push("Erinomainen taso! Jatka nykyistä rytmiä ja seuraa biomarkkereita (ApoB, HbA1c) vuosittain.");
+                tips.push(t('bio_tip_ok'));
             }
 
             const bioAge = Math.max(16, chrono + delta);
             const diff = bioAge - chrono;
 
-            document.getElementById('outChrono').textContent = `${chrono.toFixed(1)} v`;
-            document.getElementById('outBio').textContent = `${bioAge.toFixed(1)} v`;
+            document.getElementById('outChrono').textContent = `${chrono.toFixed(1)} ${t('unit_years')}`;
+            document.getElementById('outBio').textContent = `${bioAge.toFixed(1)} ${t('unit_years')}`;
 
             const badge = document.getElementById('bioDiffBadge');
             if (diff <= 0) {
-                badge.textContent = `${Math.abs(diff).toFixed(1)} vuotta kalenteri-ikääsi nuorempi`;
+                badge.textContent = t('bio_badge_younger', { n: Math.abs(diff).toFixed(1) });
                 badge.className = "badge badge-good";
             } else {
-                badge.textContent = `+${diff.toFixed(1)} vuotta kalenteri-ikääsi korkeampi`;
+                badge.textContent = t('bio_badge_older', { n: diff.toFixed(1) });
                 badge.className = "badge badge-warn";
             }
 
@@ -950,11 +974,11 @@
             currentMacros = { calories, protein, fats, carbs, goal };
 
             const rows = [
-                { area: 'Energia (Kalorit)', amount: `${calories} kcal`, detail: goal === 'longevity' ? 'Suositellaan 16:8 pätkäpaastoa solujen autofagian tukemiseksi' : 'Tasainen jako 3–4 aterialle päivässä' },
-                { area: 'Proteiini', amount: `${protein} g`, detail: 'Kala, kananmuna, palkokasvit, hera/kasviproteiini (väh. 30g/ateria)' },
-                { area: 'Terveelliset rasvat', amount: `${fats} g`, detail: 'Ekstra-neitsytoliiviöljy, avokado, saksanpähkinät, rasvainen kala' },
-                { area: 'Kuitupitoiset hiilihydraatit', amount: `${carbs} g`, detail: 'Marjat, parsakaali, kaura, kvinoa (matala glykeeminen kuorma)' },
-                { area: 'Perusravintolisät', amount: 'Yksilöllinen pino', detail: 'D3 (50–100 µg) + K2, Omega-3 (2g EPA/DHA), Kreatiini (5g), Magnesium (300mg)' }
+                { area: t('plan_row_energy'), amount: `${calories} kcal`, detail: goal === 'longevity' ? t('plan_row_energy_detail_fast') : t('plan_row_energy_detail_split') },
+                { area: t('plan_row_protein'), amount: `${protein} g`, detail: t('plan_row_protein_detail') },
+                { area: t('plan_row_fats'), amount: `${fats} g`, detail: t('plan_row_fats_detail') },
+                { area: t('plan_row_carbs'), amount: `${carbs} g`, detail: t('plan_row_carbs_detail') },
+                { area: t('plan_row_supps'), amount: t('plan_row_supps_amount'), detail: t('plan_row_supps_detail') }
             ];
 
             document.getElementById('planTableBody').innerHTML = rows.map(r => `
@@ -966,9 +990,43 @@
             `).join('');
         }
 
+        let lastPlanWasFallback = true;
+
+        function getFallbackData() {
+            return {
+                days: [
+                    { day: t('day_Maanantai'), meals: t('meal_d1') },
+                    { day: t('day_Tiistai'), meals: t('meal_d2') },
+                    { day: t('day_Keskiviikko'), meals: t('meal_d3') },
+                    { day: t('day_Torstai'), meals: t('meal_d4') },
+                    { day: t('day_Perjantai'), meals: t('meal_d5') },
+                    { day: t('day_Lauantai'), meals: t('meal_d6') },
+                    { day: t('day_Sunnuntai'), meals: t('meal_d7') }
+                ],
+                shoppingList: t('meal_shopping')
+            };
+        }
+
+        function renderMealPlan(planData) {
+            document.getElementById('mealDaysGrid').innerHTML = planData.days.map(d => `
+                <div class="meal-card">
+                    <div style="font-weight:700; color:var(--cyan); margin-bottom:6px;">${escapeHtml(d.day)}</div>
+                    <p style="color:#cbd5e1; line-height:1.5;">${escapeHtml(d.meals)}</p>
+                </div>
+            `).join('');
+            document.getElementById('shoppingListText').textContent = planData.shoppingList;
+        }
+
+        function refreshFallbackMealPlan() {
+            const box = document.getElementById('aiMealResult');
+            if (lastPlanWasFallback && box && !box.classList.contains('hidden')) {
+                renderMealPlan(getFallbackData());
+            }
+        }
+
         async function generateAIMealPlan() {
             const apiKey = document.getElementById('mistralApiKey').value.trim();
-            const diet = document.getElementById('dietInput').value;
+            const diet = t('diet_' + document.getElementById('dietInput').value);
             const loading = document.getElementById('aiLoading');
             const resultBox = document.getElementById('aiMealResult');
             const btn = document.getElementById('aiGenerateBtn');
@@ -977,24 +1035,19 @@
             resultBox.classList.add('hidden');
             btn.disabled = true;
 
-            const fallbackData = {
-                days: [
-                    { day: "Maanantai", meals: "12:00 Paaston katkaisu: Villilohi-parsakaalisalaatti + ekstra-neitsytoliiviöljy. 16:00 Mustikka-kollageenismoothie + saksanpähkinät. 19:30 Kanapata, kurkuma & kvinoa." },
-                    { day: "Tiistai", meals: "12:00 Kananmuna-avokadokulho & parsakaalin idut (sulforafaani). 16:00 Kreikkalainen jogurtti + pellavansiemenet. 19:30 Uunimakrilli, paahdettu kukkakaali & pinaatti." },
-                    { day: "Keskiviikko", meals: "12:00 Linssi-lehtikaalikeitto + hapanjuurileipä & oliiviöljy. 16:00 Vihreä tee (EGCG) + kourallinen manteleita. 19:30 Kalkkunanfilee, bataatti & ruusukaali." },
-                    { day: "Torstai", meals: "12:00 Savulohisalaatti, kaprikset & tummanvihreät kasvikset. 16:00 Chia-vanukas marjoilla. 19:30 Tofu-kasviswokki, inkivääri & musta riisi." },
-                    { day: "Perjantai", meals: "12:00 Munakas pinaatilla, herkkusienillä ja fetalla. 16:00 Proteiinipirtelö + kaakaojauhe (flavanolit). 19:30 Paistettu kuha, parsakaali & sitruuna-oliiviöljykastike." },
-                    { day: "Lauantai", meals: "11:00 Kaurapuuro, mustikat, heraproteiini & saksanpähkinät. 15:30 Tomaatti-linssisalaatti. 19:30 Riista- tai kasvispata juureksilla." },
-                    { day: "Sunnuntai", meals: "12:00 Välimeren tonnikala-papusalaatti. 16:00 Omena + maapähkinävoi. 19:30 Uunilohi, uunijuurekset & hapankaali (suolistomikrobisto)." }
-                ],
-                shoppingList: "Villilohi / kirjolohi (800g), kuha tai makrilli (400g), kananmunat (12 kpl), luomukana/kalkkuna (600g), tofu (300g), parsakaali (3 kpl), parsakaalin idut, lehtikaali, pinaatti, ruusukaali, avokado (4 kpl), suomalaiset mustikat (500g), ekstra-neitsytoliiviöljy, saksanpähkinät, mantelit, chia- ja pellavansiemenet, linssit, kvinoa, hapankaali, kurkuma & inkivääri."
-            };
-
-            let planData = fallbackData;
+            let planData = getFallbackData();
+            lastPlanWasFallback = true;
 
             if (apiKey) {
                 try {
-                    const prompt = `Luo suomenkielinen 7 päivän anti-aging ja pitkäikäisyysruokalista. Tavoitekalorit: ${currentMacros.calories} kcal/vrk, proteiini: ${currentMacros.protein}g, rasva: ${currentMacros.fats}g, hiilihydraatit: ${currentMacros.carbs}g. Ruokavalio: ${diet}. Painota polyfenoleja, omega-3-rasvahappoja ja sulforafaania. Palauta VAIN puhdas JSON-objekti muodossa: {"days": [{"day": "Maanantai", "meals": "..."}], "shoppingList": "..."}`;
+                    const prompt = t('ai_prompt', {
+                        calories: currentMacros.calories,
+                        protein: currentMacros.protein,
+                        fats: currentMacros.fats,
+                        carbs: currentMacros.carbs,
+                        diet: diet,
+                        day: t('day_Maanantai')
+                    });
 
                     const response = await fetch('https://api.mistral.ai/v1/chat/completions', {
                         method: 'POST',
@@ -1012,6 +1065,7 @@
                     if (response.ok) {
                         const data = await response.json();
                         planData = JSON.parse(data.choices[0].message.content);
+                        lastPlanWasFallback = false;
                     }
                 } catch (e) {
                     console.warn("Mistral API -virhe, käytetään esimerkkidataa:", e);
@@ -1020,14 +1074,7 @@
                 await new Promise(r => setTimeout(r, 600));
             }
 
-            document.getElementById('mealDaysGrid').innerHTML = planData.days.map(d => `
-                <div class="meal-card">
-                    <div style="font-weight:700; color:var(--cyan); margin-bottom:6px;">${d.day}</div>
-                    <p style="color:#cbd5e1; line-height:1.5;">${d.meals}</p>
-                </div>
-            `).join('');
-
-            document.getElementById('shoppingListText').textContent = planData.shoppingList;
+            renderMealPlan(planData);
             loading.classList.add('hidden');
             resultBox.classList.remove('hidden');
             btn.disabled = false;
@@ -1037,33 +1084,42 @@
             const text = document.getElementById('shoppingListText').textContent;
             navigator.clipboard.writeText(text);
             const btn = document.getElementById('copyShopBtn');
-            btn.textContent = '✓ Kopioitu!';
-            setTimeout(() => btn.textContent = 'Kopioi ostoslista', 2000);
+            btn.textContent = t('ai_copied');
+            setTimeout(() => btn.textContent = t('ai_copy'), 2000);
         }
 
         /* 3. EDITABLE GOAL CALENDAR (LocalStorage + Supabase-ready) */
         const DAYS_ORDER = ["Maanantai", "Tiistai", "Keskiviikko", "Torstai", "Perjantai", "Lauantai", "Sunnuntai"];
 
-        const defaultTasks = [
-            { id: 1, day: "Maanantai", time: "08:00", cat: "Lisäravinteet", text: "Aamuvalo 15 min + D3/K2 & Omega-3", done: false },
-            { id: 2, day: "Maanantai", time: "12:00", cat: "Ravinto", text: "16h paaston katkaisu + 40g proteiinia", done: false },
-            { id: 3, day: "Maanantai", time: "17:00", cat: "Liikunta", text: "Koko kehon voimaharjoitus (45 min)", done: false },
-            { id: 4, day: "Maanantai", time: "21:30", cat: "Palautuminen", text: "Magnesiumbisglysinaatti + ruutuvapaa tunti", done: false },
-            { id: 5, day: "Tiistai", time: "08:30", cat: "Ravinto", text: "Vihreä tee (EGCG) + paastoikkuna", done: false },
-            { id: 6, day: "Tiistai", time: "17:30", cat: "Liikunta", text: "Zone 2 -peruskestävyys 50 min", done: false },
-            { id: 7, day: "Keskiviikko", time: "08:00", cat: "Lisäravinteet", text: "Kreatiini 5g + mustikat (polyfenolit)", done: false },
-            { id: 8, day: "Keskiviikko", time: "19:30", cat: "Palautuminen", text: "Sauna + kylmäaltistus 2 min", done: false },
-            { id: 9, day: "Torstai", time: "17:00", cat: "Liikunta", text: "Voimaharjoittelu (ylävartalo & puristusvoima)", done: false },
-            { id: 10, day: "Perjantai", time: "12:30", cat: "Ravinto", text: "Villilohi + parsakaalin idut (sulforafaani)", done: false },
-            { id: 11, day: "Lauantai", time: "10:30", cat: "Liikunta", text: "VO2 Max 4x4 min intervallit", done: false },
-            { id: 12, day: "Sunnuntai", time: "18:00", cat: "Palautuminen", text: "Viikon HRV- ja unidatan tarkastus", done: false }
-        ];
+        function makeDefaultTasks() {
+            return [
+                { id: 1, day: "Maanantai", time: "08:00", cat: "Lisäravinteet", text: t('def_1'), done: false },
+                { id: 2, day: "Maanantai", time: "12:00", cat: "Ravinto", text: t('def_2'), done: false },
+                { id: 3, day: "Maanantai", time: "17:00", cat: "Liikunta", text: t('def_3'), done: false },
+                { id: 4, day: "Maanantai", time: "21:30", cat: "Palautuminen", text: t('def_4'), done: false },
+                { id: 5, day: "Tiistai", time: "08:30", cat: "Ravinto", text: t('def_5'), done: false },
+                { id: 6, day: "Tiistai", time: "17:30", cat: "Liikunta", text: t('def_6'), done: false },
+                { id: 7, day: "Keskiviikko", time: "08:00", cat: "Lisäravinteet", text: t('def_7'), done: false },
+                { id: 8, day: "Keskiviikko", time: "19:30", cat: "Palautuminen", text: t('def_8'), done: false },
+                { id: 9, day: "Torstai", time: "17:00", cat: "Liikunta", text: t('def_9'), done: false },
+                { id: 10, day: "Perjantai", time: "12:30", cat: "Ravinto", text: t('def_10'), done: false },
+                { id: 11, day: "Lauantai", time: "10:30", cat: "Liikunta", text: t('def_11'), done: false },
+                { id: 12, day: "Sunnuntai", time: "18:00", cat: "Palautuminen", text: t('def_12'), done: false }
+            ];
+        }
 
         let calendarTasks = [];
+        let tasksAreDefaults = false;
 
         function loadFromDatabase() {
             const saved = localStorage.getItem('inficurrent_tasks_v1');
-            calendarTasks = saved ? JSON.parse(saved) : defaultTasks;
+            if (saved) {
+                calendarTasks = JSON.parse(saved);
+                tasksAreDefaults = false;
+            } else {
+                calendarTasks = makeDefaultTasks();
+                tasksAreDefaults = true;
+            }
         }
 
         function saveToDatabase() {
@@ -1077,30 +1133,30 @@
         function renderCalendar() {
             const grid = document.getElementById('calendarGrid');
             grid.innerHTML = DAYS_ORDER.map((day, idx) => {
-                const tasks = calendarTasks.filter(t => t.day === day).sort((a, b) => a.time.localeCompare(b.time));
-                const doneCount = tasks.filter(t => t.done).length;
+                const tasks = calendarTasks.filter(task => task.day === day).sort((a, b) => a.time.localeCompare(b.time));
+                const doneCount = tasks.filter(task => task.done).length;
                 const pct = tasks.length ? Math.round((doneCount / tasks.length) * 100) : 0;
 
                 return `
                     <div class="day-card ${idx === 0 ? 'active-day' : ''}">
                         <div class="day-top">
-                            <strong style="color:#fff;">${day}</strong>
-                            <span style="font-size:0.75rem; color:var(--emerald); font-weight:700;">${pct}% valmis</span>
+                            <strong style="color:#fff;">${t('day_' + day)}</strong>
+                            <span style="font-size:0.75rem; color:var(--emerald); font-weight:700;">${t('cal_pct', { n: pct })}</span>
                         </div>
                         <div class="progress-track">
                             <div class="progress-fill" style="width:${pct}%"></div>
                         </div>
                         <div>
-                            ${tasks.length === 0 ? '<p style="font-size:0.82rem; color:var(--muted);">Ei vielä tavoitteita.</p>' : tasks.map(t => `
+                            ${tasks.length === 0 ? `<p style="font-size:0.82rem; color:var(--muted);">${t('cal_empty')}</p>` : tasks.map(task => `
                                 <div class="task-item">
                                     <label class="task-left">
-                                        <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleTask(${t.id})">
+                                        <input type="checkbox" ${task.done ? 'checked' : ''} onchange="toggleTask(${task.id})">
                                         <div>
-                                            <span class="cat-pill cat-${t.cat}">${t.time} • ${t.cat}</span>
-                                            <div class="${t.done ? 'task-done' : ''}">${escapeHtml(t.text)}</div>
+                                            <span class="cat-pill cat-${task.cat}">${task.time} • ${t('cat_' + task.cat)}</span>
+                                            <div class="${task.done ? 'task-done' : ''}">${escapeHtml(task.text)}</div>
                                         </div>
                                     </label>
-                                    <button class="del-btn" onclick="deleteTask(${t.id})" title="Poista" aria-label="Poista tehtävä">✕</button>
+                                    <button class="del-btn" onclick="deleteTask(${task.id})" title="${t('cal_delete')}" aria-label="${t('cal_delete')}">✕</button>
                                 </div>
                             `).join('')}
                         </div>
@@ -1118,22 +1174,25 @@
             if (!text) return;
 
             calendarTasks.push({ id: Date.now(), day, time, cat, text, done: false });
+            tasksAreDefaults = false;
             document.getElementById('newTaskText').value = '';
             saveToDatabase();
             renderCalendar();
         }
 
         function toggleTask(id) {
-            const task = calendarTasks.find(t => t.id === id);
+            const task = calendarTasks.find(task => task.id === id);
             if (task) {
                 task.done = !task.done;
+                tasksAreDefaults = false;
                 saveToDatabase();
                 renderCalendar();
             }
         }
 
         function deleteTask(id) {
-            calendarTasks = calendarTasks.filter(t => t.id !== id);
+            calendarTasks = calendarTasks.filter(task => task.id !== id);
+            tasksAreDefaults = false;
             saveToDatabase();
             renderCalendar();
         }
@@ -1167,16 +1226,26 @@
                             text: t.text,
                             done: !!t.done
                         }));
-                    if (!confirm(`Tuodaanko ${cleaned.length} tehtävää? Nykyinen kalenteri korvataan.`)) return;
+                    if (!confirm(t('cal_import_confirm', { n: cleaned.length }))) return;
                     calendarTasks = cleaned;
+                    tasksAreDefaults = false;
                     saveToDatabase();
                     renderCalendar();
                 } catch (err) {
-                    alert('Tiedosto ei ole validi InfiCurrent-varmuuskopio (JSON).');
+                    alert(t('cal_import_alert'));
                 }
             };
             reader.readAsText(file);
             event.target.value = '';
+        }
+
+        function refreshDynamicTexts() {
+            calcBioAge();
+            generatePlan();
+            if (tasksAreDefaults) calendarTasks = makeDefaultTasks();
+            renderCalendar();
+            refreshFallbackMealPlan();
+            updateNavToggleLabel();
         }
 
         // Initialize
@@ -1184,6 +1253,7 @@
         generatePlan();
         loadFromDatabase();
         renderCalendar();
+        initI18n();
     </script>
 </body>
 </html>
