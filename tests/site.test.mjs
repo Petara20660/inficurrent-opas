@@ -130,6 +130,26 @@ test("Pro locking uses server entitlement instead of a browser demo flag", () =>
     assert.match(appSource, /Lukittu Pro-sisältö/);
 });
 
+test("body care section is linked and covers the daily routine", () => {
+    const navigation = html.match(/<div class="nav-links">([\s\S]*?)<\/div>/);
+    assert.ok(navigation, "navigation is missing");
+    assert.match(navigation[1], /<a href="#kehonhuolto">Kehonhuolto<\/a>/);
+
+    const section = html.match(/<section id="kehonhuolto">([\s\S]*?)<\/section>\s*<section id="tiede">/);
+    assert.ok(section, "body care must be the first main section");
+    for (const text of [
+        "Kehonhuolto – Palautumista, liikkuvuutta ja tasapainoa arkeen",
+        "Kehonhuollon keskeiset osa-alueet",
+        "Täsmällinen aamurutiini",
+        "Täsmällinen kuntoilu päivän aikana",
+        "Tarkka iltarutiini",
+        "Miksi kehonhuoltoon kannattaa panostaa?",
+        "3 helppoa vinkkiä"
+    ]) {
+        assert.ok(section[1].includes(text), `missing body care content: ${text}`);
+    }
+});
+
 test("every blue term has a glossary entry and every glossary entry is used", () => {
     const match = html.match(/<script type="application\/json" id="termGlossary">([\s\S]*?)<\/script>/);
     assert.ok(match, "glossary JSON is missing");
