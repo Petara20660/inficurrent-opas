@@ -93,7 +93,7 @@ npm run check
 npm test
 ```
 
-Testejä on 36. Ne kattavat laskennan, XSS-suojauksen, sanaston, kehonhuolto-osion, salasanat, istunnot, CSRF:n, käyttäjäeristyksen, Pro-oikeuden, synkronoinnin ja sen poiston, Paddle-checkoutin, portaalin, webhookien allekirjoituksen ja järjestyksen sekä 8 viikon ohjelman. HTTP-testit ajavat oikeaa palvelinta loopback-osoitteessa. Paddle ja Mistral on mockattu; testeissä ei tehdä oikeita maksuja tai API-kutsuja.
+Testejä on 37. Ne kattavat laskennan, XSS-suojauksen, sanaston, kehonhuolto-osion aikataulun ja harjoitusohjeet, salasanat, istunnot, CSRF:n, käyttäjäeristyksen, Pro-oikeuden, synkronoinnin ja sen poiston, Paddle-checkoutin, portaalin, webhookien allekirjoituksen ja järjestyksen sekä 8 viikon ohjelman. HTTP-testit ajavat oikeaa palvelinta loopback-osoitteessa. Paddle ja Mistral on mockattu; testeissä ei tehdä oikeita maksuja tai API-kutsuja.
 
 ## Rakenne
 

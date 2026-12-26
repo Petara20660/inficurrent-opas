@@ -150,6 +150,27 @@ test("body care section is linked and covers the daily routine", () => {
     }
 });
 
+test("body care includes a schedule and safety-conscious exercise guides", () => {
+    const section = html.match(/<section id="kehonhuolto">([\s\S]*?)<\/section>\s*<section id="tiede">/);
+    assert.ok(section, "body care section is missing");
+
+    for (const text of [
+        "Täsmällinen päivärytmi (10 + 5 + 30 + 15 min)",
+        "Harjoitusohjeet: Ota rutiinit heti käyttöön",
+        "Aamu: Viisi tiibetiläistä riittiä (n. 10 min)",
+        "Ilta: 4-7-8-hengitys ja mielen tyhjennys (n. 10 min)",
+        "1. Pyöriminen (valinnainen)",
+        "4. Ajatusten irti päästäminen (2 min)"
+    ]) {
+        assert.ok(section[1].includes(text), `missing exercise content: ${text}`);
+    }
+    assert.equal((section[1].match(/<tr>/g) || []).length, 5, "schedule needs a header and four rows");
+    assert.match(section[1], /tabindex="0" role="region"/);
+    assert.match(section[1], /Älä jatka huimaukseen asti/);
+    assert.match(section[1], /Hengityksen pidättäminen ei sovi kaikille/);
+    assert.doesNotMatch(section[1], /aktivoi kehon energiavirrat|laskee stressihormoni|uutta happea aivoille|käynnistää aineenvaihdunnan|aktivoi suoraan vagushermoa/);
+});
+
 test("every blue term has a glossary entry and every glossary entry is used", () => {
     const match = html.match(/<script type="application\/json" id="termGlossary">([\s\S]*?)<\/script>/);
     assert.ok(match, "glossary JSON is missing");
