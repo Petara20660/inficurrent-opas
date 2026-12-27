@@ -334,5 +334,9 @@ I18N.sv = {
 
     footer_1: "InfiCurrent – Det eviga flödet av livskraft & Vetenskaplig guide till ett långt liv",
     footer_2: "Ansvarsfriskrivning: Webbplatsens innehåll, kalkylatorer och menyer är endast avsedda för informativt och utbildande bruk och ersätter inte medicinsk rådgivning, diagnos eller behandling. Rådgör alltid med en vårdpersonal innan du börjar med nya kosttillskott, fastaprotokoll eller krävande träningsprogram.",
-    footer_3: "Innehållet kan innehålla fel. Kontrollera uppgifterna vid behov med en professionell."
+    footer_3: "Innehållet kan innehålla fel. Kontrollera uppgifterna vid behov med en professionell.",
+
+    sources_title: "Källor och forskningsunderlag",
+    sources_intro: "De numrerade referenserna länkar till publikationerna nedan. En källa stödjer det angivna resultatet eller sambandet, inte automatiskt alla påståenden i avsnittet. Vissa källor ingår för att nyansera eller motsäga starka påståenden."
+
 };

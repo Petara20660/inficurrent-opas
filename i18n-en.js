@@ -334,5 +334,9 @@ I18N.en = {
 
     footer_1: "InfiCurrent – The Eternal Flow of Vitality & Scientific Longevity Guide",
     footer_2: "Disclaimer: The content of this site, the calculators and the meal plans are intended for informational and educational use only, and do not replace medical advice, diagnosis or treatment. Always consult a healthcare professional before starting new supplements, fasting protocols or demanding exercise programs.",
-    footer_3: "Content may contain mistakes. Consult a professional when needed."
+    footer_3: "Content may contain mistakes. Consult a professional when needed.",
+
+    sources_title: "Sources & research evidence",
+    sources_intro: "Numbered references link to the publications below. A source supports the specified result or association, not automatically every claim in the section. Some sources are included to qualify or contradict strong claims."
+
 };
