@@ -298,9 +298,9 @@ I18N.fi = {
     ravinto_h2: "Ravinto",
     ravinto_subtitle: "Ravinto ja biohakkerointi",
     biohack_h3: "Mitä biohakkerointi on?",
-    biohack_p: "Oman terveyden ja suorituskyvyn seuraamista sekä arjen valintojen hienosäätöä mittaustiedon ja teknologian avulla. Se ei korvaa lääketieteellistä arviota.",
+    biohack_p: "Biohakkerointi tarkoittaa oman terveyden, suorituskyvyn ja hyvinvoinnin seuraamista sekä arjen valintojen hienosäätöä mittaustiedon ja teknologian avulla. Siihen voi kuulua esimerkiksi unen, liikunnan, ruokavalion ja stressin seurantaa.",
     biohack_examples: "Esimerkkejä ovat älykellon unidata, aktiivisuuden mittaaminen, ateriarytmien kokeilu sekä valaistuksen ja työergonomian parantaminen. Kaikki mittaukset eivät ole yhtä luotettavia, eikä yksittäinen tulos kerro koko terveydentilaa.",
-    biohack_note: "Biohakkerointi ei korvaa lääketieteellistä arviota. Suhtaudu kaupallisiin testeihin ja lisäravinteisiin kriittisesti.",
+    biohack_note: "Biohakkerointi ei korvaa lääketieteellistä arviota. Suhtaudu kaupallisiin testeihin ja lisäravinteisiin kriittisesti, ja keskustele merkittävistä muutoksista terveydenhuollon ammattilaisen kanssa. Wikipedia tarjoaa aiheesta yleiskuvan, ei yksinään lääketieteellistä ohjetta.",
     biohack_link: "Lue lisää biohakkeroinnista Wikipediassa ↗",
 
     nut_h3_left: "Tutkitut ravintoaineet ja yhdisteet",

@@ -298,9 +298,9 @@ I18N.sv = {
     ravinto_h2: "Kost",
     ravinto_subtitle: "Kost och biohacking",
     biohack_h3: "Vad innebär biohacking?",
-    biohack_p: "Att följa sin hälsa, prestation och sitt välbefinnande samt finjustera vardagsval med hjälp av mätdata och teknik. Det ersätter inte medicinsk bedömning.",
+    biohack_p: "Biohacking innebär att följa sin hälsa, prestation och sitt välbefinnande samt finjustera vardagsval med hjälp av mätdata och teknik. Det kan till exempel omfatta uppföljning av sömn, motion, kost och stress.",
     biohack_examples: "Exempel är sömndata från smarta klockor, aktivitetsmätning, experiment med måltidsrytmer samt förbättringar av belysning och arbetsergonomi. Alla mätningar är inte lika tillförlitliga, och ett enskilt resultat visar inte hela hälsotillståndet.",
-    biohack_note: "Biohacking ersätter inte medicinsk bedömning. Förhåll dig kritiskt till kommersiella tester och kosttillskott.",
+    biohack_note: "Biohacking ersätter inte medicinsk bedömning. Förhåll dig kritiskt till kommersiella tester och kosttillskott, och diskutera större förändringar med vårdpersonal. Wikipedia ger en allmän översikt av ämnet, inte medicinsk vägledning på egen hand.",
     biohack_link: "Läs mer om biohacking på Wikipedia ↗",
 
     nut_h3_left: "Beforskade näringsämnen och ämnen",

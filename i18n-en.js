@@ -298,9 +298,9 @@ I18N.en = {
     ravinto_h2: "Nutrition",
     ravinto_subtitle: "Nutrition & Biohacking",
     biohack_h3: "What Is Biohacking?",
-    biohack_p: "Tracking your health, performance, and well-being while fine-tuning daily habits using data and technology. It does not replace medical evaluation.",
+    biohack_p: "Biohacking means tracking your health, performance, and well-being and fine-tuning everyday choices using measurement data and technology. It can include monitoring sleep, exercise, diet, and stress, for example.",
     biohack_examples: "Examples include smartwatch sleep data, activity tracking, meal-timing experiments, and improvements to lighting and workstation ergonomics. Not all measurements are equally reliable, and a single result does not capture your entire health.",
-    biohack_note: "Biohacking does not replace medical evaluation. Approach commercial tests and supplements critically.",
+    biohack_note: "Biohacking does not replace medical evaluation. Approach commercial tests and supplements critically, and discuss major changes with a healthcare professional. Wikipedia offers a general overview of the topic, not medical advice on its own.",
     biohack_link: "Read more about biohacking on Wikipedia ↗",
 
     nut_h3_left: "Researched Nutrients & Compounds",
