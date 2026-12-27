@@ -272,7 +272,7 @@ I18N.fi = {
     stressi_h2: "Stressi ja mielen palautuminen",
     stressi_lead: "Stressi kuuluu elämään, mutta jatkuva kuormitus tarvitsee vastapainoa. Palautuminen ei tarkoita tekemättömyyttä, vaan tilaa, jossa keho ja mieli voivat rauhoittua.",
     stressi_signal_h3: "Kuormituksen merkit",
-    stressi_signal_p: "Kiireen tunne, ärtyneisyys, lihasjännitys ja keskittymisvaikeudet.",
+    stressi_signal_p: "Kiire, ärtyneisyys, jännittyneet lihakset ja vaikeus keskittyä voivat olla merkkejä kuormituksesta. Yksi merkki ei vielä kerro kokonaisuutta, mutta toistuvat havainnot auttavat reagoimaan ajoissa.",
     stressi_tools_h3: "Pieniä keinoja arkeen",
     stressi_break_h3: "Mikrotauko",
     stressi_break_p: "Pysähdy hetkeksi, laske hartiat ja anna katseen levätä. Jo muutama minuutti ilman uutta ärsykettä voi katkaista kiireen kierteen.",

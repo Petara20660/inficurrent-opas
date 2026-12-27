@@ -272,7 +272,7 @@ I18N.en = {
     stressi_h2: "Stress & Mental Recovery",
     stressi_lead: "Stress is part of life, but ongoing strain needs counterbalance. Recovery does not mean doing nothing; it means having space for body and mind to settle.",
     stressi_signal_h3: "Signs of Overload",
-    stressi_signal_p: "Feeling rushed, irritability, muscle tension, and difficulty concentrating.",
+    stressi_signal_p: "Feeling rushed, irritability, tense muscles, and difficulty concentrating can be signs of overload. One sign alone does not tell the whole story, but repeated observations can help you respond in time.",
     stressi_tools_h3: "Small Tools for Everyday Life",
     stressi_break_h3: "Micro-break",
     stressi_break_p: "Pause for a moment, lower your shoulders, and let your gaze rest. A few minutes without new stimuli can break the cycle of rush.",

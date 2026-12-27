@@ -272,7 +272,7 @@ I18N.sv = {
     stressi_h2: "Stress och mental återhämtning",
     stressi_lead: "Stress är en del av livet, men långvarig belastning behöver motvikt. Återhämtning innebär inte att göra ingenting, utan att ge kropp och sinne utrymme att varva ner.",
     stressi_signal_h3: "Tecken på belastning",
-    stressi_signal_p: "Känsla av brådska, irritabilitet, muskelspänningar och koncentrationssvårigheter.",
+    stressi_signal_p: "Känsla av brådska, irritabilitet, muskelspänningar och koncentrationssvårigheter kan vara tecken på belastning. Ett enskilt tecken ger inte hela bilden, men återkommande observationer hjälper dig att reagera i tid.",
     stressi_tools_h3: "Små verktyg i vardagen",
     stressi_break_h3: "Mikropaus",
     stressi_break_p: "Stanna upp en stund, sänk axlarna och låt blicken vila. Några minuter utan nya intryck kan bryta stresspiralen.",
