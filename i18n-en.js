@@ -236,7 +236,7 @@ I18N.en = {
 
     uni_tag: "Sleep & Recovery",
     uni_h2: "Sleep & Circadian Rhythm",
-    uni_lead: "Your internal clock aligns through light exposure, meal timing, and consistent routines.",
+    uni_lead: "Regular sleep and a consistent circadian rhythm support recovery, alertness, and everyday well-being. Small, repeated choices are often more important than a perfect routine.",
     uni_rhythm_h3: "Rhythm Built on Light and Repetition",
     uni_rhythm_p: "Your body clock receives cues especially from light, meals, movement, and bedtime. Keep your wake time fairly consistent even on days off, while allowing flexibility.",
     uni_foundations_h3: "Three Pillars",

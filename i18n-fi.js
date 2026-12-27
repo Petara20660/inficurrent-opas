@@ -236,7 +236,7 @@ I18N.fi = {
 
     uni_tag: "Uni ja palautuminen",
     uni_h2: "Uni ja vuorokausirytmi",
-    uni_lead: "Sisäinen kello tahdistuu valon, aterioiden ja säännöllisen rytmin avulla.",
+    uni_lead: "Säännöllinen uni ja vuorokausirytmi tukevat palautumista, vireyttä ja arjen jaksamista. Pienet, toistuvat valinnat ovat usein tärkeämpiä kuin täydellinen rutiini.",
     uni_rhythm_h3: "Rytmi rakentuu valosta ja toistosta",
     uni_rhythm_p: "Kehon sisäinen kello saa vihjeitä erityisesti valosta, aterioista, liikkeestä ja nukkumaanmenoajoista. Pyri pitämään heräämisaika melko samana myös vapaapäivinä, mutta salli joustavuus.",
     uni_foundations_h3: "Kolme kulmakiveä",

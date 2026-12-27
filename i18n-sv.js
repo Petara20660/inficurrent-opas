@@ -236,7 +236,7 @@ I18N.sv = {
 
     uni_tag: "Sömn och återhämtning",
     uni_h2: "Sömn och dygnsrytm",
-    uni_lead: "Kroppens inre klocka styrs framför allt av ljus, måltider och regelbundna vanor.",
+    uni_lead: "Regelbunden sömn och en jämn dygnsrytm stödjer återhämtning, vakenhet och ork i vardagen. Små, upprepade val är ofta viktigare än en perfekt rutin.",
     uni_rhythm_h3: "Rytmen byggs av ljus och upprepning",
     uni_rhythm_p: "Kroppens inre klocka får signaler särskilt från ljus, måltider, rörelse och läggdags. Försök hålla uppvakningstiden ganska jämn även på lediga dagar, men tillåt flexibilitet.",
     uni_foundations_h3: "Tre grundpelare",
