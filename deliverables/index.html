@@ -566,6 +566,7 @@
                     <path d="M5 13v6h14v-6" />
                 </svg>
             </button>
+            <span id="pwaInstallHelp" class="hidden" data-i18n="pwa_install_help">Asenna sovellus selaimen valikosta: valitse Asenna sovellus tai Lisää kotinäytölle. iPhonella ja iPadilla avaa Safarin Jaa-valikko ja valitse Lisää kotinäytölle. Asennus vaatii HTTPS-osoitteen.</span>
             <button class="nav-toggle" id="navToggle" aria-label="Avaa valikko" aria-expanded="false" aria-controls="navLinks">
                 <span></span>
                 <span></span>
@@ -3619,6 +3620,8 @@ function buildPersonalMealPlan(macros, lang, translate) {
         initI18n();
         let deferredInstallPrompt = null;
         const installButton = document.getElementById('pwaInstall');
+        const installHelp = document.getElementById('pwaInstallHelp');
+        const showInstallHelp = () => alert(installHelp.textContent);
         const standaloneInstall = () => (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
         const updateInstallButton = () => { installButton.hidden = standaloneInstall(); };
         window.addEventListener('beforeinstallprompt', event => {
@@ -3632,7 +3635,7 @@ function buildPersonalMealPlan(macros, lang, translate) {
         });
         installButton.addEventListener('click', async () => {
             if (!deferredInstallPrompt) {
-                alert(t('pwa_install_help'));
+                showInstallHelp();
                 return;
             }
             const promptEvent = deferredInstallPrompt;
@@ -3642,7 +3645,7 @@ function buildPersonalMealPlan(macros, lang, translate) {
                 const choice = await promptEvent.userChoice;
                 if (choice.outcome === 'accepted') installButton.hidden = true;
             } catch (error) {
-                alert(t('pwa_install_help'));
+                showInstallHelp();
             }
         });
         updateInstallButton();
