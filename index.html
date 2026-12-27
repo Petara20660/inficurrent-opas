@@ -402,8 +402,7 @@
                 <a href="#luonto" data-i18n="nav_luonto">Luonto</a>
                 <a href="#uni" data-i18n="nav_uni">Uni</a>
                 <a href="#stressi" data-i18n="nav_stressi">Stressi</a>
-                <a href="#ravinto-tech" data-i18n="nav_ravinotech">Aineet</a>
-                <a href="#suunnitelma" data-i18n="nav_suunnitelma">Ravinto</a>
+                <a href="#ravinto" data-i18n="nav_ravinto">Ravinto</a>
                 <a href="#kalenteri" class="nav-cta" data-i18n="nav_kalenteri">Kalenteri</a>
             </div>
             <select id="langSelect" class="lang-select" data-i18n-aria="lang_label" aria-label="Kieli">
@@ -426,7 +425,7 @@
         <p data-i18n="hero_p">InfiCurrent yhdistää solutason pitkäikäisyystutkimuksen, täsmäravitsemuksen, optimaalisen liikunnan ja käytännön työkalut selkeäksi arjen järjestelmäksi.</p>
         <div class="hero-actions">
             <a href="#bioika" class="btn btn-primary" data-i18n="hero_btn1">Testaa biologinen ikäsi</a>
-            <a href="#suunnitelma" class="btn btn-secondary" data-i18n="hero_btn2">Luo ravintosuunnitelma &amp; ruokalista</a>
+            <a href="#ravinto" class="btn btn-secondary" data-i18n="hero_btn2">Luo ravintosuunnitelma &amp; ruokalista</a>
         </div>
     </header>
 
@@ -958,9 +957,19 @@
             <p class="care-intro" data-i18n="stressi_note">Rentoutumisharjoitukset eivät korvaa hoitoa. Akuutissa kriisissä tai itsetuhoisissa ajatuksissa ota välittömästi yhteyttä paikalliseen hätäpalveluun tai kriisipalveluun.</p>
         </section>
 
-        <!-- Section 4: Nutrition, Compounds & Tech -->
-        <section id="ravinto-tech">
-            <div class="grid-2">
+        <section id="ravinto">
+            <h2 data-i18n="ravinto_h2">Ravinto</h2>
+            <p class="section-lead" data-i18n="ravinto_subtitle">Ravinto &amp; biohakkerointi</p>
+
+            <div class="panel" style="border-color: rgba(56, 189, 248, 0.25); margin-bottom:28px;">
+                <h3 style="color:#fff; font-size:1.35rem; margin-bottom:12px;" data-i18n="biohack_h3">Mitä biohakkerointi tarkoittaa?</h3>
+                <p style="color:var(--muted);" data-i18n="biohack_p">Biohakkerointi tarkoittaa oman terveyden, suorituskyvyn ja hyvinvoinnin seuraamista sekä arjen valintojen hienosäätöä mittaustiedon ja teknologian avulla. Siihen voi kuulua esimerkiksi unen, liikunnan, ruokavalion ja stressin seurantaa.</p>
+                <p style="color:var(--muted);" data-i18n="biohack_examples">Esimerkkejä ovat älykellon unidata, aktiivisuuden mittaaminen, ateriarytmien kokeilu sekä valaistuksen ja työergonomian parantaminen. Kaikki mittaukset eivät ole yhtä luotettavia, eikä yksittäinen tulos kerro koko terveydentilaa.</p>
+                <p style="color:var(--muted);" data-i18n="biohack_note">Biohakkerointi ei korvaa lääketieteellistä arviota. Suhtaudu kaupallisiin testeihin ja lisäravinteisiin kriittisesti, ja keskustele merkittävistä muutoksista terveydenhuollon ammattilaisen kanssa. Wikipedia tarjoaa aiheesta yleiskuvan, ei yksinään lääketieteellistä ohjetta.</p>
+                <a class="text-cyan" style="display:inline-block; margin-top:14px; font-weight:700;" href="https://fi.wikipedia.org/wiki/Biohakkerointi" target="_blank" rel="noopener noreferrer" data-i18n="biohack_link">Lue lisää biohakkeroinnista Wikipediassa ↗</a>
+            </div>
+
+            <div class="grid-2" id="ravinto-tech" style="scroll-margin-top:84px;">
                 <div class="panel">
                     <h3 style="font-size:1.35rem; color:#fff; margin-bottom:16px;" data-i18n="nut_h3_left">Ikääntymistä hidastava ravinto &amp; yhdisteet</h3>
                     <ul class="info-list">
@@ -980,12 +989,8 @@
                     </ul>
                 </div>
             </div>
-        </section>
-
-        <!-- Section 5: Nutrition Planner & Meal Plan -->
-        <section id="suunnitelma">
-            <div class="panel" style="border-color: rgba(52, 211, 153, 0.25);">
-                <h2 data-i18n="plan_h2">Henkilökohtainen ravintotaulukko &amp; ruokalista</h2>
+            <div class="panel" id="suunnitelma" style="border-color: rgba(52, 211, 153, 0.25); margin-top:28px; scroll-margin-top:84px;">
+                <h3 style="color:#fff; font-size:1.35rem; margin-bottom:12px;" data-i18n="plan_h2">Henkilökohtainen ravintotaulukko &amp; ruokalista</h3>
                 <p class="section-lead" data-i18n="plan_lead">Laske makrot ja ravintolisät. Ruokalista ja ostoslista päivittyvät automaattisesti valintojesi mukaan.</p>
 
                 <div class="grid-4" style="margin-bottom:18px;">

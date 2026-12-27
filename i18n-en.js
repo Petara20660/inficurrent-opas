@@ -10,8 +10,7 @@ I18N.en = {
     nav_luonto: "Nature",
     nav_uni: "Sleep",
     nav_stressi: "Stress",
-    nav_ravinotech: "Compounds",
-    nav_suunnitelma: "Nutrition",
+    nav_ravinto: "Nutrition",
     nav_kalenteri: "Calendar",
     nav_open: "Open menu",
     nav_close: "Close menu",
@@ -233,6 +232,9 @@ I18N.en = {
     nature_day6: "Return to the same place as yesterday and notice one change.",
     nature_day7: "Write down one thing nature taught or reminded you of.",
     nature_note: "Effects are individual. Nature moments support wellbeing but do not replace rest, treatment or professional help.",
+
+    ravinto_h2: "Nutrition",
+    ravinto_subtitle: "Nutrition & biohacking",
 
     nut_h3_left: "Anti-aging nutrition & compounds",
     nut_l1s: "Cruciferous vegetables & Sulforaphane:",

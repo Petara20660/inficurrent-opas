@@ -10,8 +10,7 @@ I18N.sv = {
     nav_luonto: "Natur",
     nav_uni: "Sömn",
     nav_stressi: "Stress",
-    nav_ravinotech: "Ämnen",
-    nav_suunnitelma: "Kost",
+    nav_ravinto: "Kost",
     nav_kalenteri: "Kalender",
     nav_open: "Öppna menyn",
     nav_close: "Stäng menyn",
@@ -233,6 +232,9 @@ I18N.sv = {
     nature_day6: "Återvänd till samma plats som i går och lägg märke till en förändring.",
     nature_day7: "Skriv ner en sak som naturen lärde eller påminde dig om.",
     nature_note: "Effekterna är individuella. Naturstunder stödjer välbefinnandet men ersätter inte vila, behandling eller professionell hjälp.",
+
+    ravinto_h2: "Kost",
+    ravinto_subtitle: "Kost & biohacking",
 
     nut_h3_left: "Anti-aging-kost & föreningar",
     nut_l1s: "Korsblommiga grönsaker & Sulforafan:",
