@@ -17,6 +17,10 @@ I18N.en = {
     lang_label: "Language",
     pwa_install: "Install app on your device",
     pwa_install_help: "Install the app from your browser menu: choose Install app or Add to Home Screen. On iPhone and iPad, open Safari's Share menu and choose Add to Home Screen. Installation requires an HTTPS address.",
+    pwa_dialog_title: "Install the InfiCurrent app",
+    pwa_install_firefox_help: "The desktop version of Firefox does not support installing the InfiCurrent app. Open the site in Chrome or Edge to install the app. You can also download the Finnish PDF guide.",
+    pwa_firefox_pdf_link: "Download the Finnish PDF guide",
+    pwa_dialog_close: "Close",
     back_to_top: "Back to top",
 
     hero_pill: "Endless Flow of Vitality • Science • Personal Optimization",

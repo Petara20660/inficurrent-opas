@@ -17,6 +17,10 @@ I18N.fi = {
     lang_label: "Kieli",
     pwa_install: "Asenna sovellus laitteelle",
     pwa_install_help: "Asenna sovellus selaimen valikosta: valitse Asenna sovellus tai Lisää kotinäytölle. iPhonella ja iPadilla avaa Safarin Jaa-valikko ja valitse Lisää kotinäytölle. Asennus vaatii HTTPS-osoitteen.",
+    pwa_dialog_title: "Asenna InfiCurrent-sovellus",
+    pwa_install_firefox_help: "Firefoxin tietokoneversio ei tue InfiCurrent-sovelluksen asentamista. Avaa sivusto Chromella tai Edgellä asentaaksesi sovelluksen. Voit myös ladata suomenkielisen PDF-oppaan.",
+    pwa_firefox_pdf_link: "Lataa suomenkielinen PDF-opas",
+    pwa_dialog_close: "Sulje",
     back_to_top: "Takaisin ylös",
 
     hero_pill: "Elinvoimaa arkeen • Tutkimusnäyttö • Henkilökohtainen optimointi",

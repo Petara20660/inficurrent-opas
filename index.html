@@ -130,6 +130,23 @@
             transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
         }
         .pwa-install:hover::after, .pwa-install:focus-visible::after { opacity: 1; visibility: visible; transform: translateY(0); }
+        .pwa-install-dialog {
+            width: min(92vw, 520px);
+            max-height: 85vh;
+            margin: auto;
+            padding: 26px;
+            overflow: auto;
+            background: var(--surface);
+            color: var(--text);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            box-shadow: 0 24px 80px rgba(0, 0, 0, 0.55);
+        }
+        .pwa-install-dialog::backdrop { background: rgba(2, 6, 23, 0.82); backdrop-filter: blur(4px); }
+        .pwa-install-dialog h2 { margin-bottom: 12px; font-size: 1.35rem; }
+        .pwa-install-dialog p { color: var(--muted); line-height: 1.65; }
+        .pwa-install-dialog :focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; }
+        .pwa-install-dialog-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 12px; margin-top: 22px; }
         .nav-toggle {
             display: none;
             flex-direction: column;
@@ -334,6 +351,9 @@
             .brand-sub { display: none; }
             .lang-select { padding: 7px 8px; }
             .pwa-install, .nav-toggle { width: 40px; height: 40px; flex-shrink: 0; }
+            .pwa-install-dialog { padding: 20px; }
+            .pwa-install-dialog-actions { flex-direction: column; }
+            .pwa-install-dialog-actions .btn { width: 100%; }
             header { padding: 48px 16px 40px; }
             header p { font-size: 1rem; }
             section { padding: 40px 0; }
@@ -452,7 +472,7 @@
         @media print {
             @page { margin: 1.5cm; }
             body { background: #fff !important; color: #000 !important; }
-            nav, button, .btn, input, select, .hero-actions, .add-task-bar { display: none !important; }
+            nav, button, .btn, input, select, .hero-actions, .add-task-bar, .pwa-install-dialog { display: none !important; }
             input[type="checkbox"] { display: inline !important; }
             header { padding: 20px 0 10px; }
             section { padding: 16px 0; }
@@ -560,13 +580,12 @@
                 <option value="en">EN</option>
                 <option value="sv">SV</option>
             </select>
-            <button type="button" class="pwa-install" id="pwaInstall" data-i18n-aria="pwa_install" aria-label="Asenna sovellus laitteelle">
+            <button type="button" class="pwa-install" id="pwaInstall" data-i18n-aria="pwa_install" aria-label="Asenna sovellus laitteelle" aria-haspopup="dialog" aria-controls="pwaInstallDialog">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M12 3v10m0 0 4-4m-4 4-4-4" />
                     <path d="M5 13v6h14v-6" />
                 </svg>
             </button>
-            <span id="pwaInstallHelp" class="hidden" data-i18n="pwa_install_help">Asenna sovellus selaimen valikosta: valitse Asenna sovellus tai Lisää kotinäytölle. iPhonella ja iPadilla avaa Safarin Jaa-valikko ja valitse Lisää kotinäytölle. Asennus vaatii HTTPS-osoitteen.</span>
             <button class="nav-toggle" id="navToggle" aria-label="Avaa valikko" aria-expanded="false" aria-controls="navLinks">
                 <span></span>
                 <span></span>
@@ -574,6 +593,16 @@
             </button>
         </div>
     </nav>
+
+    <dialog class="pwa-install-dialog" id="pwaInstallDialog" aria-labelledby="pwaInstallDialogTitle" aria-describedby="pwaInstallHelp">
+        <h2 id="pwaInstallDialogTitle" data-i18n="pwa_dialog_title">Asenna InfiCurrent-sovellus</h2>
+        <p id="pwaInstallHelp" data-i18n="pwa_install_help">Asenna sovellus selaimen valikosta: valitse Asenna sovellus tai Lisää kotinäytölle. iPhonella ja iPadilla avaa Safarin Jaa-valikko ja valitse Lisää kotinäytölle. Asennus vaatii HTTPS-osoitteen.</p>
+        <p id="pwaInstallFirefoxHelp" class="hidden" data-i18n="pwa_install_firefox_help">Firefoxin tietokoneversio ei tue InfiCurrent-sovelluksen asentamista. Avaa sivusto Chromella tai Edgellä asentaaksesi sovelluksen. Voit myös ladata suomenkielisen PDF-oppaan.</p>
+        <div class="pwa-install-dialog-actions">
+            <a id="pwaFirefoxPdfLink" class="btn btn-secondary hidden" href="/deliverables/inficurrent-opas-fi.pdf" download data-i18n="pwa_firefox_pdf_link">Lataa suomenkielinen PDF-opas</a>
+            <button type="button" class="btn btn-primary" id="pwaInstallDialogClose" data-i18n="pwa_dialog_close" autofocus>Sulje</button>
+        </div>
+    </dialog>
 
     <!-- Hero -->
     <header>
@@ -1830,8 +1859,39 @@
         initI18n();
         let deferredInstallPrompt = null;
         const installButton = document.getElementById('pwaInstall');
+        const installDialog = document.getElementById('pwaInstallDialog');
+        const installDialogClose = document.getElementById('pwaInstallDialogClose');
         const installHelp = document.getElementById('pwaInstallHelp');
-        const showInstallHelp = () => alert(installHelp.textContent);
+        const firefoxInstallHelp = document.getElementById('pwaInstallFirefoxHelp');
+        const firefoxPdfLink = document.getElementById('pwaFirefoxPdfLink');
+        const isFirefoxDesktop = () => {
+            const userAgent = navigator.userAgent || '';
+            return /Firefox\//.test(userAgent) && !/Android|Mobile/i.test(userAgent);
+        };
+        const showInstallHelp = () => {
+            const firefoxDesktop = isFirefoxDesktop();
+            installHelp.classList.toggle('hidden', firefoxDesktop);
+            firefoxInstallHelp.classList.toggle('hidden', !firefoxDesktop);
+            firefoxPdfLink.classList.toggle('hidden', !firefoxDesktop);
+            installDialog.setAttribute('aria-describedby', firefoxDesktop ? 'pwaInstallFirefoxHelp' : 'pwaInstallHelp');
+            if (installDialog.open) return;
+            if (typeof installDialog.showModal === 'function') {
+                installDialog.showModal();
+            } else {
+                installDialog.setAttribute('open', '');
+                installDialog.open = true;
+            }
+        };
+        const closeInstallHelp = () => {
+            if (typeof installDialog.close === 'function' && installDialog.open) {
+                installDialog.close();
+            } else {
+                installDialog.removeAttribute('open');
+                installDialog.open = false;
+            }
+            installButton.focus();
+        };
+        installDialogClose.addEventListener('click', closeInstallHelp);
         const standaloneInstall = () => (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
         const updateInstallButton = () => { installButton.hidden = standaloneInstall(); };
         window.addEventListener('beforeinstallprompt', event => {

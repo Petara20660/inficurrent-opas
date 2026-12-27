@@ -17,6 +17,10 @@ I18N.sv = {
     lang_label: "Språk",
     pwa_install: "Installera appen på din enhet",
     pwa_install_help: "Installera appen via webbläsarens meny: välj Installera app eller Lägg till på hemskärmen. På iPhone och iPad öppnar du Safaris delningsmeny och väljer Lägg till på hemskärmen. Installationen kräver en HTTPS-adress.",
+    pwa_dialog_title: "Installera InfiCurrent-appen",
+    pwa_install_firefox_help: "Skrivbordsversionen av Firefox stöder inte installation av InfiCurrent-appen. Öppna webbplatsen i Chrome eller Edge för att installera appen. Du kan också ladda den finskspråkiga PDF-guiden.",
+    pwa_firefox_pdf_link: "Ladda den finskspråkiga PDF-guiden",
+    pwa_dialog_close: "Stäng",
     back_to_top: "Till toppen",
 
     hero_pill: "Livskraft i vardagen • Vetenskap • Personlig optimering",
