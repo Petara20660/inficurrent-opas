@@ -15,6 +15,8 @@ I18N.en = {
     nav_open: "Open menu",
     nav_close: "Close menu",
     lang_label: "Language",
+    pwa_install: "Install app on your device",
+    pwa_install_help: "Install the app from your browser menu: choose Install app or Add to Home Screen. On iPhone and iPad, open Safari's Share menu and choose Add to Home Screen. Installation requires an HTTPS address.",
     back_to_top: "Back to top",
 
     hero_pill: "Endless Flow of Vitality • Science • Personal Optimization",

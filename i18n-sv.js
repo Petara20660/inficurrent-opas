@@ -15,6 +15,8 @@ I18N.sv = {
     nav_open: "Öppna menyn",
     nav_close: "Stäng menyn",
     lang_label: "Språk",
+    pwa_install: "Installera appen på din enhet",
+    pwa_install_help: "Installera appen via webbläsarens meny: välj Installera app eller Lägg till på hemskärmen. På iPhone och iPad öppnar du Safaris delningsmeny och väljer Lägg till på hemskärmen. Installationen kräver en HTTPS-adress.",
     back_to_top: "Till toppen",
 
     hero_pill: "Livskraft i vardagen • Vetenskap • Personlig optimering",

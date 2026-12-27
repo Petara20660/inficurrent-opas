@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'inficurrent-';
-const CACHE_NAME = `${CACHE_PREFIX}shell-v1`;
+const CACHE_NAME = `${CACHE_PREFIX}shell-v2`;
 const PRECACHE_URLS = [
     '/',
     '/index.html',

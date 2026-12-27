@@ -18,7 +18,7 @@ Generaattori käyttää Pythonin vakiokirjastoa ja projektin olemassa olevaa Nod
 
 Sivusto on asennettava PWA-sovellus. `manifest.webmanifest` määrittää nimen, värit, ikonit ja pikavalinnat. `sw.js` tallentaa välimuistiin sivuston paikalliset tiedostot ja PDF-oppaan. Ensimmäisen verkkovierailun jälkeen kielet, laskurit, ruokalista, ostoslista ja tavoitekalenteri toimivat myös offline-tilassa. Ulkoiset tutkimus- ja Wikipedia-linkit vaativat verkkoyhteyden.
 
-Asenna Android-laitteella selaimen **Asenna sovellus** -valinnalla. iPhonella ja iPadilla valitse Safarin jakovalikosta **Lisää kotinäytölle**. PWA ja PDF-lataus toimivat HTTPS-osoitteessa, eivät suoraan paikallisena `file://`-tiedostona.
+Asenna ylävalikon kielivalitsimen vieressä olevalla latauskuvakkeella. Painike avaa selaimen native-asennusikkunan, kun se on saatavilla; muulloin se näyttää laitekohtaisen ohjeen. Android-laitteella voit vaihtoehtoisesti käyttää selaimen **Asenna sovellus** -valintaa. iPhonella ja iPadilla valitse Safarin jakovalikosta **Lisää kotinäytölle**. Kuvake piilotetaan, kun sovellus on jo asennettu standalone-tilassa. PWA ja PDF-lataus toimivat HTTPS-osoitteessa, eivät suoraan paikallisena `file://`-tiedostona.
 
 Päivitä ikonit tarvittaessa:
 

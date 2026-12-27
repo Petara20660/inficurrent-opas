@@ -88,6 +88,48 @@
             border: 1px solid var(--border);
             cursor: pointer;
         }
+        .pwa-install {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            width: 44px;
+            height: 44px;
+            padding: 10px;
+            background: var(--surface);
+            color: var(--emerald);
+            border: 1px solid rgba(52, 211, 153, 0.35);
+            border-radius: 12px;
+            cursor: pointer;
+        }
+        .pwa-install:hover { background: var(--surface-alt); color: var(--cyan); }
+        .pwa-install:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; }
+        .pwa-install[hidden] { display: none; }
+        .pwa-install svg { width: 22px; height: 22px; }
+        .pwa-install::after {
+            content: attr(aria-label);
+            position: absolute;
+            top: calc(100% + 10px);
+            right: 0;
+            z-index: 110;
+            width: max-content;
+            max-width: 240px;
+            padding: 7px 10px;
+            background: var(--surface-alt);
+            color: var(--text);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            line-height: 1.35;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-4px);
+            pointer-events: none;
+            transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+        }
+        .pwa-install:hover::after, .pwa-install:focus-visible::after { opacity: 1; visibility: visible; transform: translateY(0); }
         .nav-toggle {
             display: none;
             flex-direction: column;
@@ -285,6 +327,13 @@
         }
         @media (max-width: 860px) { .bio-layout { grid-template-columns: 1fr; } }
         @media (max-width: 640px) {
+            .nav-inner { gap: 8px; padding-left: 12px; padding-right: 12px; }
+            .brand { gap: 8px; min-width: 0; }
+            .brand svg { width: 34px; height: 34px; flex-shrink: 0; }
+            .brand-title { font-size: 1.05rem; }
+            .brand-sub { display: none; }
+            .lang-select { padding: 7px 8px; }
+            .pwa-install, .nav-toggle { width: 40px; height: 40px; flex-shrink: 0; }
             header { padding: 48px 16px 40px; }
             header p { font-size: 1rem; }
             section { padding: 40px 0; }
@@ -397,7 +446,7 @@
 
         @media (prefers-reduced-motion: reduce) {
             html { scroll-behavior: auto; }
-            .back-to-top { transition: none; }
+            .back-to-top, .pwa-install::after { transition: none; }
         }
 
         @media print {
@@ -511,6 +560,12 @@
                 <option value="en">EN</option>
                 <option value="sv">SV</option>
             </select>
+            <button type="button" class="pwa-install" id="pwaInstall" data-i18n-aria="pwa_install" aria-label="Asenna sovellus laitteelle">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 3v10m0 0 4-4m-4 4-4-4" />
+                    <path d="M5 13v6h14v-6" />
+                </svg>
+            </button>
             <button class="nav-toggle" id="navToggle" aria-label="Avaa valikko" aria-expanded="false" aria-controls="navLinks">
                 <span></span>
                 <span></span>
@@ -1468,6 +1523,8 @@ I18N.fi = {
     nav_open: "Avaa valikko",
     nav_close: "Sulje valikko",
     lang_label: "Kieli",
+    pwa_install: "Asenna sovellus laitteelle",
+    pwa_install_help: "Asenna sovellus selaimen valikosta: valitse Asenna sovellus tai Lisää kotinäytölle. iPhonella ja iPadilla avaa Safarin Jaa-valikko ja valitse Lisää kotinäytölle. Asennus vaatii HTTPS-osoitteen.",
     back_to_top: "Takaisin ylös",
 
     hero_pill: "Elinvoimaa arkeen • Tutkimusnäyttö • Henkilökohtainen optimointi",
@@ -1930,6 +1987,8 @@ I18N.en = {
     nav_open: "Open menu",
     nav_close: "Close menu",
     lang_label: "Language",
+    pwa_install: "Install app on your device",
+    pwa_install_help: "Install the app from your browser menu: choose Install app or Add to Home Screen. On iPhone and iPad, open Safari's Share menu and choose Add to Home Screen. Installation requires an HTTPS address.",
     back_to_top: "Back to top",
 
     hero_pill: "Endless Flow of Vitality • Science • Personal Optimization",
@@ -2392,6 +2451,8 @@ I18N.sv = {
     nav_open: "Öppna menyn",
     nav_close: "Stäng menyn",
     lang_label: "Språk",
+    pwa_install: "Installera appen på din enhet",
+    pwa_install_help: "Installera appen via webbläsarens meny: välj Installera app eller Lägg till på hemskärmen. På iPhone och iPad öppnar du Safaris delningsmeny och väljer Lägg till på hemskärmen. Installationen kräver en HTTPS-adress.",
     back_to_top: "Till toppen",
 
     hero_pill: "Livskraft i vardagen • Vetenskap • Personlig optimering",
@@ -3556,6 +3617,35 @@ function buildPersonalMealPlan(macros, lang, translate) {
         loadFromDatabase();
         renderCalendar();
         initI18n();
+        let deferredInstallPrompt = null;
+        const installButton = document.getElementById('pwaInstall');
+        const standaloneInstall = () => (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+        const updateInstallButton = () => { installButton.hidden = standaloneInstall(); };
+        window.addEventListener('beforeinstallprompt', event => {
+            event.preventDefault();
+            deferredInstallPrompt = event;
+            if (!standaloneInstall()) installButton.hidden = false;
+        });
+        window.addEventListener('appinstalled', () => {
+            deferredInstallPrompt = null;
+            installButton.hidden = true;
+        });
+        installButton.addEventListener('click', async () => {
+            if (!deferredInstallPrompt) {
+                alert(t('pwa_install_help'));
+                return;
+            }
+            const promptEvent = deferredInstallPrompt;
+            deferredInstallPrompt = null;
+            try {
+                await promptEvent.prompt();
+                const choice = await promptEvent.userChoice;
+                if (choice.outcome === 'accepted') installButton.hidden = true;
+            } catch (error) {
+                alert(t('pwa_install_help'));
+            }
+        });
+        updateInstallButton();
         if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
             window.addEventListener('load', () => {
                 navigator.serviceWorker.register('/sw.js').catch(error => console.warn('Service worker registration failed:', error));
