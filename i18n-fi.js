@@ -1,6 +1,6 @@
 I18N.fi = {
     meta_title: "InfiCurrent – Ikuinen elinvoiman virta & Pitkäikäisyyden opas",
-    meta_desc: "InfiCurrent yhdistää pitkäikäisyystutkimuksen, täsmäravitsemuksen, optimaalisen liikunnan ja tekoälyn selkeäksi arjen järjestelmäksi. Ilmainen opas: biologisen iän laskuri, harjoitukset, kehonhuolto ja muokattava tavoitekalenteri.",
+    meta_desc: "InfiCurrent yhdistää pitkäikäisyystutkimuksen, täsmäravitsemuksen, optimaalisen liikunnan ja käytännön työkalut selkeäksi arjen järjestelmäksi. Ilmainen opas: biologisen iän laskuri, harjoitukset, kehonhuolto, ruokalista ja muokattava tavoitekalenteri.",
     meta_og_locale: "fi_FI",
 
     nav_tiede: "Tiede",
@@ -14,11 +14,11 @@ I18N.fi = {
     nav_close: "Sulje valikko",
     lang_label: "Kieli",
 
-    hero_pill: "Ikuinen elinvoiman virta • Tiede • Tekoälyoptimointi",
+    hero_pill: "Ikuinen elinvoiman virta • Tiede • Henkilökohtainen optimointi",
     hero_h1a: "Pidä elinvoimasi virtaavana:",
     hero_h1b: "Tieteellinen opas",
     hero_h1c: "hitaaseen ikääntymiseen",
-    hero_p: "InfiCurrent yhdistää solutason pitkäikäisyystutkimuksen, täsmäravitsemuksen, optimaalisen liikunnan ja Mistral-tekoälyanalytiikan selkeäksi arjen järjestelmäksi.",
+    hero_p: "InfiCurrent yhdistää solutason pitkäikäisyystutkimuksen, täsmäravitsemuksen, optimaalisen liikunnan ja käytännön työkalut selkeäksi arjen järjestelmäksi.",
     hero_btn1: "Testaa biologinen ikäsi",
     hero_btn2: "Luo ravintosuunnitelma & ruokalista",
 
@@ -200,8 +200,8 @@ I18N.fi = {
     nut_r4s: "Punavaloterapia (PBM) & Lämpöaltistus:",
     nut_r4t: "Stimuloi mitokondrioiden energiantuotantoa, ihon kollageenisynteesiä ja lämpöshokkiproteiineja.",
 
-    plan_h2: "Henkilökohtainen ravintotaulukko & AI-ruokalista",
-    plan_lead: "Laske makrot ja ravintolisät, ja anna Mistral-tekoälyn koota tulosten pohjalta 7 päivän anti-aging-ruokalista.",
+    plan_h2: "Henkilökohtainen ravintotaulukko & ruokalista",
+    plan_lead: "Laske makrot ja ravintolisät. Ruokalista ja ostoslista päivittyvät automaattisesti valintojesi mukaan.",
     plan_weight: "Paino (kg)",
     plan_activity: "Aktiivisuustaso",
     plan_act_28: "Kevyt (istumatyö + kävely)",
@@ -220,7 +220,7 @@ I18N.fi = {
     plan_th_amount: "Suositusmäärä / vrk",
     plan_th_sources: "Keskeiset lähteet & ajoitus",
     plan_row_energy: "Energia (Kalorit)",
-    plan_row_energy_detail_fast: "Suositellaan 16:8 pätkäpaastoa solujen autofagian tukemiseksi",
+    plan_row_energy_detail_fast: "Kasvipainotteinen ateriarytmni 3–4 aterialla päivässä",
     plan_row_energy_detail_split: "Tasainen jako 3–4 aterialle päivässä",
     plan_row_protein: "Proteiini",
     plan_row_protein_detail: "Kala, kananmuna, palkokasvit, hera/kasviproteiini (väh. 30g/ateria)",
@@ -232,24 +232,14 @@ I18N.fi = {
     plan_row_supps_amount: "Yksilöllinen pino",
     plan_row_supps_detail: "D3 (50–100 µg) + K2, Omega-3 (2g EPA/DHA), Kreatiini (5g), Magnesium (300mg)",
 
-    ai_tag: "Mistral AI • Älykäs ravintosuunnittelu",
-    ai_h3: "Tekoälypohjainen 7 päivän ruokalista & ostoslista",
-    ai_p: "Syötä Mistral API-avain (valinnainen) tai klikkaa suoraan nappia testataksesi esimerkkigenerointia makroillesi.",
-    ai_key_placeholder: "Valinnainen: Mistral API-avain (esim. sk-...)",
-    ai_button: "Generoi 7 päivän ruokalista",
-    ai_loading: "⏳ Mistral AI koostaa yksilöllistä pitkäikäisyysruokalistaa makroillesi...",
-    ai_shopping_title: "🛒 Viikon koottu ostoslista",
-    ai_copy: "Kopioi ostoslista",
-    ai_copied: "✓ Kopioitu!",
-    ai_prompt: "Luo suomenkielinen 7 päivän anti-aging ja pitkäikäisyysruokalista. Tavoitekalorit: {calories} kcal/vrk, proteiini: {protein}g, rasva: {fats}g, hiilihydraatit: {carbs}g. Ruokavalio: {diet}. Painota polyfenoleja, omega-3-rasvahappoja ja sulforafaania. Palauta VAIN puhdas JSON-objekti muodossa: {\"days\": [{\"day\": \"{day}\", \"meals\": \"...\"}], \"shoppingList\": \"...\"}",
-    meal_d1: "12:00 Paaston katkaisu: Villilohi-parsakaalisalaatti + ekstra-neitsytoliiviöljy. 16:00 Mustikka-kollageenismoothie + saksanpähkinät. 19:30 Kanapata, kurkuma & kvinoa.",
-    meal_d2: "12:00 Kananmuna-avokadokulho & parsakaalin idut (sulforafaani). 16:00 Kreikkalainen jogurtti + pellavansiemenet. 19:30 Uunimakrilli, paahdettu kukkakaali & pinaatti.",
-    meal_d3: "12:00 Linssi-lehtikaalikeitto + hapanjuurileipä & oliiviöljy. 16:00 Vihreä tee (EGCG) + kourallinen manteleita. 19:30 Kalkkunanfilee, bataatti & ruusukaali.",
-    meal_d4: "12:00 Savulohisalaatti, kaprikset & tummanvihreät kasvikset. 16:00 Chia-vanukas marjoilla. 19:30 Tofu-kasviswokki, inkivääri & musta riisi.",
-    meal_d5: "12:00 Munakas pinaatilla, herkkusienillä ja fetalla. 16:00 Proteiinipirtelö + kaakaojauhe (flavanolit). 19:30 Paistettu kuha, parsakaali & sitruuna-oliiviöljykastike.",
-    meal_d6: "11:00 Kaurapuuro, mustikat, heraproteiini & saksanpähkinät. 15:30 Tomaatti-linssisalaatti. 19:30 Riista- tai kasvispata juureksilla.",
-    meal_d7: "12:00 Välimeren tonnikala-papusalaatti. 16:00 Omena + maapähkinävoi. 19:30 Uunilohi, uunijuurekset & hapankaali (suolistomikrobisto).",
-    meal_shopping: "Villilohi / kirjolohi (800g), kuha tai makrilli (400g), kananmunat (12 kpl), luomukana/kalkkuna (600g), tofu (300g), parsakaali (3 kpl), parsakaalin idut, lehtikaali, pinaatti, ruusukaali, avokado (4 kpl), suomalaiset mustikat (500g), ekstra-neitsytoliiviöljy, saksanpähkinät, mantelit, chia- ja pellavansiemenet, linssit, kvinoa, hapankaali, kurkuma & inkivääri.",
+    meal_tag: "Valmis viikkosuunnitelma",
+    meal_h3: "7 päivän ruokalista & ostoslista",
+    meal_p: "Ruokalista ja ostoslista päivittyvät automaattisesti taulukon valintojen mukaan. Annokset skaalautuvat laskettujen makrojen mukaan.",
+    meal_summary: "{calories} kcal/vrk • proteiini {protein} g • {diet} • {goal}",
+    shop_title: "🛒 Viikon ostoslista",
+    shop_copy: "Kopioi ostoslista",
+    shop_copied: "✓ Kopioitu!",
+    meal_note: "Annokset ovat suuntaa-antavia ja ostoslistan määrät pyöristetään ylöspäin. Tarkista tuotteiden sopivuus omaan ruokavalioosi.",
 
     cal_tag: "Ilmainen tavoitekalenteri",
     cal_h2: "Muokattava henkilökohtainen tavoitekalenteri",
@@ -288,6 +278,6 @@ I18N.fi = {
     def_12: "Viikon HRV- ja unidatan tarkastus",
 
     footer_1: "InfiCurrent – Ikuinen elinvoiman virta & Tieteellinen pitkäikäisyyden opas",
-    footer_2: "Vastuuvapauslauseke: Sivuston sisältö, laskurit ja tekoälyn tuottamat ruokalistat on tarkoitettu vain tiedolliseen ja koulutukselliseen käyttöön, eivätkä ne korvaa lääketieteellistä neuvontaa, diagnoosia tai hoitoa. Keskustele aina terveydenhuollon ammattilaisen kanssa ennen uusien ravintolisien, paastoprotokollien tai vaativien liikuntaohjelmien aloittamista.",
-    footer_3: "This is for informational purposes only. For medical advice or diagnosis, consult a professional. AI responses may include mistakes."
+    footer_2: "Vastuuvapauslauseke: Sivuston sisältö, laskurit ja ruokalistat on tarkoitettu vain tiedolliseen ja koulutukselliseen käyttöön, eivätkä ne korvaa lääketieteellistä neuvontaa, diagnoosia tai hoitoa. Keskustele aina terveydenhuollon ammattilaisen kanssa ennen uusien ravintolisien, paastoprotokollien tai vaativien liikuntaohjelmien aloittamista.",
+    footer_3: "Sisältö voi sisältää virheitä. Tarkista tiedot tarvittaessa ammattilaiselta."
 };

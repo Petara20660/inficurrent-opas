@@ -1,6 +1,6 @@
 I18N.sv = {
     meta_title: "InfiCurrent – Det eviga flödet av livskraft & Guide till ett långt liv",
-    meta_desc: "InfiCurrent kombinerar livslängdsforskning, precisionsnutrition, optimal träning och AI till ett tydligt dagligt system. Gratis guide: biologisk ålderskalkylator, övningar, kroppsvård och en redigerbar målkalender.",
+    meta_desc: "InfiCurrent kombinerar livslängdsforskning, precisionsnutrition, optimal träning och praktiska verktyg till ett tydligt dagligt system. Gratis guide: biologisk ålderskalkylator, övningar, kroppsvård, menyer och en redigerbar målkalender.",
     meta_og_locale: "sv_SE",
 
     nav_tiede: "Vetenskap",
@@ -14,11 +14,11 @@ I18N.sv = {
     nav_close: "Stäng menyn",
     lang_label: "Språk",
 
-    hero_pill: "Det eviga flödet av livskraft • Vetenskap • AI-optimering",
+    hero_pill: "Det eviga flödet av livskraft • Vetenskap • Personlig optimering",
     hero_h1a: "Håll din livskraft flytande:",
     hero_h1b: "En vetenskaplig guide",
     hero_h1c: "till ett långsammare åldrande",
-    hero_p: "InfiCurrent kombinerar cellulär livslängdsforskning, precisionsnutrition, optimal träning och Mistral AI-analys till ett tydligt dagligt system.",
+    hero_p: "InfiCurrent kombinerar cellulär livslängdsforskning, precisionsnutrition, optimal träning och praktiska verktyg till ett tydligt dagligt system.",
     hero_btn1: "Testa din biologiska ålder",
     hero_btn2: "Skapa en kostplan & meny",
 
@@ -200,8 +200,8 @@ I18N.sv = {
     nut_r4s: "Rödljusterapi (PBM) & Värmexponering:",
     nut_r4t: "Stimulerar mitokondriernas energiproduktion, hudens kollagensyntes och värmechockproteiner.",
 
-    plan_h2: "Personlig kosttabell & AI-meny",
-    plan_lead: "Beräkna makron och tillskott, och låt Mistral AI sätta ihop en 7-dagars anti-aging-meny utifrån resultaten.",
+    plan_h2: "Personlig kosttabell & meny",
+    plan_lead: "Beräkna makron och tillskott. Menyn och inköpslistan uppdateras automatiskt utifrån dina val.",
     plan_weight: "Vikt (kg)",
     plan_activity: "Aktivitetsnivå",
     plan_act_28: "Lätt (stillesittande arbete + promenader)",
@@ -220,7 +220,7 @@ I18N.sv = {
     plan_th_amount: "Rekommenderad mängd / dag",
     plan_th_sources: "Viktiga källor & timing",
     plan_row_energy: "Energi (Kalorier)",
-    plan_row_energy_detail_fast: "16:8-periodisk fasta rekommenderas för att stödja cellernas autofagi",
+    plan_row_energy_detail_fast: "Växtbetonade måltider fördelade på 3–4 måltidstillfällen per dag",
     plan_row_energy_detail_split: "Jämn fördelning på 3–4 måltider per dag",
     plan_row_protein: "Protein",
     plan_row_protein_detail: "Fisk, ägg, baljväxter, vassle/växtprotein (minst 30g/måltid)",
@@ -232,24 +232,14 @@ I18N.sv = {
     plan_row_supps_amount: "Individuell stack",
     plan_row_supps_detail: "D3 (50–100 µg) + K2, Omega-3 (2g EPA/DHA), Kreatin (5g), Magnesium (300mg)",
 
-    ai_tag: "Mistral AI • Smart kostplanering",
-    ai_h3: "AI-baserad 7-dagarsmeny & inköpslista",
-    ai_p: "Ange en Mistral API-nyckel (valfritt) eller klicka direkt på knappen för att testa exempelin generering med dina makron.",
-    ai_key_placeholder: "Valfritt: Mistral API-nyckel (t.ex. sk-...)",
-    ai_button: "Generera 7-dagarsmeny",
-    ai_loading: "⏳ Mistral AI sätter ihop en personlig livslängdsmeny för dina makron...",
-    ai_shopping_title: "🛒 Veckans samlade inköpslista",
-    ai_copy: "Kopiera inköpslistan",
-    ai_copied: "✓ Kopierat!",
-    ai_prompt: "Skapa en svenskspråkig 7-dagars anti-aging- och livslängdsmeny. Målkalorier: {calories} kcal/dag, protein: {protein}g, fett: {fats}g, kolhydrater: {carbs}g. Kost: {diet}. Betona polyfenoler, omega-3-fettsyror och sulforafan. Returnera ENDAST ett rent JSON-objekt i formatet: {\"days\": [{\"day\": \"{day}\", \"meals\": \"...\"}], \"shoppingList\": \"...\"}",
-    meal_d1: "12:00 Bryt fastan: Vildlaxs-broccolisallad + extra jungfruolivolja. 16:00 Blåbärs-kollagensmoothie + valnötter. 19:30 Kycklinggryta, gurkmeja & quinoa.",
-    meal_d2: "12:00 Ägg-avokadoskål & broccoligroddar (sulforafan). 16:00 Grekisk yoghurt + linfrön. 19:30 Ugnsbakad makrill, rostad blomkål & spenat.",
-    meal_d3: "12:00 Lins- och grönkålssoppa + surdegsbröd & olivolja. 16:00 Grönt te (EGCG) + en handfull mandlar. 19:30 Kalkonfilé, sötpotatis & brysselkål.",
-    meal_d4: "12:00 Rökt laxsallad, kapris & mörkgröna grönsaker. 16:00 Chiapudding med bär. 19:30 Tofu-grönsakswok, ingefära & svart ris.",
-    meal_d5: "12:00 Omelett med spenat, champinjoner och feta. 16:00 Proteinshake + kakaopulver (flavanoler). 19:30 Stekt gös, broccoli & citron-olivoljasås.",
-    meal_d6: "11:00 Havregrynsgröt, blåbär, vassleprotein & valnötter. 15:30 Tomat- och linssallad. 19:30 Vilt- eller grönsaksgryta med rotfrukter.",
-    meal_d7: "12:00 Medelhavs tonfisk-bönsallad. 16:00 Äpple + jordnötssmör. 19:30 Ugnslax, ugnsrostade rotfrukter & surkål (tarmmikrobiomet).",
-    meal_shopping: "Vildlax / regnbågslax (800g), gös eller makrill (400g), ägg (12 st), ekologisk kyckling/kalkon (600g), tofu (300g), broccoli (3 st), broccoligroddar, grönkål, spenat, brysselkål, avokado (4 st), blåbär (500g), extra jungfruolivolja, valnötter, mandlar, chia- och linfrön, linser, quinoa, surkål, gurkmeja & ingefära.",
+    meal_tag: "Färdig veckoplan",
+    meal_h3: "7-dagarsmeny & inköpslista",
+    meal_p: "Menyn och inköpslistan uppdateras automatiskt utifrån tabellens val. Portionerna skalas efter dina beräknade makron.",
+    meal_summary: "{calories} kcal/dag • protein {protein} g • {diet} • {goal}",
+    shop_title: "🛒 Veckans inköpslista",
+    shop_copy: "Kopiera inköpslistan",
+    shop_copied: "✓ Kopierat!",
+    meal_note: "Portionerna är vägledande och inköpslistans mängder avrundas uppåt. Kontrollera att produkterna passar din kost.",
 
     cal_tag: "Gratis målkalender",
     cal_h2: "Redigerbar personlig målkalender",
@@ -288,6 +278,6 @@ I18N.sv = {
     def_12: "Granska veckans HRV- och sömndata",
 
     footer_1: "InfiCurrent – Det eviga flödet av livskraft & Vetenskaplig guide till ett långt liv",
-    footer_2: "Ansvarsfriskrivning: Webbplatsens innehåll, kalkylatorer och AI-genererade menyer är endast avsedda för informativt och utbildande bruk och ersätter inte medicinsk rådgivning, diagnos eller behandling. Rådgör alltid med en vårdpersonal innan du börjar med nya kosttillskott, fastaprotokoll eller krävande träningsprogram.",
-    footer_3: "This is for informational purposes only. For medical advice or diagnosis, consult a professional. AI responses may include mistakes."
+    footer_2: "Ansvarsfriskrivning: Webbplatsens innehåll, kalkylatorer och menyer är endast avsedda för informativt och utbildande bruk och ersätter inte medicinsk rådgivning, diagnos eller behandling. Rådgör alltid med en vårdpersonal innan du börjar med nya kosttillskott, fastaprotokoll eller krävande träningsprogram.",
+    footer_3: "Innehållet kan innehålla fel. Kontrollera uppgifterna vid behov med en professionell."
 };

@@ -1,6 +1,6 @@
 I18N.en = {
     meta_title: "InfiCurrent – The Eternal Flow of Vitality & Longevity Guide",
-    meta_desc: "InfiCurrent combines longevity research, precision nutrition, optimal exercise and AI into a clear daily system. Free guide: biological age calculator, exercises, body care and an editable goal calendar.",
+    meta_desc: "InfiCurrent combines longevity research, precision nutrition, optimal exercise and practical tools into a clear daily system. Free guide: biological age calculator, exercises, body care, meal plans and an editable goal calendar.",
     meta_og_locale: "en_US",
 
     nav_tiede: "Science",
@@ -14,11 +14,11 @@ I18N.en = {
     nav_close: "Close menu",
     lang_label: "Language",
 
-    hero_pill: "The eternal flow of vitality • Science • AI optimization",
+    hero_pill: "The eternal flow of vitality • Science • Personalized optimization",
     hero_h1a: "Keep your vitality flowing:",
     hero_h1b: "A scientific guide",
     hero_h1c: "to slow aging",
-    hero_p: "InfiCurrent combines cellular longevity research, precision nutrition, optimal exercise and Mistral AI analytics into a clear daily system.",
+    hero_p: "InfiCurrent combines cellular longevity research, precision nutrition, optimal exercise and practical tools into a clear daily system.",
     hero_btn1: "Test your biological age",
     hero_btn2: "Create a nutrition plan & meal list",
 
@@ -200,8 +200,8 @@ I18N.en = {
     nut_r4s: "Red light therapy (PBM) & Heat exposure:",
     nut_r4t: "Stimulates mitochondrial energy production, skin collagen synthesis and heat shock proteins.",
 
-    plan_h2: "Personal nutrition table & AI meal plan",
-    plan_lead: "Calculate macros and supplements, and let Mistral AI assemble a 7-day anti-aging meal plan based on the results.",
+    plan_h2: "Personal nutrition table & meal plan",
+    plan_lead: "Calculate macros and supplements. Your meal plan and shopping list update automatically based on your choices.",
     plan_weight: "Weight (kg)",
     plan_activity: "Activity level",
     plan_act_28: "Light (desk job + walking)",
@@ -220,7 +220,7 @@ I18N.en = {
     plan_th_amount: "Recommended amount / day",
     plan_th_sources: "Key sources & timing",
     plan_row_energy: "Energy (Calories)",
-    plan_row_energy_detail_fast: "16:8 intermittent fasting recommended to support cellular autophagy",
+    plan_row_energy_detail_fast: "Plant-forward meals spread across 3–4 eating occasions per day",
     plan_row_energy_detail_split: "Even split across 3–4 meals per day",
     plan_row_protein: "Protein",
     plan_row_protein_detail: "Fish, eggs, legumes, whey/plant protein (at least 30g/meal)",
@@ -232,24 +232,14 @@ I18N.en = {
     plan_row_supps_amount: "Individual stack",
     plan_row_supps_detail: "D3 (50–100 µg) + K2, Omega-3 (2g EPA/DHA), Creatine (5g), Magnesium (300mg)",
 
-    ai_tag: "Mistral AI • Smart nutrition planning",
-    ai_h3: "AI-based 7-day meal plan & shopping list",
-    ai_p: "Enter a Mistral API key (optional) or click the button directly to try sample generation with your macros.",
-    ai_key_placeholder: "Optional: Mistral API key (e.g. sk-...)",
-    ai_button: "Generate 7-day meal plan",
-    ai_loading: "⏳ Mistral AI is assembling a personalized longevity meal plan for your macros...",
-    ai_shopping_title: "🛒 Weekly combined shopping list",
-    ai_copy: "Copy shopping list",
-    ai_copied: "✓ Copied!",
-    ai_prompt: "Create an English-language 7-day anti-aging and longevity meal plan. Target calories: {calories} kcal/day, protein: {protein}g, fat: {fats}g, carbohydrates: {carbs}g. Diet: {diet}. Emphasize polyphenols, omega-3 fatty acids and sulforaphane. Return ONLY a clean JSON object in the format: {\"days\": [{\"day\": \"{day}\", \"meals\": \"...\"}], \"shoppingList\": \"...\"}",
-    meal_d1: "12:00 Break the fast: Wild salmon-broccoli salad + extra virgin olive oil. 16:00 Blueberry-collagen smoothie + walnuts. 19:30 Chicken stew, turmeric & quinoa.",
-    meal_d2: "12:00 Egg-avocado bowl & broccoli sprouts (sulforaphane). 16:00 Greek yogurt + flaxseeds. 19:30 Oven mackerel, roasted cauliflower & spinach.",
-    meal_d3: "12:00 Lentil-kale soup + sourdough bread & olive oil. 16:00 Green tea (EGCG) + a handful of almonds. 19:30 Turkey fillet, sweet potato & Brussels sprouts.",
-    meal_d4: "12:00 Smoked salmon salad, capers & dark green vegetables. 16:00 Chia pudding with berries. 19:30 Tofu-vegetable wok, ginger & black rice.",
-    meal_d5: "12:00 Omelette with spinach, mushrooms and feta. 16:00 Protein shake + cocoa powder (flavanols). 19:30 Pan-fried pike-perch, broccoli & lemon-olive oil sauce.",
-    meal_d6: "11:00 Oat porridge, blueberries, whey protein & walnuts. 15:30 Tomato-lentil salad. 19:30 Game or vegetable stew with root vegetables.",
-    meal_d7: "12:00 Mediterranean tuna-bean salad. 16:00 Apple + peanut butter. 19:30 Oven salmon, roasted root vegetables & sauerkraut (gut microbiome).",
-    meal_shopping: "Wild salmon / rainbow trout (800g), pike-perch or mackerel (400g), eggs (12 pcs), organic chicken/turkey (600g), tofu (300g), broccoli (3 pcs), broccoli sprouts, kale, spinach, Brussels sprouts, avocado (4 pcs), blueberries (500g), extra virgin olive oil, walnuts, almonds, chia and flaxseeds, lentils, quinoa, sauerkraut, turmeric & ginger.",
+    meal_tag: "Ready-made weekly plan",
+    meal_h3: "7-day meal plan & shopping list",
+    meal_p: "Your meal plan and shopping list update automatically based on the table choices. Portions scale with your calculated macros.",
+    meal_summary: "{calories} kcal/day • protein {protein} g • {diet} • {goal}",
+    shop_title: "🛒 Weekly shopping list",
+    shop_copy: "Copy shopping list",
+    shop_copied: "✓ Copied!",
+    meal_note: "Portions are indicative and shopping list amounts are rounded up. Check that products suit your diet.",
 
     cal_tag: "Free goal calendar",
     cal_h2: "Editable personal goal calendar",
@@ -288,6 +278,6 @@ I18N.en = {
     def_12: "Review the week's HRV and sleep data",
 
     footer_1: "InfiCurrent – The Eternal Flow of Vitality & Scientific Longevity Guide",
-    footer_2: "Disclaimer: The content of this site, the calculators and the AI-generated meal plans are intended for informational and educational use only, and do not replace medical advice, diagnosis or treatment. Always consult a healthcare professional before starting new supplements, fasting protocols or demanding exercise programs.",
-    footer_3: "This is for informational purposes only. For medical advice or diagnosis, consult a professional. AI responses may include mistakes."
+    footer_2: "Disclaimer: The content of this site, the calculators and the meal plans are intended for informational and educational use only, and do not replace medical advice, diagnosis or treatment. Always consult a healthcare professional before starting new supplements, fasting protocols or demanding exercise programs.",
+    footer_3: "Content may contain mistakes. Consult a professional when needed."
 };
