@@ -146,6 +146,32 @@
         .btn-emerald { background: var(--emerald); color: #061018; }
         .btn-emerald:hover { background: #6ee7b7; }
         .btn-sm { padding: 8px 14px; font-size: 0.82rem; border-radius: 8px; }
+        .back-to-top {
+            position: fixed;
+            right: 24px;
+            bottom: 24px;
+            z-index: 90;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 16px;
+            border: 1px solid rgba(52, 211, 153, 0.45);
+            border-radius: 999px;
+            background: rgba(19, 27, 43, 0.96);
+            color: var(--emerald);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+            font: inherit;
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(12px);
+            transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease, background 0.2s ease;
+        }
+        .back-to-top.visible { opacity: 1; visibility: visible; transform: translateY(0); }
+        .back-to-top:hover { background: var(--surface-alt); }
+        .back-to-top:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; }
 
         section { padding: 54px 0; scroll-margin-top: calc(var(--nav-height, 68px) + 16px); }
         h2 { font-size: 1.9rem; font-weight: 800; color: #fff; letter-spacing: -0.01em; }
@@ -261,6 +287,7 @@
             .card { padding: 18px; }
             .hero-actions .btn { width: 100%; }
             .age-compare { flex-direction: column; gap: 12px; }
+            .back-to-top { right: 16px; bottom: 16px; padding: 11px 14px; font-size: 0.8rem; }
         }
         .slider-box { background: #0b0f17; padding: 14px 16px; border-radius: 14px; border: 1px solid var(--border); }
         .slider-top { display: flex; justify-content: space-between; font-size: 0.88rem; margin-bottom: 8px; }
@@ -360,6 +387,11 @@
             font-size: 0.8rem;
             max-width: 900px;
             margin: 40px auto 0;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            .back-to-top { transition: none; }
         }
 
         @media print {
@@ -1328,6 +1360,11 @@
         <p style="font-size:0.75rem; color:#64748b;" data-i18n="footer_3">Sisältö voi sisältää virheitä. Tarkista tiedot tarvittaessa ammattilaiselta.</p>
     </footer>
 
+    <button type="button" id="backToTop" class="back-to-top" aria-label="Takaisin ylös" aria-hidden="true" tabindex="-1" data-i18n-aria="back_to_top">
+        <span aria-hidden="true">↑</span>
+        <span data-i18n="back_to_top">Takaisin ylös</span>
+    </button>
+
     <script src="i18n.js"></script>
     <script src="i18n-fi.js"></script>
     <script src="i18n-en.js"></script>
@@ -1360,6 +1397,30 @@
                 updateNavToggleLabel();
             });
         });
+
+        const backToTop = document.getElementById('backToTop');
+        function updateBackToTop() {
+            if (!backToTop) return;
+            const show = (window.scrollY || window.pageYOffset || 0) > 400;
+            backToTop.classList.toggle('visible', show);
+            backToTop.setAttribute('aria-hidden', String(!show));
+            backToTop.tabIndex = show ? 0 : -1;
+        }
+        if (backToTop) {
+            backToTop.addEventListener('click', () => {
+                const reduceMotion = typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                const brand = document.querySelector('.brand');
+                if (brand && typeof brand.focus === 'function') brand.focus({ preventScroll: true });
+                if (typeof window.scrollTo === 'function') {
+                    window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+                } else {
+                    document.documentElement.scrollTop = 0;
+                    document.body.scrollTop = 0;
+                }
+            });
+            window.addEventListener('scroll', updateBackToTop, { passive: true });
+            updateBackToTop();
+        }
 
         function openSourceTarget(id) {
             const target = document.getElementById(id);

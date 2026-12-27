@@ -15,6 +15,7 @@ I18N.fi = {
     nav_open: "Avaa valikko",
     nav_close: "Sulje valikko",
     lang_label: "Kieli",
+    back_to_top: "Takaisin ylös",
 
     hero_pill: "Ikuinen elinvoiman virta • Tiede • Henkilökohtainen optimointi",
     hero_h1a: "Pidä elinvoimasi virtaavana:",

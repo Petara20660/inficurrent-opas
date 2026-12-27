@@ -15,6 +15,7 @@ I18N.en = {
     nav_open: "Open menu",
     nav_close: "Close menu",
     lang_label: "Language",
+    back_to_top: "Back to top",
 
     hero_pill: "The eternal flow of vitality • Science • Personalized optimization",
     hero_h1a: "Keep your vitality flowing:",

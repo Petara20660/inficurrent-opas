@@ -15,6 +15,7 @@ I18N.sv = {
     nav_open: "Öppna menyn",
     nav_close: "Stäng menyn",
     lang_label: "Språk",
+    back_to_top: "Till toppen",
 
     hero_pill: "Det eviga flödet av livskraft • Vetenskap • Personlig optimering",
     hero_h1a: "Håll din livskraft flytande:",
