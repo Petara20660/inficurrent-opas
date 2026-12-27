@@ -322,8 +322,8 @@ I18N.en = {
     nut_r4s: "Red light therapy (PBM) & heat exposure:",
     nut_r4t: "The effects of red light and heat exposure are being studied and have not been established as treatments that stop aging.",
 
-    plan_h2: "Interactive Nutrition Table & 7-Day Meal Plan",
-    plan_lead: "Enter your weight, activity level, primary goal, and diet type. Your meal plan and grocery list update automatically.",
+    plan_h2: "Personal Nutrition Table & 7-Day Meal Plan",
+    plan_lead: "Calculate macros and supplements. Your meal plan and grocery list update automatically based on your choices.",
     plan_weight: "Weight (kg)",
     plan_activity: "Activity Level",
     plan_act_28: "Light",

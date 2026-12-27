@@ -322,8 +322,8 @@ I18N.sv = {
     nut_r4s: "Rödljusterapi (PBM) och värmeexponering:",
     nut_r4t: "Effekterna av rödljus- och värmeexponering studeras och har inte fastställts som behandlingar som stoppar åldrandet.",
 
-    plan_h2: "Interaktiv kosttabell & 7 dagars matsedel",
-    plan_lead: "Ange vikt, aktivitetsnivå, huvudmål och kosthållning. Matsedeln och inköpslistan uppdateras automatiskt.",
+    plan_h2: "Personlig kosttabell & 7 dagars matsedel",
+    plan_lead: "Beräkna makron och kosttillskott. Matsedeln och inköpslistan uppdateras automatiskt utifrån dina val.",
     plan_weight: "Vikt (kg)",
     plan_activity: "Aktivitetsnivå",
     plan_act_28: "Lätt",

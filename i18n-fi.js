@@ -322,8 +322,8 @@ I18N.fi = {
     nut_r4s: "Punavalo- ja lämpöaltistus:",
     nut_r4t: "Punavalo- ja lämpöaltistuksen vaikutuksia tutkitaan, eikä niitä ole vahvistettu ikääntymistä pysäyttäviksi hoidoiksi.",
 
-    plan_h2: "Interaktiivinen ravintotaulukko & 7 päivän ruokalista",
-    plan_lead: "Syötä paino, aktiivisuustaso, päätavoite ja ruokavalio. Ruokalista ja ostoslista päivittyvät automaattisesti.",
+    plan_h2: "Henkilökohtainen ravintotaulukko & 7 päivän ruokalista",
+    plan_lead: "Laske makrot ja ravintolisät. Ruokalista ja ostoslista päivittyvät automaattisesti valintojesi mukaan.",
     plan_weight: "Paino (kg)",
     plan_activity: "Aktiivisuustaso",
     plan_act_28: "Kevyt",
