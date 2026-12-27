@@ -6,12 +6,18 @@
     <title>InfiCurrent – Elinvoimaa ja tutkitusti hitaampaa ikääntymistä</title>
     <meta name="description" content="InfiCurrent yhdistää solutason ikääntymistutkimuksen, täsmäravitsemuksen, tehokkaan liikunnan ja käytännön työkalut selkeäksi arjen kokonaisuudeksi. Ilmainen opas: biologisen iän laskuri, harjoitukset, kehonhuolto, ruokalista ja muokattava tavoitekalenteri.">
     <meta name="theme-color" content="#0b0f17">
+    <meta name="application-name" content="InfiCurrent">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="InfiCurrent">
     <meta property="og:title" content="InfiCurrent – Elinvoimaa ja tutkitusti hitaampaa ikääntymistä">
     <meta property="og:description" content="InfiCurrent yhdistää solutason ikääntymistutkimuksen, täsmäravitsemuksen, tehokkaan liikunnan ja käytännön työkalut selkeäksi arjen kokonaisuudeksi. Ilmainen opas: biologisen iän laskuri, harjoitukset, kehonhuolto, ruokalista ja muokattava tavoitekalenteri.">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="fi_FI">
     <meta property="og:url" content="https://inficurrent-opas.netlify.app/">
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Crect width='44' height='44' rx='12' fill='%230b0f17'/%3E%3Cpath d='M14.5 26C11.4624 26 9 23.7614 9 21C9 18.2386 11.4624 16 14.5 16C18.5 16 25.5 26 29.5 26C32.5376 26 35 23.7614 35 21C35 18.2386 32.5376 16 29.5 16C25.5 16 18.5 26 14.5 26Z' stroke='%2334d399' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Cpath d='M12 31.5C16.5 29.5 27.5 33.5 32 30.5' stroke='%2338bdf8' stroke-width='1.6' stroke-linecap='round' stroke-opacity='0.75' fill='none'/%3E%3C/svg%3E">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="apple-touch-icon" href="/icons/icon-192.png">
     <style>
         :root {
             --bg: #0b0f17;
@@ -521,7 +527,7 @@
         <div class="hero-actions">
             <a href="#bioika" class="btn btn-primary" data-i18n="hero_btn1">Testaa biologinen ikäsi</a>
             <a href="#ravinto" class="btn btn-secondary" data-i18n="hero_btn2">Luo ravinto- ja ruokasuunnitelma</a>
-            <a href="deliverables/inficurrent-opas-fi.pdf" class="btn btn-secondary" download data-i18n="hero_pdf">Lataa suomenkielinen PDF-opas</a>
+            <a href="/deliverables/inficurrent-opas-fi.pdf" class="btn btn-secondary" download data-i18n="hero_pdf">Lataa suomenkielinen PDF-opas</a>
         </div>
     </header>
 
@@ -1766,6 +1772,11 @@
         loadFromDatabase();
         renderCalendar();
         initI18n();
+        if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js').catch(error => console.warn('Service worker registration failed:', error));
+            });
+        }
     </script>
 </body>
 </html>
