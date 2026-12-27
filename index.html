@@ -147,7 +147,7 @@
         .btn-emerald:hover { background: #6ee7b7; }
         .btn-sm { padding: 8px 14px; font-size: 0.82rem; border-radius: 8px; }
 
-        section { padding: 54px 0; scroll-margin-top: 84px; }
+        section { padding: 54px 0; scroll-margin-top: calc(var(--nav-height, 68px) + 16px); }
         h2 { font-size: 1.9rem; font-weight: 800; color: #fff; letter-spacing: -0.01em; }
         .section-lead { color: var(--muted); margin-top: 6px; margin-bottom: 30px; font-size: 0.98rem; }
 
@@ -211,6 +211,25 @@
 
         /* Bio Age Box */
         .bio-layout { display: grid; grid-template-columns: 1.3fr 1fr; gap: 28px; align-items: center; }
+        @media (min-width: 1281px) {
+            .nav-inner {
+                max-width: 1500px;
+                height: auto;
+                min-height: 68px;
+                flex-wrap: wrap;
+                gap: 16px;
+            }
+            .brand, .lang-select { flex-shrink: 0; }
+            .nav-links {
+                flex: 1 1 420px;
+                flex-wrap: wrap;
+                justify-content: flex-end;
+                min-width: 0;
+                gap: 8px 12px;
+                font-size: 0.78rem;
+            }
+            .nav-links a { white-space: nowrap; }
+        }
         @media (max-width: 1280px) {
             .nav-toggle { display: flex; }
             .nav-links {
@@ -393,7 +412,7 @@
             border: 1px solid var(--border);
             border-radius: 14px;
             background: rgba(19, 27, 43, 0.72);
-            scroll-margin-top: 84px;
+            scroll-margin-top: calc(var(--nav-height, 68px) + 16px);
         }
         .sources-panel summary {
             color: var(--cyan);
@@ -404,7 +423,7 @@
         .sources-panel summary:hover, .sources-panel summary:focus { color: var(--emerald); }
         .sources-intro { margin: 12px 0; color: var(--muted); font-size: 0.8rem; line-height: 1.55; }
         .sources-list { margin: 0; padding-left: 24px; color: var(--muted); font-size: 0.8rem; line-height: 1.55; }
-        .sources-list li { margin-bottom: 14px; padding-left: 4px; scroll-margin-top: 84px; }
+        .sources-list li { margin-bottom: 14px; padding-left: 4px; scroll-margin-top: calc(var(--nav-height, 68px) + 16px); }
         .sources-list li:last-child { margin-bottom: 0; }
         .sources-list li:target { border-radius: 6px; outline: 1px solid var(--cyan); outline-offset: 5px; }
         .sources-list a { color: var(--emerald); overflow-wrap: anywhere; }
@@ -440,13 +459,13 @@
             </a>
             <div class="nav-links" id="navLinks">
                 <a href="#tiede" data-i18n="nav_tiede">Tiede</a>
-                <a href="#bioika" data-i18n="nav_bioika">Bioikä</a>
-                <a href="#harjoitukset" data-i18n="nav_harjoitukset">Liikunta</a>
-                <a href="#kehonhuolto" data-i18n="nav_kehonhuolto">Keho</a>
-                <a href="#luonto" data-i18n="nav_luonto">Luonto</a>
-                <a href="#uni" data-i18n="nav_uni">Uni</a>
-                <a href="#stressi" data-i18n="nav_stressi">Stressi</a>
-                <a href="#ravinto" data-i18n="nav_ravinto">Ravinto</a>
+                <a href="#bioika" data-i18n="nav_bioika">Biologinen ikä</a>
+                <a href="#harjoitukset" data-i18n="nav_harjoitukset">Harjoitukset</a>
+                <a href="#kehonhuolto" data-i18n="nav_kehonhuolto">Kehonhuolto</a>
+                <a href="#luonto" data-i18n="nav_luonto">Luonto &amp; elinvoima</a>
+                <a href="#uni" data-i18n="nav_uni">Uni &amp; vuorokausirytmi</a>
+                <a href="#stressi" data-i18n="nav_stressi">Stressi &amp; mielen palautuminen</a>
+                <a href="#ravinto" data-i18n="nav_ravinto">Ravinto &amp; biohakkerointi</a>
                 <a href="#kalenteri" class="nav-cta" data-i18n="nav_kalenteri">Kalenteri</a>
             </div>
             <select id="langSelect" class="lang-select" data-i18n-aria="lang_label" aria-label="Kieli">
@@ -1128,7 +1147,7 @@
 
             <p class="evidence-note"><span data-i18n="ravinto_evidence_note">Näytön rajaus: seuraavat aineet ja teknologiat ovat tutkimuskohteita, eivät vakiintuneita anti-aging-hoitoja. Ravintolisien tarve, annostus ja yhteisvaikutukset arvioidaan yksilöllisesti. Tekoälyn biomarkkeritulkinta ei korvaa kliinistä arviota, ja laskurin makrot ovat suuntaa-antavia.</span><sup class="citation"><a href="#sources-ravinto" aria-label="Lähteet 1–10: ravinnon ja teknologian tutkimusnäyttö">[1–10]</a></sup></p>
 
-            <div class="grid-2" id="ravinto-tech" style="scroll-margin-top:84px;">
+            <div class="grid-2" id="ravinto-tech" style="scroll-margin-top:calc(var(--nav-height, 68px) + 16px);">
                 <div class="panel">
                     <h3 style="font-size:1.35rem; color:#fff; margin-bottom:16px;" data-i18n="nut_h3_left">Ikääntymistä hidastava ravinto &amp; yhdisteet</h3>
                     <ul class="info-list">
@@ -1148,7 +1167,7 @@
                     </ul>
                 </div>
             </div>
-            <div class="panel" id="suunnitelma" style="border-color: rgba(52, 211, 153, 0.25); margin-top:28px; scroll-margin-top:84px;">
+            <div class="panel" id="suunnitelma" style="border-color: rgba(52, 211, 153, 0.25); margin-top:28px; scroll-margin-top:calc(var(--nav-height, 68px) + 16px);">
                 <h3 style="color:#fff; font-size:1.35rem; margin-bottom:12px;" data-i18n="plan_h2">Henkilökohtainen ravintotaulukko &amp; ruokalista</h3>
                 <p class="section-lead" data-i18n="plan_lead">Laske makrot ja ravintolisät. Ruokalista ja ostoslista päivittyvät automaattisesti valintojesi mukaan.</p>
 
@@ -1317,10 +1336,18 @@
     <script>
         const navToggle = document.getElementById('navToggle');
         const navLinks = document.getElementById('navLinks');
+        const navElement = document.querySelector('nav');
         function updateNavToggleLabel() {
             const open = navLinks.classList.contains('open');
             navToggle.setAttribute('aria-label', open ? t('nav_close') : t('nav_open'));
         }
+        function updateNavHeight() {
+            if (navElement && document.documentElement.style) {
+                document.documentElement.style.setProperty('--nav-height', `${navElement.offsetHeight || 68}px`);
+            }
+        }
+        updateNavHeight();
+        if (typeof window !== 'undefined') window.addEventListener('resize', updateNavHeight);
         navToggle.addEventListener('click', () => {
             const open = navLinks.classList.toggle('open');
             navToggle.setAttribute('aria-expanded', String(open));
@@ -1668,6 +1695,7 @@
             if (tasksAreDefaults) calendarTasks = makeDefaultTasks();
             renderCalendar();
             updateNavToggleLabel();
+            updateNavHeight();
         }
 
         // Initialize
