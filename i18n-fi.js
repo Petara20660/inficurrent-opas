@@ -24,6 +24,7 @@ I18N.fi = {
     hero_p: "InfiCurrent yhdistää solutason ikääntymistutkimuksen, täsmäravitsemuksen, tehokkaan liikunnan ja käytännön työkalut selkeäksi arjen kokonaisuudeksi.",
     hero_btn1: "Testaa biologinen ikäsi",
     hero_btn2: "Luo ravinto- ja ruokasuunnitelma",
+    hero_pdf: "Lataa suomenkielinen PDF-opas",
 
     tiede_h2: "Miten ikääntymisen vaikutuksiin voi vaikuttaa?",
     tiede_lead: "Nykytiede tuntee ikääntymisen keskeiset biologiset mekanismit. Näihin neljään osa-alueeseen voit vaikuttaa suoraan omilla elintavoillasi:",

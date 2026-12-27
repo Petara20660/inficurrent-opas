@@ -24,6 +24,7 @@ I18N.sv = {
     hero_p: "InfiCurrent förenar cellbiologisk forskning om lång livslängd, precisionskost, optimal träning och praktiska verktyg i ett tydligt vardagssystem.",
     hero_btn1: "Testa din biologiska ålder",
     hero_btn2: "Skapa kost- och matsedelsplan",
+    hero_pdf: "Ladda den finskspråkiga PDF-guiden",
 
     tiede_h2: "Hur kan man påverka åldrandets effekter?",
     tiede_lead: "Modern vetenskap har identifierat åldrandets grundläggande biologiska mekanismer. Du kan påverka dessa fyra pelare direkt genom dina levnadsvanor:",

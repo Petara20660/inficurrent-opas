@@ -24,6 +24,7 @@ I18N.en = {
     hero_p: "InfiCurrent brings together cellular longevity research, precision nutrition, optimal exercise, and practical tools into a clear daily system.",
     hero_btn1: "Test Your Biological Age",
     hero_btn2: "Create Nutrition & Meal Plan",
+    hero_pdf: "Download the Finnish PDF guide",
 
     tiede_h2: "How Can You Influence the Effects of Aging?",
     tiede_lead: "Modern science has identified the core biological mechanisms of aging. You can directly influence these four pillars through your daily lifestyle:",
