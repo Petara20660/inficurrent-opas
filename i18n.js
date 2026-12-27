@@ -43,6 +43,10 @@ function applyStaticTexts() {
         const meta = document.querySelector('meta[name="description"]');
         if (meta) meta.setAttribute('content', desc);
     }
+    const ogTitle = document.querySelector('meta[property="og:title"]');
+    if (ogTitle && title) ogTitle.setAttribute('content', title);
+    const ogDescription = document.querySelector('meta[property="og:description"]');
+    if (ogDescription && desc) ogDescription.setAttribute('content', desc);
     const ogLocale = t('meta_og_locale');
     if (ogLocale) {
         const og = document.querySelector('meta[property="og:locale"]');
