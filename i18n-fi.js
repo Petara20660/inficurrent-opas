@@ -261,7 +261,7 @@ I18N.fi = {
     uni_row3_action: "Vältä kofeiinia vähintään 6 tuntia ennen unta ja rauhoita viimeinen tunti.",
     uni_row3_why: "Keho ja mieli saavat tilaa siirtyä kohti unta.",
     uni_tracking_h3: "Huomio uniseurannasta",
-    uni_tracking_p: "Seuraa omaa vireyttäsi ja pitkän aikavälin kehitystä yksittäisten öiden unidatan sijaan.",
+    uni_tracking_p: "Unen kesto ja laatu vaihtelevat. Jos käytät kelloa tai sovellusta, tarkastele pitkän aikavälin suuntaa ja omaa vireyttäsi sen sijaan, että tulkitsisit yksittäistä yötä tarkasti.",
     uni_check1: "Herää suunnilleen samaan aikaan joka päivä.",
     uni_check2: "Hae päivänvaloa aamulla.",
     uni_check3: "Liiku päivällä oman kunnon mukaan.",

@@ -261,7 +261,7 @@ I18N.sv = {
     uni_row3_action: "Undvik koffein minst 6 timmar före sömn och varva ner under den sista timmen.",
     uni_row3_why: "Kropp och sinne får utrymme att ställa om mot sömn.",
     uni_tracking_h3: "Om sömnmätning",
-    uni_tracking_p: "Följ hur pigg du känner dig och den långsiktiga trenden i stället för att analysera enskilda nätters data i detalj.",
+    uni_tracking_p: "Sömnens längd och kvalitet varierar. Om du använder en klocka eller en app, titta på den långsiktiga trenden och hur pigg du känner dig i stället för att tolka en enskild natt i detalj.",
     uni_check1: "Vakna ungefär samma tid varje dag.",
     uni_check2: "Sök dagsljus på morgonen.",
     uni_check3: "Rör dig under dagen efter din kondition.",

@@ -261,7 +261,7 @@ I18N.en = {
     uni_row3_action: "Avoid caffeine at least 6 hours before sleep and wind down during the final hour.",
     uni_row3_why: "Body and mind get space to transition toward sleep.",
     uni_tracking_h3: "Note on Sleep Tracking",
-    uni_tracking_p: "Focus on how rested you feel and long-term trends rather than obsessing over single-night consumer tracker scores.",
+    uni_tracking_p: "Sleep duration and quality vary. If you use a watch or app, look at long-term trends and how alert you feel rather than interpreting a single night in detail.",
     uni_check1: "Wake up at roughly the same time every day.",
     uni_check2: "Get daylight in the morning.",
     uni_check3: "Exercise during the day according to your fitness.",
