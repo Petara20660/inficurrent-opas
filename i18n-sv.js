@@ -291,8 +291,8 @@ I18N.sv = {
     stressi_boundary1: "Planera in pauser under dagen.",
     stressi_boundary2: "Säg nej till en extra uppgift.",
     stressi_boundary3: "Prioritera sömn och regelbundna måltider.",
-    stressi_support_h3: "Viktigt att veta",
-    stressi_support_p: "Avslappningsövningar ersätter inte professionell vård. Kontakta vården om stress eller nedstämdhet blir långvarig.",
+    stressi_support_h3: "När du ska söka stöd",
+    stressi_support_p: "Om stress, ångest eller nedstämdhet håller i sig eller vardagen blir svår, kontakta vårdpersonal. Att söka hjälp är ett bra och rätt steg.",
     stressi_note: "Avslappningsövningar ersätter inte vård. Vid en akut kris eller vid självmordstankar, kontakta omedelbart lokal akut- eller krisverksamhet.",
 
     ravinto_h2: "Kost",

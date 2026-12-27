@@ -291,8 +291,8 @@ I18N.en = {
     stressi_boundary1: "Schedule breaks into your day.",
     stressi_boundary2: "Say no to one extra task.",
     stressi_boundary3: "Prioritize sleep and regular meals.",
-    stressi_support_h3: "Healthcare Note",
-    stressi_support_p: "Relaxation exercises do not replace professional medical care. Consult a healthcare professional if stress or low mood persists.",
+    stressi_support_h3: "When to Seek Support",
+    stressi_support_p: "If stress, anxiety, or low mood persists or daily life becomes difficult, contact a healthcare professional. Seeking help is a good and right step.",
     stressi_note: "Relaxation exercises do not replace treatment. In an acute crisis or if you have suicidal thoughts, contact your local emergency or crisis service immediately.",
 
     ravinto_h2: "Nutrition",

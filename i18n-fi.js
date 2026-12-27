@@ -291,8 +291,8 @@ I18N.fi = {
     stressi_boundary1: "Suunnittele päivään myös taukoja.",
     stressi_boundary2: "Sano ei yhdelle ylimääräiselle tehtävälle.",
     stressi_boundary3: "Pidä kiinni unesta ja ruokailusta.",
-    stressi_support_h3: "Terveydenhuollon huomio",
-    stressi_support_p: "Rentoutumisharjoitukset eivät korvaa ammattiapua. Hakeudu terveydenhuoltoon, jos stressi tai alakulo pitkittyy.",
+    stressi_support_h3: "Milloin hakea tukea",
+    stressi_support_p: "Jos stressi, ahdistus tai alakulo pitkittyy tai arki vaikeutuu, ota yhteyttä terveydenhuollon ammattilaiseen. Apua hakeminen on hyvä ja oikea askel.",
     stressi_note: "Rentoutumisharjoitukset eivät korvaa hoitoa. Akuutissa kriisissä tai itsetuhoisissa ajatuksissa ota välittömästi yhteyttä paikalliseen hätäpalveluun tai kriisipalveluun.",
 
     ravinto_h2: "Ravinto",
